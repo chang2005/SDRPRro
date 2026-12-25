@@ -1,0 +1,3710 @@
+[
+  {
+    "id": "tv.dvb",
+    "title": "DVB",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "DVB-T2 and DVB-T, automatic (Europe, Middle East, Africa, Asia, Australia)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "tv.tv-auto",
+    "title": "TV (auto)",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "TV, automatic: the standard and its parameters are measured from the signal",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.atsc",
+    "title": "ATSC",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "ATSC 1.0, 8-VSB (US, Canada, Mexico, South Korea)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "tv.atsc-3-0",
+    "title": "ATSC 3.0",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "ATSC 3.0, NextGen TV",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.isdb-t",
+    "title": "ISDB-T",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "ISDB-T (Japan, Brazil, South America)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.isdb-tsb",
+    "title": "ISDB-TSB",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "ISDB-TSB: Japanese narrow-band broadcasting of one or three ISDB-T segments (430 kHz or 1.3 MHz). Tune the centre of the band, 2 Msps",
+    "tier": "P1",
+    "wideband": true
+  },
+  {
+    "id": "tv.dvb-s-s2",
+    "title": "DVB-S/S2",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "DVB-S / S2 / S2X satellite television, needs a dish and an LNB",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "tv.dvb-nip",
+    "title": "DVB-NIP",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "DVB-NIP: internet data over DVB-S2, service lists and files (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.internet-tv-iptv",
+    "title": "Internet TV (IPTV)",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "Internet TV: playlists and stream addresses (HLS, MPEG-TS, UDP, RTP), no radio needed",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.tv-sat-beacon-decoder",
+    "title": "TV sat beacon decoder",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "TV sat beacon decoder: carrier level, offset and drift, with telemetry frames and a decoded view when the beacon carries data",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.dtmb",
+    "title": "DTMB",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "DTMB digital terrestrial television (China, Hong Kong, Macau, Cuba, Pakistan)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "tv.isdb-s-bs",
+    "title": "ISDB-S (BS)",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "ISDB-S, BS satellite TV of Japan (ARIB STD-B20), clear streams only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.dvb-sh",
+    "title": "DVB-SH",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "DVB-SH: satellite and terrestrial mobile TV (S band 2170 - 2200 MHz, also UHF and L band), OFDM and TDM forms",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.dvb-c2",
+    "title": "DVB-C2",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "DVB-C2 second generation digital cable television (OFDM), needs the cable network as the input (not an antenna)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.dvb-c",
+    "title": "DVB-C",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "DVB-C digital cable television, needs the cable network as the input (not an antenna)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.analog-tv",
+    "title": "Analog TV",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "Analogue television (PAL, SECAM, NTSC)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.fpv-video-analog",
+    "title": "FPV video (analog)",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "Analog FPV video (frequency modulated PAL / NTSC, 5.8 GHz bands A / B / E / F / Raceband / Low race and 1.2 GHz): every channel with its level, a scan",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.mac",
+    "title": "MAC",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "MAC/packet satellite TV: picture, 4:3 / 16:9, channel name, digital sound, EuroCrypt detected",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.muse",
+    "title": "MUSE",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "MUSE Hi-Vision: the 1125-line 16:9 analogue HDTV of the Japanese BS satellites, FM, about 27 MHz wide; picture and digital sound",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "tv.cmmb",
+    "title": "CMMB",
+    "category": "电视",
+    "categoryEn": "TV",
+    "summary": "CMMB, the Chinese mobile multimedia broadcasting channel (GY/T 220.1-2006): beacon, OFDM, RS and LDPC, transport stream out",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.dab-dab",
+    "title": "DAB / DAB+",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "DAB and DAB+ digital radio",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.fm",
+    "title": "FM",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "FM broadcast radio with stereo and RDS",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.drm",
+    "title": "DRM",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "DRM digital radio: DRM30 below 30 MHz, DRM+ in the VHF bands",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.hd-radio",
+    "title": "HD Radio",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "HD Radio: the digital part of hybrid FM and AM stations",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.am-broadcast",
+    "title": "AM broadcast",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "AM broadcast: medium wave 531 - 1602 kHz and the shortwave broadcast bands, in the general receiver (AM mode)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.am-stereo-c-quam",
+    "title": "AM stereo (C-QUAM)",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "AM stereo: C-QUAM on medium wave, stereo found by its 25 Hz pilot",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.cdr",
+    "title": "CDR",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "CDR: China's digital radio in the FM band",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.fm-modulation-monitor",
+    "title": "FM modulation monitor",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "FM monitor: deviation, pilot, RDS, MPX power",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.stl-link-studio-to-transmitter",
+    "title": "STL link (studio-to-transmitter)",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "STL link: composite or mono analogue studio-to-transmitter audio",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.darc",
+    "title": "DARC",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "FM 76 kHz data subcarrier",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "broadcast-radio.am-modulation-monitor",
+    "title": "AM modulation monitor",
+    "category": "广播",
+    "categoryEn": "Broadcast Radio",
+    "summary": "AM monitor: depth, peaks, hum, bandwidth",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.ads-b",
+    "title": "ADS-B",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "ADS-B aircraft position and identity reports",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.mode-a-c",
+    "title": "Mode A/C",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "Mode A/C: squawks and altitudes of aircraft answering secondary radar",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.acars",
+    "title": "ACARS",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "ACARS: short messages between aircraft and the ground",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.vdl2",
+    "title": "VDL2",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "VDL Mode 2: ACARS and ATN messages between aircraft and ground stations, positions on a map",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.vdl4",
+    "title": "VDL4",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "VDL Mode 4: synchronization and DLS bursts, CPR positions when decoded in the clear",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.vdl3",
+    "title": "VDL3",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "VDL Mode 3: management, voice and data bursts on a 25 kHz VHF channel, receive only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.hfdl",
+    "title": "HFDL",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "HFDL: ACARS, squitters and positions of aircraft over oceans and remote areas, on HF",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.uat",
+    "title": "UAT",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "UAT 978 MHz: ADS-B, FIS-B weather and TIS-B relay",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.ldacs-structure",
+    "title": "LDACS (structure)",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "LDACS: L-band data link, structure only",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.aeromacs-structure",
+    "title": "AeroMACS (structure)",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "AeroMACS: airport data link, structure only",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.ads-l",
+    "title": "ADS-L",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "ADS-L: light aircraft conspicuity on 868 and 869.5 MHz",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "aircraft-datalinks.asterix",
+    "title": "ASTERIX",
+    "category": "航空数据链",
+    "categoryEn": "Aircraft Datalinks",
+    "summary": "ASTERIX: radar and ADS-B surveillance data from UDP or a file",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navaids-radar.airband",
+    "title": "Airband",
+    "category": "导航台与雷达",
+    "categoryEn": "Navaids & Radar",
+    "summary": "Airband: tower, ground and ATIS voice on several channels at once",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "navaids-radar.vor",
+    "title": "VOR",
+    "category": "导航台与雷达",
+    "categoryEn": "Navaids & Radar",
+    "summary": "VOR: your bearing from a navigation beacon, its Morse identification and voice",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "navaids-radar.ils",
+    "title": "ILS",
+    "category": "导航台与雷达",
+    "categoryEn": "Navaids & Radar",
+    "summary": "ILS: left / right of the runway centreline and above / below the glide path",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "navaids-radar.ndb",
+    "title": "NDB",
+    "category": "导航台与雷达",
+    "categoryEn": "Navaids & Radar",
+    "summary": "NDB: the Morse identification of a long-wave navigation beacon",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navaids-radar.selcal-aircraft-tone-call",
+    "title": "SELCAL (aircraft tone call)",
+    "category": "导航台与雷达",
+    "categoryEn": "Navaids & Radar",
+    "summary": "SELCAL: which aircraft is being called on the channel",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navaids-radar.gbas-vdb",
+    "title": "GBAS VDB",
+    "category": "导航台与雷达",
+    "categoryEn": "Navaids & Radar",
+    "summary": "GBAS VDB: burst structure of satellite landing data",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navaids-radar.dme",
+    "title": "DME",
+    "category": "导航台与雷达",
+    "categoryEn": "Navaids & Radar",
+    "summary": "DME: distance measuring equipment beacons, pulse pairs and ident",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navaids-radar.eloran-loran-c",
+    "title": "eLoran / Loran-C",
+    "category": "导航台与雷达",
+    "categoryEn": "Navaids & Radar",
+    "summary": "eLoran / Loran-C: 100 kHz hyperbolic navigation pulses, GRI and station arrival times",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navaids-radar.ils-marker-beacons-75-mhz",
+    "title": "ILS marker beacons (75 MHz)",
+    "category": "导航台与雷达",
+    "categoryEn": "Navaids & Radar",
+    "summary": "ILS marker beacons: outer, middle and inner marker tones and keying",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radar.mode-s-uplink",
+    "title": "Mode S uplink",
+    "category": "雷达",
+    "categoryEn": "Radar",
+    "summary": "Mode S uplink: interrogators, rotation periods, aircraft asked for registers, TCAS coordination",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radar.marine-radar-detect",
+    "title": "Marine radar (detect)",
+    "category": "雷达",
+    "categoryEn": "Radar",
+    "summary": "Marine radar: rotation and pulse pattern",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radar.weather-radar-detect",
+    "title": "Weather radar (detect)",
+    "category": "雷达",
+    "categoryEn": "Radar",
+    "summary": "Weather radar: scan pattern and pulse timing",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radar.graves-meteor-echoes",
+    "title": "GRAVES meteor echoes",
+    "category": "雷达",
+    "categoryEn": "Radar",
+    "summary": "GRAVES: meteor echo list",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radar.radar-pulse-analyser",
+    "title": "Radar pulse analyser",
+    "category": "雷达",
+    "categoryEn": "Radar",
+    "summary": "Radar pulses: PRI, width, stagger, antenna turn",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radar.codar-hf-ocean-radar",
+    "title": "CODAR / HF ocean radar",
+    "category": "雷达",
+    "categoryEn": "Radar",
+    "summary": "CODAR / HF ocean radar: the coastal radar chirps on the HF bands (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radar.ssr-interrogations-1030-mhz",
+    "title": "SSR interrogations (1030 MHz)",
+    "category": "雷达",
+    "categoryEn": "Radar",
+    "summary": "SSR interrogations: which modes the radars around you ask, and how often",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "drones-light-aviation.drone-remote-id",
+    "title": "Drone Remote ID",
+    "category": "无人机与轻型航空",
+    "categoryEn": "Drones & Light Aviation",
+    "summary": "Drone Remote ID: drones and their operators, from the identification every drone must broadcast",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "drones-light-aviation.fanet",
+    "title": "FANET",
+    "category": "无人机与轻型航空",
+    "categoryEn": "Drones & Light Aviation",
+    "summary": "FANET: paragliders and gliders over LoRa",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "drones-light-aviation.ogn-tracker",
+    "title": "OGN tracker",
+    "category": "无人机与轻型航空",
+    "categoryEn": "Drones & Light Aviation",
+    "summary": "OGN tracker: gliders broadcasting on 868 MHz",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "drones-light-aviation.flarm",
+    "title": "FLARM",
+    "category": "无人机与轻型航空",
+    "categoryEn": "Drones & Light Aviation",
+    "summary": "FLARM aircraft: gliders and light aircraft on 868 MHz",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "drones-light-aviation.pilotaware-p3i",
+    "title": "PilotAware P3i",
+    "category": "无人机与轻型航空",
+    "categoryEn": "Drones & Light Aviation",
+    "summary": "PilotAware P3i aircraft on 869.525 MHz",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "drones-light-aviation.dji-drones",
+    "title": "DJI drones",
+    "category": "无人机与轻型航空",
+    "categoryEn": "Drones & Light Aviation",
+    "summary": "DJI drones: OcuSync / Lightbridge-like signals by shape, and DroneID packets decoded",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "maritime.ais",
+    "title": "AIS",
+    "category": "海事",
+    "categoryEn": "Maritime",
+    "summary": "AIS: ship positions and identities",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "maritime.vdes",
+    "title": "VDES",
+    "category": "海事",
+    "categoryEn": "Maritime",
+    "summary": "VDES: ASM frames decoded, VDE-TER bursts logged and classified",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "maritime.navtex",
+    "title": "NAVTEX",
+    "category": "海事",
+    "categoryEn": "Maritime",
+    "summary": "NAVTEX: safety messages for ships on 518 and 490 kHz",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "maritime.dsc",
+    "title": "DSC",
+    "category": "海事",
+    "categoryEn": "Maritime",
+    "summary": "DSC: digital selective calling between ships and coast stations",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "maritime.weather-fax",
+    "title": "Weather fax",
+    "category": "海事",
+    "categoryEn": "Maritime",
+    "summary": "Weather fax: HF radiofax charts for ships",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "maritime.marine-vhf",
+    "title": "Marine VHF",
+    "category": "海事",
+    "categoryEn": "Maritime",
+    "summary": "Marine VHF: channel picker, scan, 16 watch, whole-span activity list, recording; regional plans (ITU, Europe, Baltic, USA, Canada)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "maritime.atis-inland-waterways",
+    "title": "ATIS (inland waterways)",
+    "category": "海事",
+    "categoryEn": "Maritime",
+    "summary": "ATIS: identity of the ship that just stopped talking (country, call sign, name), message list, stations heard, narrow FM audio of the channel",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navigation.gnss",
+    "title": "GNSS",
+    "category": "卫星导航",
+    "categoryEn": "Navigation",
+    "summary": "GNSS: satellite tracking and position fix",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navigation.dgps-beacon",
+    "title": "DGPS beacon",
+    "category": "卫星导航",
+    "categoryEn": "Navigation",
+    "summary": "DGPS beacons: the differential correction stations that broadcast GPS corrections",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navigation.gnss-interference-detector",
+    "title": "GNSS interference detector",
+    "category": "卫星导航",
+    "categoryEn": "Navigation",
+    "summary": "GNSS interference: class, level, sweep",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "navigation.navic",
+    "title": "NavIC",
+    "category": "卫星导航",
+    "categoryEn": "Navigation",
+    "summary": "NavIC navigation message, L5",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navigation.sbas",
+    "title": "SBAS",
+    "category": "卫星导航",
+    "categoryEn": "Navigation",
+    "summary": "SBAS: the correction messages of the geostationary augmentation satellites",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "navigation.rtk-radio-rtcm3",
+    "title": "RTK radio (RTCM3)",
+    "category": "卫星导航",
+    "categoryEn": "Navigation",
+    "summary": "RTK radio links: RTCM 3 corrections, base position and message counts (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.inmarsat-c",
+    "title": "Inmarsat-C",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Inmarsat-C: satellite safety and news broadcasts, needs an L-band antenna",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.inmarsat-aero",
+    "title": "Inmarsat Aero",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Inmarsat Aero: aircraft satellite data link, needs an L-band antenna",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.iridium",
+    "title": "Iridium",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Iridium satellite downlink bursts, needs an L-band antenna",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.orbcomm",
+    "title": "Orbcomm",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Orbcomm satellite downlinks: satellite IDs, positions, channel assignments, messages",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.thuraya",
+    "title": "Thuraya",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Thuraya: spot beams, system information, paging, assignments, calls (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.globalstar",
+    "title": "Globalstar",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Globalstar: channel activity and Doppler (content is not decoded)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.uhf-satcom-skimmer",
+    "title": "UHF SATCOM skimmer",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Active channels on UHF military satellites (detection only)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.fleet-broadcast-uhf-satcom",
+    "title": "Fleet Broadcast (UHF SATCOM)",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Fleet Broadcast: 16 x 75 Bd UHF SATCOM multiplex, framing and channel activity (receive only, nothing decoded)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.thuraya-gmr-1-channels",
+    "title": "Thuraya GMR-1 channels",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Active Thuraya channels, detection only",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.starlink-detector",
+    "title": "Starlink detector",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Starlink frame detection, no decoding",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.oneweb-detector",
+    "title": "OneWeb detector",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "OneWeb frame detection, no decoding",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.tsikada-parus",
+    "title": "Tsikada / Parus",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Russian navigation satellite carriers",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.gonets",
+    "title": "Gonets",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Gonets downlink bursts, no decoding",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.tiantong-signalling",
+    "title": "Tiantong signalling",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Tiantong activity, no decoding",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "mobile-data-satellites.inmarsat-all-carriers",
+    "title": "Inmarsat (all carriers)",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Inmarsat: all Aero P and Inmarsat-C carriers at once, needs an L-band antenna and a wide radio (needs a user test)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "mobile-data-satellites.inmarsat-bgan",
+    "title": "Inmarsat BGAN",
+    "category": "移动与数据卫星",
+    "categoryEn": "Mobile & Data Satellites",
+    "summary": "Inmarsat BGAN: forward carriers, bearer types, spot beams and network from the broadcast signalling (needs a user test, signalling only)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.geoscan",
+    "title": "Geoscan",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "Geoscan cubesats: 9k6 FSK frames on 70 cm",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.lucky-7",
+    "title": "Lucky-7",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "Lucky-7 cubesat: 4k8 FSK frames",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.spino",
+    "title": "Spino",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "Spino cubesat: 2k4 FSK frames",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.erminaz",
+    "title": "Erminaz",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "Erminaz cubesat: 9k6 FSK CCSDS frames",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.qo-100",
+    "title": "QO-100",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "QO-100: the amateur satellite's transponders with exact frequencies from its beacons",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.satellite-doppler-curve-logger",
+    "title": "Satellite Doppler curve logger",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "Doppler logger: TCA, Doppler span, slope, carrier",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.cubesat-telemetry",
+    "title": "CubeSat telemetry",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "CubeSat telemetry: frames from amateur satellites, named and dumped",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.ax100-mode-5",
+    "title": "AX100 Mode 5",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "AX100 Mode 5 (ASM + Golay): GOMspace satellite frames, CSP packets",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.ax100-mode-6",
+    "title": "AX100 Mode 6",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "AX100 Mode 6 (Reed-Solomon): GOMspace satellite frames, CSP packets",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.usp",
+    "title": "USP",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "USP (Sputnix): satellite frames with CRC",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.ngham",
+    "title": "NGHam",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "NGHam: satellite frames with Reed-Solomon",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.u482c",
+    "title": "U482C",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "U482C (AFSK 4800): GOMspace satellite frames",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.beesat-mobitex",
+    "title": "BEESAT / Mobitex",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "BEESAT (Mobitex): satellite frames from TU Berlin cubesats",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.zombie-satellites",
+    "title": "Zombie satellites",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "Zombie satellite carriers: found and checked against their orbits",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.what-satellite-is-this",
+    "title": "What satellite is this?",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "Names an unknown satellite carrier from its Doppler curve (mystery satellite hunter)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.tdrs-carriers",
+    "title": "TDRS carriers",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "TDRS forward link carriers",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.tiangong-shenzhou-carriers",
+    "title": "Tiangong / Shenzhou carriers",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "Chinese crewed spacecraft carriers",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.space-station",
+    "title": "Space station",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "ISS downlinks, automatic per pass",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.lora-satellites",
+    "title": "LoRa satellites",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "LoRa satellites: LoRa frames with the Doppler shift and its rate followed",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cubesats-small-sats.psk-demodulator-experimental",
+    "title": "PSK demodulator (experimental)",
+    "category": "立方星与小卫星",
+    "categoryEn": "CubeSats & Small Sats",
+    "summary": "PSK demodulator: blind symbol rate and order, constellation, bits",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "rescue-tracking.cospas-sarsat-406-mhz",
+    "title": "COSPAS-SARSAT 406 MHz",
+    "category": "搜救与追踪",
+    "categoryEn": "Rescue & Tracking",
+    "summary": "COSPAS-SARSAT: 406 MHz distress beacon messages decoded, with the country and position on a map (receive only; test and self-test beacons are marked)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "rescue-tracking.argos",
+    "title": "Argos",
+    "category": "搜救与追踪",
+    "categoryEn": "Rescue & Tracking",
+    "summary": "Argos: PTT uplink IDs and data at 401.65 MHz, or the 465.9875 MHz satellite downlink with its Doppler (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "rescue-tracking.goes-dcs",
+    "title": "GOES DCS",
+    "category": "搜救与追踪",
+    "categoryEn": "Rescue & Tracking",
+    "summary": "GOES DCS: river gauges, weather stations and buoys reporting through the GOES and Meteosat satellites",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "rescue-tracking.meteosat-hrdcp",
+    "title": "Meteosat HRDCP",
+    "category": "搜救与追踪",
+    "categoryEn": "Rescue & Tracking",
+    "summary": "Meteosat HRDCP: high rate weather and hydrology platforms reporting through Meteosat",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "rescue-tracking.elt-121-5-mhz",
+    "title": "ELT 121.5 MHz",
+    "category": "搜救与追踪",
+    "categoryEn": "Rescue & Tracking",
+    "summary": "ELT 121.5 MHz: swept-tone detection",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-low-rate.meteor-m-lrpt",
+    "title": "Meteor-M LRPT",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "Meteor-M LRPT: weather satellite pictures as the satellite passes",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-low-rate.goes-hrit",
+    "title": "GOES HRIT",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "GOES HRIT: geostationary weather images and EMWIN text (needs a dish and an LNA)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-low-rate.elektro-l",
+    "title": "Elektro-L",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "Elektro-L: geostationary weather images (HRIT / LRIT) and GGAK (needs a dish and an LNA)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-low-rate.gk-2a-lrit",
+    "title": "GK-2A LRIT",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "GK-2A LRIT: Korean geostationary weather pictures (needs a dish and an LNA, KMA keys for the pictures)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-low-rate.gk-2a-hrit",
+    "title": "GK-2A HRIT",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "GK-2A HRIT: Korean geostationary weather pictures, 3 Msym/s QPSK (needs a dish, an LNA and a fast radio)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "weather-sats-low-rate.fy-4-lrit",
+    "title": "FY-4 LRIT",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "FY-4 LRIT: geostationary weather pictures from FengYun-4A or 4B (needs a dish and an LNA)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-low-rate.fy-4a-hrit-ii-iii",
+    "title": "FY-4A HRIT-II/III",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "FY-4A HRIT: full-resolution geostationary pictures from FengYun-4A (needs a dish and an LNA)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-low-rate.fy-2-s-vissr",
+    "title": "FY-2 S-VISSR",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "FY-2 S-VISSR: full-disk scan-line pictures from FengYun-2 (needs a dish and an LNA)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-low-rate.noaa-apt",
+    "title": "NOAA APT",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "NOAA APT: 137 MHz analogue weather pictures (retired 2025, recordings)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-low-rate.noaa-dsb",
+    "title": "NOAA DSB",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "NOAA DSB: TIP telemetry and HIRS at 137 MHz (retired 2025, recordings)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-low-rate.elektro-l-rdas",
+    "title": "Elektro-L RDAS",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "Elektro-L RDAS: MSU-GS discs at X-band (dish, 40 Msps)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "weather-sats-low-rate.arktika-m-rdas",
+    "title": "Arktika-M RDAS",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "Arktika-M RDAS: MSU-GS discs at X-band (dish, 40 Msps)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "weather-sats-low-rate.arktika-m-ggak",
+    "title": "Arktika-M GGAK",
+    "category": "气象卫星低速",
+    "categoryEn": "Weather Sats - Low Rate",
+    "summary": "Arktika-M GGAK (experimental): space-weather telemetry on 1703 MHz",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.hrpt-ahrpt",
+    "title": "HRPT / AHRPT",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "HRPT / AHRPT: MetOp AVHRR pictures at 1.7 GHz (needs a dish and a fast radio)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "weather-sats-high-rate.noaa-hrpt",
+    "title": "NOAA HRPT",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "NOAA HRPT: AVHRR pictures at 1.7 GHz (retired 2025, recordings)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.noaa-gac",
+    "title": "NOAA GAC",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "NOAA GAC: AVHRR tape dump (retired 2025, recordings)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.meteor-hrpt",
+    "title": "Meteor HRPT",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Meteor HRPT: MSU-MR pictures at 1.7 GHz (needs a dish)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.aws-l-band",
+    "title": "AWS L-band",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "AWS: microwave sounder pictures on 1707 MHz (needs a dish)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.msg-raw-data",
+    "title": "MSG Raw Data",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "MSG Raw Data: SEVIRI discs from Meteosat at 1686.83 MHz (needs a dish)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.himawaricast",
+    "title": "HimawariCast",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "HimawariCast: Himawari full-disc pictures by C-band DVB-S2 (needs a dish)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.geonetcast",
+    "title": "GeoNetCast",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "GeoNetCast: weather product files by C-band DVB-S2 (needs a dish and 52 Msps)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "weather-sats-high-rate.goes-grb",
+    "title": "GOES GRB",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "GOES GRB: ABI / SUVI / GLM rebroadcast (needs a dish, 12 Msps)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "weather-sats-high-rate.goes-gvar",
+    "title": "GOES GVAR",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "GOES GVAR: imager broadcast of EWS-G2 (needs a dish)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.goes-cda",
+    "title": "GOES CDA",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "GOES CDA: telemetry frames at 1693 MHz (needs a dish)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.goes-mdl",
+    "title": "GOES MDL",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "GOES MDL: multi-use data link frames (needs a dish)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.gk-2a-uhrit",
+    "title": "GK-2A UHRIT",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "GK-2A UHRIT: xRIT files at X-band (dish, 28 Msps)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "weather-sats-high-rate.gk-2a-cdas",
+    "title": "GK-2A CDAS",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "GK-2A CDAS: frames (needs a dish, 8 Msps)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "weather-sats-high-rate.s-band-ccsds",
+    "title": "S-band CCSDS",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "S-band CCSDS: satellite table, frames (needs a tracking dish)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.jpss-hrd-npp-noaa-20",
+    "title": "JPSS HRD (NPP, NOAA-20)",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "JPSS HRD (NPP, NOAA-20): X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.jpss-hrd-noaa-21",
+    "title": "JPSS HRD (NOAA-21)",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "JPSS HRD (NOAA-21): X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.eos-db-aqua-aura",
+    "title": "EOS DB (Aqua, Aura)",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "EOS DB (Aqua, Aura): X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.eos-db-terra",
+    "title": "EOS DB (Terra)",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "EOS DB (Terra): X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.metop-x-band-dump",
+    "title": "MetOp X-band dump",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "MetOp X-band dump: X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.metop-sg-ddb",
+    "title": "MetOp-SG DDB",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "MetOp-SG DDB: X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.landsat-8-9-x-band",
+    "title": "Landsat 8/9 X-band",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Landsat 8/9 X-band: X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.landsat-8-9-s-band",
+    "title": "Landsat 8/9 S-band",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Landsat 8/9 S-band: satellite direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.proba-s-band-dump",
+    "title": "Proba S-band dump",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Proba S-band dump: satellite direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.proba-v-x-band-dump",
+    "title": "Proba-V X-band dump",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Proba-V X-band dump: X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.gcom-w1",
+    "title": "GCOM-W1",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "GCOM-W1: X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.gcom-c1",
+    "title": "GCOM-C1",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "GCOM-C1: X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.stereo-high-rate",
+    "title": "STEREO high rate",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "STEREO high rate: satellite direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.oceansat-2-db",
+    "title": "Oceansat-2 DB",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Oceansat-2 DB: X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.oceansat-3-l-band",
+    "title": "Oceansat-3 L-band",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Oceansat-3 L-band: satellite direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.saral-l-band",
+    "title": "Saral L-band",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Saral L-band: satellite direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.oceansat-3-x-band-dump",
+    "title": "Oceansat-3 X-band dump",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Oceansat-3 X-band dump: X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.saral-x-band-dump",
+    "title": "Saral X-band dump",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Saral X-band dump: X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.kanopus-v",
+    "title": "Kanopus-V",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "Kanopus-V: X-band direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.dmsp-rtd",
+    "title": "DMSP RTD",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "DMSP RTD: satellite direct downlink, needs a dish; recordings",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sats-high-rate.fy-3-ahrpt",
+    "title": "FY-3 AHRPT",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "FY-3 AHRPT: Fengyun-3 VIRR / MERSI pictures at 1.7 GHz (needs a dish and a fast radio)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "weather-sats-high-rate.fy-3-mpt",
+    "title": "FY-3 MPT",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "FY-3 MPT: Fengyun-3 MERSI pictures in X-band (needs a dish, a down-converter and a very fast radio)",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "weather-sats-high-rate.goes-sd",
+    "title": "GOES SD",
+    "category": "气象卫星高速",
+    "categoryEn": "Weather Sats - High Rate",
+    "summary": "GOES SD: raw imager data of EWS-G2 on 1676 MHz (needs a dish)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "weather-sondes.noaa-weather-radio-same",
+    "title": "NOAA Weather Radio SAME",
+    "category": "气象与探空",
+    "categoryEn": "Weather & Sondes",
+    "summary": "NOAA Weather Radio SAME: weather and emergency alerts, decoded and explained (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "weather-sondes.radiosonde",
+    "title": "Radiosonde",
+    "category": "气象与探空",
+    "categoryEn": "Weather & Sondes",
+    "summary": "Radiosonde weather balloons: position, altitude and weather data",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "weather-sondes.horus-balloons",
+    "title": "Horus balloons",
+    "category": "气象与探空",
+    "categoryEn": "Weather & Sondes",
+    "summary": "Horus Binary and RTTY high-altitude balloons: position, altitude, temperature, voltage, satellites (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "weather-sondes.time-signals",
+    "title": "Time signals",
+    "category": "气象与探空",
+    "categoryEn": "Weather & Sondes",
+    "summary": "Time signals: the time stations and your computer clock against them",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "weather-sondes.e-czas-225-khz-poland",
+    "title": "e-Czas (225 kHz, Poland)",
+    "category": "气象与探空",
+    "categoryEn": "Weather & Sondes",
+    "summary": "e-Czas: Polish official time on 225 kHz long wave, decoded; needs a long-wave capable radio or an upconverter",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "weather-sondes.ssdv-pictures",
+    "title": "SSDV pictures",
+    "category": "气象与探空",
+    "categoryEn": "Weather & Sondes",
+    "summary": "SSDV: balloon and satellite pictures, built up packet by packet",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.radio-jove-bursts",
+    "title": "Radio Jove bursts",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Radio Jove: burst list",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.beacon-propagation-monitor",
+    "title": "Beacon propagation monitor",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Beacon monitor: path class, level, Doppler spread",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.fading-analyser",
+    "title": "Fading analyser",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Fading: K-factor, fade rate and depth, Doppler spread",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.sferics-lightning",
+    "title": "Sferics (lightning)",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Sferics: lightning strikes counted from their radio crackle",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.lightning-position-network",
+    "title": "Lightning position (network)",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Lightning position: strikes located from several stations' arrival times",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.schumann-resonance-monitor",
+    "title": "Schumann resonance monitor",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Schumann resonances: ELF peaks near 7.83 Hz, a spectrogram, the fundamental over time and transient events (needs an ELF sensor input)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.whistler-and-tweek-detector",
+    "title": "Whistler and tweek detector",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Whistlers and tweeks: VLF lightning-launched tones found in a spectrogram, with time and dispersion (needs a VLF audio input)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.radio-jove",
+    "title": "Radio Jove",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Radio Jove: bursts and the background at 20.1 MHz in a spectrogram, with an event list and CSV (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.e-callisto-solar-bursts",
+    "title": "e-CALLISTO solar bursts",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "e-CALLISTO style solar bursts: spectrogram, burst list with drift rate, CSV (one capture of the radio, no frequency sweep)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.supersid-vlf",
+    "title": "SuperSID (VLF)",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "SuperSID: VLF station levels and the sudden changes of solar flares, receive only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.riometer",
+    "title": "Riometer",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Riometer: ionospheric absorption from the cosmic noise level, receive only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.pulsar-folding",
+    "title": "Pulsar folding",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Pulsar folding: dedisperse and fold a record to find a pulsar, needs a dish or array",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.meteor-scatter",
+    "title": "Meteor scatter",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Meteor scatter: pings of meteor trails reflecting a distant beacon, counted and logged",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.ionospheric-sounders",
+    "title": "Ionospheric sounders",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Ionospheric sounders: chirp ionosondes and the ionogram they give",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "science-sensing.radio-astronomy",
+    "title": "Radio astronomy",
+    "category": "科学与探测",
+    "categoryEn": "Science & Sensing",
+    "summary": "Radio astronomy: the hydrogen line of the Milky Way",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.dmr",
+    "title": "DMR",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "DMR (Digital Mobile Radio), two-slot TDMA",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.digital-voice-auto",
+    "title": "Digital voice (auto)",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "Digital voice, automatic: every system in the span found from the signal itself, with how sure",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.nxdn",
+    "title": "NXDN",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "NXDN: unit IDs, talkgroups, status and short data, site information",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.p25",
+    "title": "P25",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "P25: talkgroups, unit IDs, trunking sites and channels, voice grants (receive only; encrypted calls are only reported)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.p25-phase-2",
+    "title": "P25 Phase 2",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "P25 Phase 2: two time slots, talkgroups, unit IDs, voice channel grants, site status (receive only; encrypted calls are only reported; AMBE+2 voice ne",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.dpmr-pmr446",
+    "title": "dPMR / PMR446",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "dPMR: own and called IDs, colour codes, status and short messages, PMR446 channel scan",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.cb-radio",
+    "title": "CB radio",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "CB radio: channel 9 and 19, AM / FM / USB / LSB per transmission, a busy-channel list, call log and recording (receive only)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.frs-gmrs",
+    "title": "FRS / GMRS",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "FRS / GMRS: channels 1 to 22, the CTCSS / DCS tone heard on each, call log and recording (receive only)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.pmr446-analog",
+    "title": "PMR446 analog",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "PMR446 analog: channels 1 to 16, the CTCSS / DCS tone heard on each, call log and recording (receive only)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.fm-two-way-radio",
+    "title": "FM (two-way radio)",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "FM two-way radio: PMR446, FRS / GMRS, MURS and business channels, in the general receiver (narrow FM, squelch on)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.mdc-1200",
+    "title": "MDC-1200",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "MDC-1200: unit ID, opcode and argument of each burst, with the carrier it came on (receive only; Kenwood FleetSync is a separate mode)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.wireless-mic-finder",
+    "title": "Wireless mic finder",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "Wireless mic finder: candidates in the microphone bands, analog FM or not, audio of the one you pick (needs a wide radio)",
+    "tier": "P1",
+    "wideband": true
+  },
+  {
+    "id": "two-way-radio.kenwood-fleetsync",
+    "title": "Kenwood FleetSync",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "Kenwood FleetSync: fleet and unit number of each burst, with the carrier it came on (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.tone-decoders-ctcss-dcs-dtmf-selcall",
+    "title": "Tone decoders (CTCSS, DCS, DTMF, selcall)",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "Tone decoders: CTCSS, DCS, DTMF, ZVEI / CCIR / EEA selcall, SELCAL and two-tone pages from FM audio or a sound card",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.tetra",
+    "title": "TETRA",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "TETRA: the public broadcast information of TETRA cells",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.tetrapol",
+    "title": "TETRAPOL",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "TETRAPOL: system information and clear-call voice (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.mpt1327-trunking",
+    "title": "MPT1327 trunking",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "MPT1327 trunking: the control channel messages of analog trunked radio systems",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.ltr-trunking",
+    "title": "LTR trunking",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "LTR trunking: the subaudible control words of an analog trunked system",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.motorola-type-ii",
+    "title": "Motorola Type II",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "Motorola Type II trunking: SmartNet and SmartZone control channels and voice calls",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.tetra-dmo",
+    "title": "TETRA DMO",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "TETRA Direct Mode: DSB and DNB bursts, DM-SETUP and the calls",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.opensky-identifier",
+    "title": "OpenSky identifier",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "OpenSky: identification only, the channel is measured and nothing is decoded",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.edacs-trunking",
+    "title": "EDACS trunking",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "EDACS trunking: control channel frames, calls and analog voice following of a trunked system",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.voice-inversion-scrambler",
+    "title": "Voice inversion scrambler",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "Voice inversion scrambler: detection and descrambling of full-band inversion",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "two-way-radio.dcr-japan-digital-convenience-radio",
+    "title": "DCR (Japan digital convenience radio)",
+    "category": "对讲与集群",
+    "categoryEn": "Two-way Radio",
+    "summary": "DCR: user codes, call signs, calls and data (351 MHz channel scan)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.end-of-train-aar-eot-hot",
+    "title": "End of train (AAR EOT/HOT)",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "End of train: US freight train telemetry",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.cell-towers",
+    "title": "Cell towers",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "Cell towers: the public broadcast information of LTE cells",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.5g-nr-cells",
+    "title": "5G NR cells",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "5G NR cells: the public broadcast of NR cells (PSS / SSS / PBCH, MIB)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.nb-iot-cells",
+    "title": "NB-IoT cells",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "NB-IoT cells: the public broadcast information of narrowband IoT carriers (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.gsm-r",
+    "title": "GSM-R",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "GSM-R: the public broadcast information of railway GSM cells",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.klw",
+    "title": "KLW",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "KLW: railway end-of-train data",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.tdcs",
+    "title": "TDCS",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "TDCS: railway train dispatch data",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.lbj",
+    "title": "LBJ",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "LBJ: railway train warning broadcasts (821 MHz)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.umts-cells",
+    "title": "UMTS cells",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "UMTS: 3G cells by primary scrambling code",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.cdma2000-cells",
+    "title": "CDMA2000 cells",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "CDMA2000: base stations by pilot PN, SID / NID and system time from the Sync Channel",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.td-scdma-cells",
+    "title": "TD-SCDMA cells",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "TD-SCDMA: cells by SYNC-DL code and cell parameter",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "cellular-rail.ebicab-eurobalise-needs-a-user-test",
+    "title": "EBICab / Eurobalise (needs a user test)",
+    "category": "蜂窝与铁路",
+    "categoryEn": "Cellular & Rail",
+    "summary": "Balise up-link: Eurobalise telegrams (SUBSET-036); EBICab bursts listed only (needs a user test)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "pagers.ermes-paging",
+    "title": "ERMES paging",
+    "category": "寻呼",
+    "categoryEn": "Pagers",
+    "summary": "ERMES: European paging on 169 MHz",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "pagers.mobitex",
+    "title": "MOBITEX",
+    "category": "寻呼",
+    "categoryEn": "Pagers",
+    "summary": "MOBITEX: packet data frames from base stations (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "pagers.pocsag",
+    "title": "POCSAG",
+    "category": "寻呼",
+    "categoryEn": "Pagers",
+    "summary": "POCSAG pager messages",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "pagers.flex",
+    "title": "FLEX",
+    "category": "寻呼",
+    "categoryEn": "Pagers",
+    "summary": "FLEX pager messages",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "pagers.golay-paging-gsc",
+    "title": "Golay paging (GSC)",
+    "category": "寻呼",
+    "categoryEn": "Pagers",
+    "summary": "GSC pager messages",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "pagers.multitone-paging",
+    "title": "Multitone Paging",
+    "category": "寻呼",
+    "categoryEn": "Pagers",
+    "summary": "Multitone Paging: tone and FFSK pagers for hospitals and sites, detector only (receive only)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.em4100-lf-rfid-125-khz",
+    "title": "EM4100 LF RFID (125 kHz)",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "EM4100 tags: ID and modulation depth",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.uhf-rfid-reader-epc-gen2",
+    "title": "UHF RFID reader (EPC Gen2)",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "UHF RFID: reader commands, Tari and tag rate",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.qi-wireless-charging",
+    "title": "Qi wireless charging",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "Qi: packets from the phone to the charger",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.ook-ask-pulse-analyser",
+    "title": "OOK / ASK pulse analyser",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "OOK analyser: modulation, bits, timings, repeats",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.ism-sensors",
+    "title": "ISM sensors",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "ISM sensors: weather stations, TPMS, remotes and meters around you (the rtl_433 idea)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.sub-ghz-sensors",
+    "title": "Sub-GHz sensors",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "Sub-GHz sensors: the rtl_433 decoders with a live sensor list, history, export and an unknown signal analyser (RTL-SDR or HackRF at 250 kHz and up)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.ant-sensors",
+    "title": "ANT+ sensors",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "ANT+ sensors: heart rate, bike speed, cadence, power and footpod data on 2457 MHz",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.dect-cordless-phones",
+    "title": "DECT cordless phones",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "DECT: cordless phone base stations and carriers on 1880 - 1900 MHz (no voice)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.wireless-m-bus-meters",
+    "title": "Wireless M-Bus (meters)",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "Wireless M-Bus: the utility meters around you, their IDs and readings (encrypted data stays encrypted)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.nfc-rfid-13-56-mhz",
+    "title": "NFC / RFID 13.56 MHz",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "NFC / RFID 13.56 MHz: ISO 14443 A/B and ISO 15693 frames, tag UIDs and NDEF (receive only, nothing cloned)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.z-wave",
+    "title": "Z-Wave",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "Z-Wave: smart home networks, nodes and commands from the headers (receive only, encrypted payloads stay encrypted)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "smart-devices-rfid.scada-radio-telemetry-modbus-dnp3",
+    "title": "SCADA radio telemetry (Modbus, DNP3)",
+    "category": "智能设备与RFID",
+    "categoryEn": "Smart Devices & RFID",
+    "summary": "SCADA telemetry: Modbus RTU and DNP3 over utility data radios (receive only; check local law)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.lorawan",
+    "title": "LoRaWAN",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "LoRaWAN: IoT devices around you, from the headers every gateway receives",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.lr-fhss",
+    "title": "LR-FHSS",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "LR-FHSS: long-range hopping LoRa uplinks, with hop pattern, DevAddr and frame counter",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.meshtastic",
+    "title": "Meshtastic",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "Meshtastic: LoRa mesh network nodes and messages",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.meshcore",
+    "title": "MeshCore",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "MeshCore: LoRa mesh network nodes and messages",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.zigbee-802-15-4",
+    "title": "Zigbee / 802.15.4",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "Zigbee / 802.15.4: networks and devices from the headers every sniffer sees (receive only, no decryption; needs a fast 2.4 GHz radio)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.wirelesshart",
+    "title": "WirelessHART",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "WirelessHART: networks, devices and packet types from the link and network headers (payloads encrypted)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.thread",
+    "title": "Thread",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "Thread: networks and devices from beacons and 802.15.4 headers, 6LoWPAN where sent in the clear (receive only, encrypted traffic is shown as encrypted",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.wi-fi-halow-802-11ah",
+    "title": "Wi-Fi HaLow (802.11ah)",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "Wi-Fi HaLow / 802.11ah: the long-range sub-GHz networks around you from their beacons (receive only, no decryption)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.amazon-sidewalk",
+    "title": "Amazon Sidewalk",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "Amazon Sidewalk: sub-GHz FSK beacons and frame headers, payloads encrypted",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.wi-sun-fan",
+    "title": "Wi-SUN FAN",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "Wi-SUN FAN: smart meter and street light mesh networks, nodes and links (receive only, no decryption)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.lora-raw",
+    "title": "LoRa (raw)",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "LoRa (raw): point-to-point LoRa frames as hex and text, SF / bandwidth set or searched (receive only, no decryption)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.sigfox",
+    "title": "Sigfox",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "Sigfox: uplink device IDs, counters and payloads at 868 / 902 MHz (receive only, no keys)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.lorawan-all-channels",
+    "title": "LoRaWAN (all channels)",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "LoRaWAN (all channels): every channel of a regional plan at once, headers only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.reticulum-rnode",
+    "title": "Reticulum (RNode)",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "Reticulum / RNode: LoRa mesh network monitor. Tune the channel and pick bandwidth and spreading factor under Advanced, or leave the automatic search o",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "mesh-lora.mioty",
+    "title": "mioty",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "mioty: telegram-splitting LPWAN for sensors (868 MHz in Europe). Tune the channel centre (868.18 MHz), 1 Msps or more. Uplink only",
+    "tier": "P1",
+    "wideband": true
+  },
+  {
+    "id": "mesh-lora.dect-nr",
+    "title": "DECT NR+",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "DECT NR+ (ETSI TS 103 636): the license-exempt 1.9 GHz mesh standard. Tune the channel centre (1881.792 MHz and up in 0.864 MHz steps), 4 Msps. Contro",
+    "tier": "P1",
+    "wideband": true
+  },
+  {
+    "id": "mesh-lora.flipper-zero-sub-ghz-chat",
+    "title": "Flipper Zero Sub-GHz chat",
+    "category": "Mesh与LoRa",
+    "categoryEn": "Mesh & LoRa",
+    "summary": "Flipper Zero Sub-GHz chat: talk to Flippers on 433.92 MHz, plain or AES-encrypted (receive and send)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radio-control-drones.rc-model-ppm-72-mhz",
+    "title": "RC model PPM (72 MHz)",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "RC model PPM: channel count and stick values",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radio-control-drones.motorola-dtr-900-mhz-fhss",
+    "title": "Motorola DTR (900 MHz FHSS)",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "DTR 900 MHz hopsets, dwell and hop map",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radio-control-drones.expresslrs",
+    "title": "ExpressLRS",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "ExpressLRS: open-source RC link. Receive only. Tune the middle of the hop plan (EU868 866.4 MHz) with a wide sample rate",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radio-control-drones.mavlink-sik-radio",
+    "title": "MAVLink (SiK radio)",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "MAVLink over SiK telemetry radios (ArduPilot, PX4). Receive only. A wider capture covers more hop channels",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radio-control-drones.frsky-rc-d8-d16",
+    "title": "FrSky RC (D8 / D16)",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "FrSky ACCST D8 / D16: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radio-control-drones.flysky-rc-afhds-2a",
+    "title": "FlySky RC (AFHDS / 2A)",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "FlySky AFHDS / AFHDS 2A: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radio-control-drones.futaba-rc-s-fhss",
+    "title": "Futaba RC (S-FHSS)",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "Futaba S-FHSS: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radio-control-drones.spektrum-rc-dsm2-dsmx",
+    "title": "Spektrum RC (DSM2 / DSMX)",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "Spektrum DSM2 / DSMX: 2.4 GHz RC link monitor, receive only. 8 Msps or more around 2.44 GHz",
+    "tier": "P1",
+    "wideband": true
+  },
+  {
+    "id": "radio-control-drones.tbs-crossfire",
+    "title": "TBS Crossfire",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "TBS Crossfire: long-range RC link recognised and measured (protocol not public)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "radio-control-drones.wfb-ng-openhd",
+    "title": "wfb-ng / OpenHD",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "wfb-ng / OpenHD: open digital video links for drones (Wi-Fi radios in monitor mode). Receive only. 20 Msps. Video stays encrypted, structure only",
+    "tier": "P2",
+    "wideband": true
+  },
+  {
+    "id": "radio-control-drones.nrf24l01-needs-a-user-test",
+    "title": "nRF24L01 (needs a user test)",
+    "category": "航模遥控",
+    "categoryEn": "Radio Control & Drones",
+    "summary": "nRF24L01: Enhanced ShockBurst frames of mice, sensors and remotes on one 2.4 GHz channel (needs a 2.4 GHz SDR)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "wireless-networks.auracast",
+    "title": "Auracast",
+    "category": "无线网络",
+    "categoryEn": "Wireless Networks",
+    "summary": "Auracast: Bluetooth LE Audio broadcasts, with name, language and LC3 sound",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "wireless-networks.bluetooth-le",
+    "title": "Bluetooth LE",
+    "category": "无线网络",
+    "categoryEn": "Wireless Networks",
+    "summary": "Bluetooth LE: the advertising packets devices broadcast openly",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "wireless-networks.ble-tracker-detector",
+    "title": "BLE tracker detector",
+    "category": "无线网络",
+    "categoryEn": "Wireless Networks",
+    "summary": "BLE tracker detector: item trackers around you, and an alert for one that follows you",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "wireless-networks.esp-now",
+    "title": "ESP-NOW",
+    "category": "无线网络",
+    "categoryEn": "Wireless Networks",
+    "summary": "ESP-NOW: ESP8266 / ESP32 packets on a 2.4 GHz Wi-Fi channel, devices and payloads (receive only; needs 20 MHz of bandwidth)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "wireless-networks.bluetooth-classic",
+    "title": "Bluetooth Classic",
+    "category": "无线网络",
+    "categoryEn": "Wireless Networks",
+    "summary": "Bluetooth Classic: devices and piconets by LAP, discoverable devices with address and class of device (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "wireless-networks.wi-fi-networks",
+    "title": "Wi-Fi networks",
+    "category": "无线网络",
+    "categoryEn": "Wireless Networks",
+    "summary": "Wi-Fi networks: the access points around you, from the beacons they broadcast",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "wireless-networks.new-packet-radio-npr-70",
+    "title": "New Packet Radio (NPR-70)",
+    "category": "无线网络",
+    "categoryEn": "Wireless Networks",
+    "summary": "New Packet Radio (NPR-70): 4GFSK IP modems on 70 cm. Tune the channel centre, 4 Msps. Sync words and network ID only",
+    "tier": "P1",
+    "wideband": true
+  },
+  {
+    "id": "wireless-networks.winmor",
+    "title": "WINMOR",
+    "category": "无线网络",
+    "categoryEn": "Wireless Networks",
+    "summary": "WINMOR: Winlink HF sound card modem, retired in 2020. Tune the dial frequency (upper sideband), any sample rate. Pilot detection only",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "vehicles-roads.dsrc-road-toll-en-12253",
+    "title": "DSRC road toll (EN 12253)",
+    "category": "车辆与道路",
+    "categoryEn": "Vehicles & Roads",
+    "summary": "Road toll beacons: frame structure only",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "vehicles-roads.802-11p-v2x-its-g5-dsrc",
+    "title": "802.11p V2X (ITS-G5, DSRC)",
+    "category": "车辆与道路",
+    "categoryEn": "Vehicles & Roads",
+    "summary": "802.11p: vehicle safety messages on 5.9 GHz",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "vehicles-roads.c-v2x-structure",
+    "title": "C-V2X (structure)",
+    "category": "车辆与道路",
+    "categoryEn": "Vehicles & Roads",
+    "summary": "C-V2X: LTE sidelink, structure only",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.qrss-grabber",
+    "title": "QRSS grabber",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "QRSS: very slow Morse read from a spectrogram, receive only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.dfcw-grabber",
+    "title": "DFCW grabber",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "DFCW: slow Morse with a frequency for dots and one for dashes, receive only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.fsk441",
+    "title": "FSK441",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "FSK441: meteor scatter pings, 441 baud 4-FSK, receive only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.jt6m",
+    "title": "JT6M",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "JT6M: 6 m meteor and ionospheric scatter, 44-tone FSK, receive only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.moon-echo-eme-test",
+    "title": "Moon echo (EME) test",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "Moon echo test: delay, Doppler shift, level and spread of your own signal reflected from the Moon (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.aurora-es-tep-beacons",
+    "title": "Aurora / Es / TEP beacons",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "Beacon events: openings of a VHF beacon logged with time, S/N, Doppler width and a character class (aurora / TEP / sporadic-E like)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.iscat",
+    "title": "ISCAT",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "ISCAT: 42-tone scatter mode, A and B found automatically, receive only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.pi4",
+    "title": "PI4",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "PI4: microwave beacon mode, 27 s frames with an 8 character message, receive only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.ft8",
+    "title": "FT8",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "FT8: weak-signal amateur contacts",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.ft4",
+    "title": "FT4",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "FT4: fast weak-signal amateur contacts",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.ft2",
+    "title": "FT2",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "FT2: the fastest of the FT modes",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.wspr",
+    "title": "WSPR",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "WSPR: weak-signal propagation reports",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.jt65",
+    "title": "JT65",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "JT65: weak-signal amateur contacts and EME",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.jt9",
+    "title": "JT9",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "JT9: narrow weak-signal amateur contacts",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.q65",
+    "title": "Q65",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "Q65: weak-signal, EME and scatter contacts",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.fst4",
+    "title": "FST4",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "FST4: slow weak-signal contacts and FST4W beacons",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.msk144",
+    "title": "MSK144",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "MSK144: meteor scatter bursts",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-weak-signal.jt4",
+    "title": "JT4",
+    "category": "业余弱信号",
+    "categoryEn": "Amateur - Weak Signal",
+    "summary": "JT4: EME and weak-signal contacts",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.passband-signal-classifier",
+    "title": "Passband signal classifier",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "Passband: what each signal in 48 kHz is",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.throb",
+    "title": "Throb",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "Throb: two-tone keyboard mode, six variants found automatically, receive only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.psk31",
+    "title": "PSK31",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "PSK31: keyboard chat, every signal in the passband",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.mt63",
+    "title": "MT63",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "MT63: robust keyboard chat on 64 carriers",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.fsq",
+    "title": "FSQ",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "FSQ: directed keyboard chat on 33 tones",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.ifkp",
+    "title": "IFKP",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "IFKP: keyboard chat on 33 tones, three speeds",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.sitor",
+    "title": "SITOR",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "SITOR: the text of CCIR 476 FEC broadcasts (SITOR-B) and ARQ links (SITOR-A / AMTOR), found automatically",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.ardop",
+    "title": "ARDOP",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "ARDOP: Winlink HF modem frames, monitor only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.js8call",
+    "title": "JS8Call",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "JS8Call: weak-signal messages, heartbeats and relays",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.rtty",
+    "title": "RTTY",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "RTTY: radio teletype text",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.cw",
+    "title": "CW",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "CW: Morse code from every signal in the window, speed and callsigns",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.olivia",
+    "title": "Olivia",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "Olivia: text that gets through noise",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.contestia",
+    "title": "Contestia",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "Contestia: Olivia's faster cousin",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.mfsk",
+    "title": "MFSK",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "MFSK: error-corrected keyboard text",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.thor",
+    "title": "THOR",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "THOR: robust keyboard text",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.dominoex",
+    "title": "DominoEX",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "DominoEX: keyboard text that ignores tuning",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.cp16",
+    "title": "CP16",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "CP16: Chinese characters drawn on the waterfall by 16 carriers (CRAC)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.hellschreiber",
+    "title": "Hellschreiber",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "Hell: text drawn as a picture",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-text-modes.ros-hf",
+    "title": "ROS (HF)",
+    "category": "业余文本",
+    "categoryEn": "Amateur - Text Modes",
+    "summary": "ROS (HF): detects the ROS weak-signal mode and its sub-mode, marks it on the waterfall; text decoding partial (needs a public spec)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-images-data.sstv",
+    "title": "SSTV",
+    "category": "业余图像与数据",
+    "categoryEn": "Amateur - Images & Data",
+    "summary": "SSTV: slow-scan television pictures",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "amateur-images-data.hamdrm",
+    "title": "HamDRM",
+    "category": "业余图像与数据",
+    "categoryEn": "Amateur - Images & Data",
+    "summary": "HamDRM: digital SSTV pictures (EasyPal, QSSTV DRM)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.simplex-fm",
+    "title": "Simplex FM",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "Simplex FM: amateur voice on 2 m, 70 cm and 10 m, in the general receiver (narrow FM, squelch on)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.cats",
+    "title": "CATS",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "CATS: balloon packet radio, 9600 bd 2-FSK, callsign, position, altitude, comment",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.freedv",
+    "title": "FreeDV",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "FreeDV: open digital voice on HF",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.m17",
+    "title": "M17",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "M17: open digital voice, text messages and positions on VHF / UHF",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.d-star",
+    "title": "D-STAR",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "D-STAR: callsigns, repeaters, messages and D-PRS positions on VHF / UHF",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.yaesu-fusion",
+    "title": "Yaesu Fusion",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "Yaesu Fusion: source / destination callsigns, repeater, call mode and slow data (voice only with a codec you install)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.aprs-afsk",
+    "title": "APRS (AFSK)",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "APRS and AX.25 packet radio, 1200 bd AFSK on VHF (not LoRa APRS)",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.lora-aprs",
+    "title": "LoRa APRS",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "LoRa APRS: APRS stations over LoRa on 433 MHz",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.meshcom",
+    "title": "MeshCom",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "MeshCom: amateur LoRa mesh messages and positions on 433 MHz",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.ham-fm-repeaters",
+    "title": "Ham FM repeaters",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "Ham FM repeaters: 2 m and 70 cm outputs with offsets, the tone heard on each, call log and recording (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "amateur-voice-packet.hf-packet-300-bd",
+    "title": "HF packet 300 Bd",
+    "category": "业余语音与分组",
+    "categoryEn": "Amateur - Voice & Packet",
+    "summary": "HF packet 300 Bd: AX.25 frames, full decode",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.pactor-ii",
+    "title": "PACTOR-II",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "PACTOR-II: HF D-PSK carriers, symbols and frame structure (physical layer, PACTOR-II text unvalidated)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.pactor-iii",
+    "title": "PACTOR-III",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "PACTOR-III: HF multi-carrier D-PSK, carrier set and frame structure (physical layer only; no text)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.pactor-iv",
+    "title": "PACTOR-IV",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "PACTOR-IV: HF 1800 baud single carrier, detection and constellation estimate (physical layer only; no text)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.mil-std-188-110-serial",
+    "title": "MIL-STD-188-110 serial",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "MIL-STD-188-110: serial tone HF data modem with STANAG 5066 framing",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.stanag-4285",
+    "title": "STANAG 4285",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "STANAG 4285: NATO HF data modem with STANAG 5066 framing",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.stanag-4539",
+    "title": "STANAG 4539",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "STANAG 4539: MIL-STD-188-110C high-rate HF data modem, 3200 to 12800 bit/s",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.3g-ale",
+    "title": "3G-ALE",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "3G-ALE: third-generation HF link setup, traffic management and HDL / LDL data bursts BW0 to BW4",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.link-11-clew",
+    "title": "Link 11 CLEW",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "Link 11 CLEW: message detector and frame structure, no data",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.arq-e",
+    "title": "ARQ-E",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "ARQ-E: HF duplex ARQ teleprinter",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.arq-n",
+    "title": "ARQ-N",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "ARQ-N: HF duplex ARQ teleprinter",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.autospec",
+    "title": "AUTOSPEC",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "AUTOSPEC: HF FEC teleprinter",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.spread",
+    "title": "SPREAD",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "SPREAD: HF FEC teleprinter with bit spreading",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.g-tor",
+    "title": "G-TOR",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "G-TOR: HF ARQ monitor",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.robust-packet-rpr-needs-a-user-test",
+    "title": "Robust Packet (RPR, needs a user test)",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "Robust Packet: HF AX.25 packet, 8 OFDM carriers, speed level and bursts (physical layer only, needs a recording)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.hf-ale",
+    "title": "HF ALE",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "HF ALE: who calls whom, soundings and AMD messages",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-data.pactor-i-experimental",
+    "title": "PACTOR-I (experimental)",
+    "category": "HF数据",
+    "categoryEn": "HF Data",
+    "summary": "PACTOR-I: HF ARQ and FEC packets of both stations, monitor only (experimental)",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.stanag-4481-fsk",
+    "title": "STANAG 4481 FSK",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "STANAG 4481 FSK: naval broadcast, single or 16-channel FSK, plain text shown",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.piccolo-mk-vi",
+    "title": "Piccolo Mk VI",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "Piccolo Mk VI: HF MFSK teleprinter",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.coquelet-8",
+    "title": "Coquelet-8",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "Coquelet-8: HF MFSK teleprinter",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.cis-36-50-50-50-bee",
+    "title": "CIS-36-50 / 50-50 (BEE)",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "CIS-36-50 / CIS-50-50 (BEE): message framing of the Russian Navy FSK system, characters as hex (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.cis-14",
+    "title": "CIS-14",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "CIS-14: 96 Bd FSK, 14-bit frames shown raw (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.cis-12-ms5",
+    "title": "CIS-12 (MS5)",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "CIS-12 (MS5): 12-carrier PSK modem, pilot and phase steps (physical layer only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.cis-36-mfsk",
+    "title": "CIS-36 (MFSK)",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "CIS-36 MFSK: identification only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.cis-ofdm-hdr",
+    "title": "CIS OFDM HDR",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "CIS OFDM HDR (CIS-45 / 60 / 93): identification only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.cis-128",
+    "title": "CIS-128",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "CIS-128: identification only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.cis-3000",
+    "title": "CIS-3000",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "CIS-3000: identification only",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.fsk-modems-bell-103-v-21-v-23-bell-202",
+    "title": "FSK modems (Bell 103, V.21, V.23, Bell 202)",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "FSK modems: Bell 103, V.21, V.23 and Bell 202 bytes",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.xpa-10-20-bd",
+    "title": "XPA (10 / 20 Bd)",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "XPA: five-figure groups of the 10 / 20 Bd MFSK number sender",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.xpa2",
+    "title": "XPA2",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "XPA2: five-figure groups of the 7.8 Bd MFSK number sender",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.crowd36",
+    "title": "CROWD36",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "CROWD36: characters of the 34-tone 40 Bd MFSK",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.fsk200-500-f01",
+    "title": "FSK200/500 (F01)",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "FSK200/500 (F01): figure groups of the 200 Bd FSK",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.fsk200-1000-f06-f06a",
+    "title": "FSK200/1000 (F06, F06a)",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "FSK200/1000 (F06, F06a): blocks, figure groups and files",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-telegraph-fsk.gw-fsk-100-bd",
+    "title": "GW FSK (100 Bd)",
+    "category": "HF电报与FSK",
+    "categoryEn": "HF Telegraph & FSK",
+    "summary": "GW FSK: Globe Wireless channel markers, ship packets and positions",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-monitoring.efr-teleswitch",
+    "title": "EFR teleswitch",
+    "category": "HF监测",
+    "categoryEn": "HF Monitoring",
+    "summary": "EFR: DCF49 / DCF39 radio teleswitch telegrams",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-monitoring.uvb-76-buzzer-monitor",
+    "title": "UVB-76 buzzer monitor",
+    "category": "HF监测",
+    "categoryEn": "HF Monitoring",
+    "summary": "UVB-76: buzz rate and breaks",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-monitoring.vlf-msk-transmitter-monitor",
+    "title": "VLF MSK transmitter monitor",
+    "category": "HF监测",
+    "categoryEn": "HF Monitoring",
+    "summary": "VLF MSK: carrier, bit rate, on / off",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-monitoring.datawell-buoy-hf-link",
+    "title": "Datawell Buoy HF Link",
+    "category": "HF监测",
+    "categoryEn": "HF Monitoring",
+    "summary": "Datawell Buoy HF Link: wave heights, periods and spectra from wave buoys on HF (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-monitoring.shortwave",
+    "title": "Shortwave",
+    "category": "HF监测",
+    "categoryEn": "HF Monitoring",
+    "summary": "Shortwave listening with one-click decoders: retune and they follow",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-monitoring.hf-waveform-id",
+    "title": "HF waveform ID",
+    "category": "HF监测",
+    "categoryEn": "HF Monitoring",
+    "summary": "HF waveform ID: what kind of HF data signal this is (an estimate; identification only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-monitoring.hf-beacons",
+    "title": "HF beacons",
+    "category": "HF监测",
+    "categoryEn": "HF Monitoring",
+    "summary": "HF beacons: what is open from here, band by band",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "hf-monitoring.hfgcs-hf-voice",
+    "title": "HFGCS / HF voice",
+    "category": "HF监测",
+    "categoryEn": "HF Monitoring",
+    "summary": "HFGCS / HF voice: USB on the HFGCS and VOLMET frequencies, VOLMET minute schedules, a scan that steps through them (receive only)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "receivers-analysers.signal-workbench",
+    "title": "Signal workbench",
+    "category": "接收机与频谱仪",
+    "categoryEn": "Receivers & Analysers",
+    "summary": "Signal workbench: analyse, demodulate and read any recording",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "receivers-analysers.general-receiver",
+    "title": "General receiver",
+    "category": "接收机与频谱仪",
+    "categoryEn": "Receivers & Analysers",
+    "summary": "General receiver: NFM, WFM, AM, USB, LSB and CW anywhere",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "receivers-analysers.spectrum-explorer",
+    "title": "Spectrum explorer",
+    "category": "接收机与频谱仪",
+    "categoryEn": "Receivers & Analysers",
+    "summary": "Spectrum explorer: look, measure and sweep",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "receivers-analysers.spectrum-analyser",
+    "title": "Spectrum analyser",
+    "category": "接收机与频谱仪",
+    "categoryEn": "Receivers & Analysers",
+    "summary": "Spectrum analyser: fast wide sweeps with markers and band labels",
+    "tier": "P0",
+    "wideband": false
+  },
+  {
+    "id": "meters.modulation-quality-mer-meter",
+    "title": "Modulation quality (MER) meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "Modulation quality meter: the MER and EVM of a BPSK, QPSK or 8-PSK carrier found blind (symbol rate, order, carrier offset, roll-off), 300 baud to abo",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.carrier-frequency-accuracy-meter",
+    "title": "Carrier frequency accuracy meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "Carrier frequency accuracy meter: tune a carrier of a known frequency (a time-signal or broadcast station, a GPS-locked beacon) and read the radio's e",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.ptt-and-duty-cycle-logger",
+    "title": "PTT and duty-cycle logger",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "PTT and duty-cycle logger for one 12.5 kHz channel: every transmission with its start, length, strength and the gap since the one before; kerchunks (k",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.sdr-input-health-meter",
+    "title": "SDR input health meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "SDR input health meter: the level of the samples that reach the program (RMS, peak, crest factor, dB re full scale), clipping, the DC offset, and the ",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.phase-noise-meter",
+    "title": "Phase noise meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "Phase noise meter: the single-sideband phase noise of a carrier (a generator, an oscillator, a beacon) in dBc/Hz at 10 Hz to 100 kHz offsets, the spur",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.ssb-transmitter-test-meter",
+    "title": "SSB transmitter test meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "SSB transmitter test meter: tune the dial frequency while the transmitter sends one test tone or two: carrier leak, opposite sideband and audio harmon",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.fm-sinad-meter",
+    "title": "FM SINAD meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "FM SINAD meter: a carrier modulated with a test tone (1 kHz) read through the radio: SINAD in 300 - 3000 Hz (flat weighting), THD, peak deviation and ",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.fsk-parameter-analyser",
+    "title": "FSK parameter analyser",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "FSK parameter analyser for an unknown FSK or GFSK signal: the symbol rate, 2 or 4 levels, the shift, the modulation index (MSK is 0.5), the centre fre",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.noise-figure-y-factor-meter",
+    "title": "Noise figure (Y-factor) meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "Noise figure (Y-factor) meter: switch a noise source on and off in front of the receiver and read the step in the middle 200 kHz of the capture: Y in ",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.cw-keying-quality-meter",
+    "title": "CW keying quality meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "CW keying quality meter for a keyed carrier within 1.5 kHz of the tuned frequency: speed in wpm (PARIS), dit and dah lengths and their ratio (ideal 3)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.noise-floor-logger",
+    "title": "Noise floor logger",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "Noise floor logger for a wide capture: the noise floor in 16 sub-bands, once a second, over hours (the median bin power, so narrow signals do not coun",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.narrowband-fm-deviation-and-ctcss-meter",
+    "title": "Narrowband FM deviation and CTCSS meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "Narrowband FM deviation and CTCSS meter for two-way radio: the voice peak deviation (300 - 3000 Hz), the CTCSS tone (frequency, nearest of the 50 stan",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.afsk-tnc-tone-tuner",
+    "title": "AFSK (TNC) tone tuner",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "AFSK tone tuner for 1200 baud packet (Bell 202, APRS, AX.25) on FM: for each burst the mark and space tones (error against 1200 and 2200 Hz), the twis",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.transmitter-frequency-stability-meter",
+    "title": "Transmitter frequency stability meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "Transmitter frequency stability meter for one channel: for every transmission of a second or more the frequency at the start and at the end, the key-u",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.crest-factor-papr-ccdf-meter",
+    "title": "Crest factor (PAPR / CCDF) meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "Crest factor meter: the distribution of the instantaneous power of the captured signal against its mean: crest factor, and the levels exceeded 10, 1, ",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.occupied-bandwidth-meter",
+    "title": "Occupied bandwidth meter",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "Occupied bandwidth meter (ITU-R SM.328): for the strongest signal of a wide capture, the 99 percent occupied bandwidth, the bandwidths at 3, 6, 20 and",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "meters.sdr-stream-glitch-detector",
+    "title": "SDR stream glitch detector",
+    "category": "测量仪表",
+    "categoryEn": "Meters",
+    "summary": "SDR stream glitch detector, for debugging a radio link or a driver: dropped and repeated samples (a phase step of the strongest steady tone, with the ",
+    "tier": "P2",
+    "wideband": false
+  },
+  {
+    "id": "interference-hunting.power-line-noise-locator",
+    "title": "Power-line noise locator",
+    "category": "干扰查找",
+    "categoryEn": "Interference Hunting",
+    "summary": "Power-line and impulse noise analyser: finds the impulses in a band and measures their rate and level, and tells a repetition at twice the mains frequ",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "interference-hunting.spectrum-occupancy-monitor",
+    "title": "Spectrum occupancy monitor",
+    "category": "干扰查找",
+    "categoryEn": "Interference Hunting",
+    "summary": "Spectrum occupancy monitor: the whole captured span in 25 kHz channels, judged busy or idle every 10 ms against a noise floor that follows the quietes",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "interference-hunting.intermodulation-finder",
+    "title": "Intermodulation finder",
+    "category": "干扰查找",
+    "categoryEn": "Interference Hunting",
+    "summary": "Intermodulation finder for a wide capture: finds the strong signals and the peaks at 2 f1 - f2, 2 f2 - f1 and f2 - f1, and tests whether such a peak f",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "interference-hunting.spur-and-image-finder",
+    "title": "Spur and image finder",
+    "category": "干扰查找",
+    "categoryEn": "Interference Hunting",
+    "summary": "Spur and image finder for your own SDR: the DC spike, the mirror image of each strong signal at -f (image rejection in dB and the gain or phase mismat",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "interference-hunting.frequency-hopper-analyser",
+    "title": "Frequency-hopper analyser",
+    "category": "干扰查找",
+    "categoryEn": "Interference Hunting",
+    "summary": "Frequency-hopper analyser for a wide capture: the hop rate, dwell and guard time, the number of channels, their spacing and the span of one hopper (th",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "interference-hunting.persistent-carrier-birdie-finder",
+    "title": "Persistent carrier (birdie) finder",
+    "category": "干扰查找",
+    "categoryEn": "Interference Hunting",
+    "summary": "Persistent carrier finder for a wide capture: the narrow, steady carriers (birdies, spurs, switching supplies, a neighbour's equipment) present most o",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "interference-hunting.burst-finder",
+    "title": "Burst finder",
+    "category": "干扰查找",
+    "categoryEn": "Interference Hunting",
+    "summary": "Burst finder for a wide capture: every short transmission wherever it is in the span, with frequency, length, bandwidth (narrow or wide) and level, ma",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "interference-hunting.spectral-kurtosis-rfi-finder",
+    "title": "Spectral kurtosis RFI finder",
+    "category": "干扰查找",
+    "categoryEn": "Interference Hunting",
+    "summary": "Spectral kurtosis RFI finder (the estimator used in radio astronomy) for a wide capture: which frequencies hold something that is not Gaussian noise, ",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "plugins.plugins",
+    "title": "Plugins",
+    "category": "插件",
+    "categoryEn": "Plugins",
+    "summary": "Plugins: manage the decoder and action plugins you installed",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "kris-custom-modes.kaal",
+    "title": "KAAL",
+    "category": "自定义模式Kris",
+    "categoryEn": "Kris custom modes",
+    "summary": "KAAL: digital voice with a station beacon, receive and transmit",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "kris-custom-modes.kavb",
+    "title": "KAVB",
+    "category": "自定义模式Kris",
+    "categoryEn": "Kris custom modes",
+    "summary": "KAVB: KAAL video link, 1-2 MHz wide (no video decoder in this build)",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "kris-custom-modes.kait",
+    "title": "KAIT",
+    "category": "自定义模式Kris",
+    "categoryEn": "Kris custom modes",
+    "summary": "KAIT: pictures in 10 s bursts, receive and transmit",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "kris-custom-modes.kapp",
+    "title": "KAPP",
+    "category": "自定义模式Kris",
+    "categoryEn": "Kris custom modes",
+    "summary": "KAPP: KAAL packet data, 100 kHz wide",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "kris-custom-modes.kaft",
+    "title": "KAFT",
+    "category": "自定义模式Kris",
+    "categoryEn": "Kris custom modes",
+    "summary": "KAFT: KAAL file transfer, 200 kHz to 1 MHz wide",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "kris-custom-modes.kaws",
+    "title": "KAWS",
+    "category": "自定义模式Kris",
+    "categoryEn": "Kris custom modes",
+    "summary": "KAWS: HF weak-signal chat and beacons, 2.4 kHz",
+    "tier": "P1",
+    "wideband": false
+  },
+  {
+    "id": "custom-modes.mode-builder",
+    "title": "Mode Builder",
+    "category": "自定义模式",
+    "categoryEn": "Custom Modes",
+    "summary": "Mode Builder: decoders built from a description, and the custom modes you registered",
+    "tier": "P1",
+    "wideband": false
+  }
+]

@@ -289,6 +289,59 @@ canvas.viz{display:block;width:100%;height:100%}
   background:color-mix(in srgb,var(--dan) 12%,transparent)}
 
 svg{display:block}
+
+/* ---------- v3-add：调谐 / 频谱 / 扫描 / 横屏 ---------- */
+.phone.land{width:660px;height:330px;border-radius:44px;padding:8px}
+.phone.land .scr{border-radius:36px}
+.phone.land .notch{display:none}
+.lands{display:flex;justify-content:center;margin-top:22px}
+.railv{width:60px;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:7px 0;border-right:1px solid var(--line);z-index:6}
+.railv .rt{width:42px;height:40px;border-radius:13px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;font-size:7px;color:var(--dim)}
+.railv .rt.on{color:#fff;background:linear-gradient(120deg,var(--pri),var(--pri2))}
+.railv svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.landMain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;position:relative}
+.insp{width:150px;flex:0 0 auto;border-left:1px solid var(--line);padding:7px 9px;
+  display:flex;flex-direction:column;gap:1px;overflow:hidden;z-index:6}
+.mark{position:absolute;top:0;bottom:0;width:1px;background:var(--warn);z-index:4}
+.mark b{position:absolute;top:2px;left:2px;font-size:7px;font-weight:700;padding:0 4px;
+  border-radius:3px;background:var(--warn);color:#241a02;white-space:nowrap;
+  font-family:ui-monospace,Menlo,monospace}
+.mark.d{background:var(--pri2)}
+.mark.d b{background:var(--pri2);color:#120a24}
+.kbd{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.kbd span{height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-family:ui-monospace,Menlo,monospace;color:var(--text);
+  background:var(--glass);border:1px solid var(--line)}
+.kbd span.fn{font-size:8.5px;color:var(--dim)}
+.kbd span.go{background:linear-gradient(120deg,var(--pri),var(--pri2));color:#fff;
+  border-color:transparent;font-size:10px;font-weight:700}
+.param{display:flex;justify-content:space-between;align-items:center;gap:6px;
+  padding:4px 0;border-bottom:1px solid var(--line);font-size:8.5px;color:var(--dim)}
+.param:last-child{border-bottom:0}
+.param b{color:var(--text);font-family:ui-monospace,Menlo,monospace;font-size:9px;font-weight:600}
+.scanbar{height:5px;border-radius:99px;background:var(--glass2);overflow:hidden;border:1px solid var(--line)}
+.scanbar i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.mchip{display:inline-block;font-size:10px;padding:2px 7px;border-radius:7px;
+  border:1px solid var(--line);background:var(--glass);color:var(--dim);white-space:nowrap}
+.mchip.p0{color:var(--text);border-color:color-mix(in srgb,var(--pri) 52%,transparent);
+  background:color-mix(in srgb,var(--pri) 14%,transparent)}
+.catblk{margin-top:14px}
+.catblk h5{margin:0 0 6px;font-size:12px;letter-spacing:-.1px}
+.catblk h5 em{font-style:normal;color:var(--dimmer);font-weight:500;font-size:10.5px;margin-left:6px}
+.catblk .chips2{display:flex;flex-wrap:wrap;gap:4px}
+.sumrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-top:14px}
+.sumrow .cell{padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+.sumrow .cell b{display:block;font-size:18px;letter-spacing:-.5px;
+  font-family:ui-monospace,Menlo,monospace;color:var(--text)}
+.sumrow .cell span{font-size:10px;color:var(--dim)}
+.field{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:10px;
+  background:var(--glass);border:1px solid var(--line);font-size:9px;color:var(--dim)}
+.field b{color:var(--text);font-family:ui-monospace,Menlo,monospace}
+
 </style>
 </head>
 <body>
@@ -318,6 +371,10 @@ svg{display:block}
   <a href="#mocks">界面样稿</a>
   <a href="#modes">模式库</a>
   <a href="#rtl">RTL-SDR</a>
+  <a href="#tuning">调谐</a>
+  <a href="#spectrum">频谱工作台</a>
+  <a href="#scan">频段搜索</a>
+  <a href="#landscape">横屏</a>
   <a href="#next">下一步</a>
 </nav>
 
@@ -916,8 +973,17 @@ svg{display:block}
 </script>
 
 <section class="block" id="modes">
-  <h2 class="sec"><span class="num">05</span>模式库：把"常用"变成一等公民</h2>
-  <p class="sub">用户想的不是"我要 NFM"，而是"我要听楼下 433 的门铃"、"我要听塔台"、"我要看船"。所以模式不是解调器的别名，而是<b>一个预设包</b>：频率 + 带宽 + 解调 + 解码器 + 步进 + 增益策略，一次点选全部就位。</p>
+  <h2 class="sec"><span class="num">05</span>模式库：412 个模式，按场景组织</h2>
+  <p class="sub">模式不是解调器的别名，而是<b>一个预设包</b>：频率 + 带宽 + 解调 + 解码器 + 步进 + 增益策略。这里收录 412 个模式，覆盖电视、广播、航空、海事、卫星、导航、对讲、寻呼、Mesh、业余、HF、测量仪表与干扰查找。P0 首发，P1 首个大版本，P2 需外接设备或仅做检测。</p>
+
+  <div class="sumrow">
+    <div class="cell"><b>412</b><span>模式总数</span></div>
+    <div class="cell"><b>47</b><span>P0 首发</span></div>
+    <div class="cell"><b>289</b><span>P1 首年</span></div>
+    <div class="cell"><b>76</b><span>P2 可选</span></div>
+    <div class="cell"><b>36</b><span>分组</span></div>
+    <div class="cell"><b>18</b><span>需宽带宽</span></div>
+  </div>
 
   <h3 class="sub3">预设包的数据形状</h3>
   <pre class="mono" style="background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px 18px;
@@ -933,42 +999,51 @@ svg{display:block}
   gain:      AUTO_HIGH                <span style="color:var(--dimmer)">// AUTO_LOW / AUTO_HIGH / 固定 dB</span>
   minRate:   1_024_000                <span style="color:var(--dimmer)">// 需要的最小采样率，用来做设备能力校验</span>
   needsTx:   false                    <span style="color:var(--dimmer)">// 该模式是否含发射动作</span>
-}</code></pre>
+  tier:      P0                       <span style="color:var(--dimmer)">// P0 / P1 / P2</span>
+}
+</code></pre>
 
-  <h3 class="sub3">内置模式<span>首版 26 类，覆盖国内最常见的收听场景</span></h3>
-  <table>
-    <thead><tr><th>分组</th><th>模式</th><th>频率</th><th>带宽 / 解调</th><th>解码器</th><th>最小采样率</th></tr></thead>
-    <tbody>
-      <tr><td rowspan="3">广播</td><td>FM 广播</td><td class="mono">87.5–108 MHz</td><td>200 kHz · WFM</td><td>RDS</td><td class="mono">1.0 M</td></tr>
-      <tr><td>AM 中波</td><td class="mono">531–1602 kHz</td><td>9 kHz · AM</td><td>—</td><td class="mono">0.25 M</td></tr>
-      <tr><td>短波广播</td><td class="mono">3–30 MHz</td><td>9 / 5 kHz · AM</td><td>—</td><td class="mono">0.25 M</td></tr>
-      <tr><td rowspan="4">航空</td><td>空管 VHF</td><td class="mono">118–136.975 MHz</td><td>8.33 / 25 kHz · AM</td><td>多信道扫描</td><td class="mono">2.4 M</td></tr>
-      <tr><td>空管 UHF</td><td class="mono">225–400 MHz</td><td>25 kHz · AM</td><td>多信道扫描</td><td class="mono">2.4 M</td></tr>
-      <tr><td>ADS-B</td><td class="mono">1090 MHz</td><td>2.4 MHz · IQ</td><td>ADS-B 1090ES</td><td class="mono">2.4 M</td></tr>
-      <tr><td>ACARS / VDL2</td><td class="mono">131.55 / 136.975</td><td>25 kHz AM / 10.5 k D8PSK</td><td>ACARS · VDL2</td><td class="mono">1.0 M</td></tr>
-      <tr><td rowspan="2">海事</td><td>AIS</td><td class="mono">161.975 / 162.025</td><td>25 kHz · GMSK</td><td>AIS</td><td class="mono">0.5 M</td></tr>
-      <tr><td>VHF 16 / 海事</td><td class="mono">156.05–162.025</td><td>16 kHz · NFM</td><td>—</td><td class="mono">2.4 M</td></tr>
-      <tr><td rowspan="3">业余</td><td>2m / 70cm 中继</td><td class="mono">144–148 / 430–440</td><td>12.5 kHz · NFM</td><td>CTCSS 检测</td><td class="mono">2.4 M</td></tr>
-      <tr><td>HF 单边带</td><td class="mono">3.5–29.7 MHz</td><td>2.7 kHz · USB/LSB</td><td>—</td><td class="mono">0.25 M</td></tr>
-      <tr><td>APRS / FT8</td><td class="mono">144.800 / 14.074</td><td>12.5 kHz NFM / 3 kHz USB</td><td>AX.25 · FT8</td><td class="mono">1.0 M</td></tr>
-      <tr><td rowspan="3">对讲</td><td>409 公众对讲</td><td class="mono">409.750–410.000</td><td>12.5 kHz · NFM</td><td>—</td><td class="mono">1.0 M</td></tr>
-      <tr><td>PMR446 / FRS</td><td class="mono">446.006 / 462.5625</td><td>12.5 kHz · NFM</td><td>—</td><td class="mono">1.0 M</td></tr>
-      <tr><td>DMR / P25 / TETRA</td><td class="mono">430–470 / 150–174</td><td>12.5–25 kHz · 4FSK</td><td>DMR · P25 · TETRA</td><td class="mono">2.4 M</td></tr>
-      <tr><td rowspan="3"><b>433 / 315 ISM</b></td><td>门铃 · 车库门 · 遥控</td><td class="mono">433.920 / 315.000</td><td>200 kHz · OOK</td><td>EV1527 · PT2262</td><td class="mono">1.0 M</td></tr>
-      <tr><td>无线气象站</td><td class="mono">433.920</td><td>200 kHz · OOK/FSK</td><td>温湿度/风速</td><td class="mono">1.0 M</td></tr>
-      <tr><td>TPMS 胎压 · 无线抄表</td><td class="mono">433.920 / 868.950</td><td>200 kHz · FSK</td><td>TPMS · ERT/M-Bus</td><td class="mono">1.0 M</td></tr>
-      <tr><td rowspan="2">寻呼 / 物联网</td><td>POCSAG / FLEX</td><td class="mono">138–174 / 929</td><td>12.5 kHz · FSK</td><td>POCSAG · FLEX</td><td class="mono">1.0 M</td></tr>
-      <tr><td>LoRa / Meshtastic</td><td class="mono">433 / 470 / 868</td><td>125–500 kHz · CSS</td><td>LoRa</td><td class="mono">2.4 M</td></tr>
-      <tr><td rowspan="3">卫星 / 气象</td><td>NOAA APT</td><td class="mono">137.100–137.9125</td><td>40 kHz · WFM</td><td>APT 图像</td><td class="mono">1.0 M</td></tr>
-      <tr><td>Meteor LRPT</td><td class="mono">137.900</td><td>120 kHz · QPSK</td><td>LRPT 图像</td><td class="mono">1.0 M</td></tr>
-      <tr><td>气象球探空仪</td><td class="mono">400.15–406</td><td>20 kHz · GFSK</td><td>RS41 / RS92 / DFM</td><td class="mono">1.0 M</td></tr>
-      <tr><td rowspan="2">其他</td><td>BLE / Wi-Fi</td><td class="mono">2400–2483.5</td><td>2–20 MHz · GFSK/OFDM</td><td>BLE · WLAN</td><td class="mono">10 M <span class="pill no">RTL 不支持</span></td></tr>
-      <tr><td>铁路 / 电力</td><td class="mono">450–470 / 230 MHz</td><td>12.5 kHz · NFM</td><td>EOT · PTC</td><td class="mono">2.4 M</td></tr>
-    </tbody>
-  </table>
   <div class="note">
-    <b>能力校验是硬约束：</b>每个模式自带 <code>minRate</code> 与 <code>needsTx</code>。当前设备达不到时，模式卡片置灰并写明原因（"RTL-SDR 最高 2.4 Msps" / "RTL-SDR 不支持发射"），而不是点了之后报错或悄悄降级。
+    <b>tier 的含义：</b><span class="mchip p0">P0</span> 首发必须（47 个）；<span class="mchip">P1</span> 首个大版本（289 个）；<span class="mchip">P2</span> 需外接设备、仅检测或实验性（76 个）。带 <b>·宽</b> 的模式需要设备带宽覆盖整段，RTL-SDR 上会直接置灰并写明原因。
   </div>
+
+  <h3 class="sub3">全量清单<span>按分组，组内按上游顺序</span></h3>
+  <div class="catblk"><h5>气象卫星高速<em>38</em></h5><div class="chips2"><span class="mchip" title="HRPT / AHRPT: MetOp AVHRR pictures at 1.7 GHz (needs a dish and a fast radio)">HRPT / AHRPT·宽</span><span class="mchip" title="NOAA HRPT: AVHRR pictures at 1.7 GHz (retired 2025, recordings)">NOAA HRPT</span><span class="mchip" title="NOAA GAC: AVHRR tape dump (retired 2025, recordings)">NOAA GAC</span><span class="mchip" title="Meteor HRPT: MSU-MR pictures at 1.7 GHz (needs a dish)">Meteor HRPT</span><span class="mchip" title="AWS: microwave sounder pictures on 1707 MHz (needs a dish)">AWS L-band</span><span class="mchip" title="MSG Raw Data: SEVIRI discs from Meteosat at 1686.83 MHz (needs a dish)">MSG Raw Data</span><span class="mchip" title="HimawariCast: Himawari full-disc pictures by C-band DVB-S2 (needs a dish)">HimawariCast</span><span class="mchip" title="GeoNetCast: weather product files by C-band DVB-S2 (needs a dish and 52 Msps)">GeoNetCast·宽</span><span class="mchip" title="GOES GRB: ABI / SUVI / GLM rebroadcast (needs a dish, 12 Msps)">GOES GRB·宽</span><span class="mchip" title="GOES GVAR: imager broadcast of EWS-G2 (needs a dish)">GOES GVAR</span><span class="mchip" title="GOES CDA: telemetry frames at 1693 MHz (needs a dish)">GOES CDA</span><span class="mchip" title="GOES MDL: multi-use data link frames (needs a dish)">GOES MDL</span><span class="mchip" title="GK-2A UHRIT: xRIT files at X-band (dish, 28 Msps)">GK-2A UHRIT·宽</span><span class="mchip" title="GK-2A CDAS: frames (needs a dish, 8 Msps)">GK-2A CDAS·宽</span><span class="mchip" title="S-band CCSDS: satellite table, frames (needs a tracking dish)">S-band CCSDS</span><span class="mchip" title="JPSS HRD (NPP, NOAA-20): X-band direct downlink, needs a dish; recordings">JPSS HRD (NPP, NOAA-20)</span><span class="mchip" title="JPSS HRD (NOAA-21): X-band direct downlink, needs a dish; recordings">JPSS HRD (NOAA-21)</span><span class="mchip" title="EOS DB (Aqua, Aura): X-band direct downlink, needs a dish; recordings">EOS DB (Aqua, Aura)</span><span class="mchip" title="EOS DB (Terra): X-band direct downlink, needs a dish; recordings">EOS DB (Terra)</span><span class="mchip" title="MetOp X-band dump: X-band direct downlink, needs a dish; recordings">MetOp X-band dump</span><span class="mchip" title="MetOp-SG DDB: X-band direct downlink, needs a dish; recordings">MetOp-SG DDB</span><span class="mchip" title="Landsat 8/9 X-band: X-band direct downlink, needs a dish; recordings">Landsat 8/9 X-band</span><span class="mchip" title="Landsat 8/9 S-band: satellite direct downlink, needs a dish; recordings">Landsat 8/9 S-band</span><span class="mchip" title="Proba S-band dump: satellite direct downlink, needs a dish; recordings">Proba S-band dump</span><span class="mchip" title="Proba-V X-band dump: X-band direct downlink, needs a dish; recordings">Proba-V X-band dump</span><span class="mchip" title="GCOM-W1: X-band direct downlink, needs a dish; recordings">GCOM-W1</span><span class="mchip" title="GCOM-C1: X-band direct downlink, needs a dish; recordings">GCOM-C1</span><span class="mchip" title="STEREO high rate: satellite direct downlink, needs a dish; recordings">STEREO high rate</span><span class="mchip" title="Oceansat-2 DB: X-band direct downlink, needs a dish; recordings">Oceansat-2 DB</span><span class="mchip" title="Oceansat-3 L-band: satellite direct downlink, needs a dish; recordings">Oceansat-3 L-band</span><span class="mchip" title="Saral L-band: satellite direct downlink, needs a dish; recordings">Saral L-band</span><span class="mchip" title="Oceansat-3 X-band dump: X-band direct downlink, needs a dish; recordings">Oceansat-3 X-band dump</span><span class="mchip" title="Saral X-band dump: X-band direct downlink, needs a dish; recordings">Saral X-band dump</span><span class="mchip" title="Kanopus-V: X-band direct downlink, needs a dish; recordings">Kanopus-V</span><span class="mchip" title="DMSP RTD: satellite direct downlink, needs a dish; recordings">DMSP RTD</span><span class="mchip" title="FY-3 AHRPT: Fengyun-3 VIRR / MERSI pictures at 1.7 GHz (needs a dish and a fast radio)">FY-3 AHRPT·宽</span><span class="mchip" title="FY-3 MPT: Fengyun-3 MERSI pictures in X-band (needs a dish, a down-converter and a very fast radio)">FY-3 MPT·宽</span><span class="mchip" title="GOES SD: raw imager data of EWS-G2 on 1676 MHz (needs a dish)">GOES SD</span></div></div>
+  <div class="catblk"><h5>对讲与集群<em>24</em></h5><div class="chips2"><span class="mchip p0" title="DMR (Digital Mobile Radio), two-slot TDMA">DMR</span><span class="mchip p0" title="Digital voice, automatic: every system in the span found from the signal itself, with how sure">Digital voice (auto)</span><span class="mchip" title="NXDN: unit IDs, talkgroups, status and short data, site information">NXDN</span><span class="mchip p0" title="P25: talkgroups, unit IDs, trunking sites and channels, voice grants (receive only; encrypted calls are only reported)">P25</span><span class="mchip" title="P25 Phase 2: two time slots, talkgroups, unit IDs, voice channel grants, site status (receive only; encrypted calls are only reported; AMBE+2 voice ne">P25 Phase 2</span><span class="mchip p0" title="dPMR: own and called IDs, colour codes, status and short messages, PMR446 channel scan">dPMR / PMR446</span><span class="mchip p0" title="CB radio: channel 9 and 19, AM / FM / USB / LSB per transmission, a busy-channel list, call log and recording (receive only)">CB radio</span><span class="mchip p0" title="FRS / GMRS: channels 1 to 22, the CTCSS / DCS tone heard on each, call log and recording (receive only)">FRS / GMRS</span><span class="mchip p0" title="PMR446 analog: channels 1 to 16, the CTCSS / DCS tone heard on each, call log and recording (receive only)">PMR446 analog</span><span class="mchip" title="FM two-way radio: PMR446, FRS / GMRS, MURS and business channels, in the general receiver (narrow FM, squelch on)">FM (two-way radio)</span><span class="mchip" title="MDC-1200: unit ID, opcode and argument of each burst, with the carrier it came on (receive only; Kenwood FleetSync is a separate mode)">MDC-1200</span><span class="mchip" title="Wireless mic finder: candidates in the microphone bands, analog FM or not, audio of the one you pick (needs a wide radio)">Wireless mic finder·宽</span><span class="mchip" title="Kenwood FleetSync: fleet and unit number of each burst, with the carrier it came on (receive only)">Kenwood FleetSync</span><span class="mchip" title="Tone decoders: CTCSS, DCS, DTMF, ZVEI / CCIR / EEA selcall, SELCAL and two-tone pages from FM audio or a sound card">Tone decoders (CTCSS, DCS, DTMF, selcall)</span><span class="mchip p0" title="TETRA: the public broadcast information of TETRA cells">TETRA</span><span class="mchip" title="TETRAPOL: system information and clear-call voice (receive only)">TETRAPOL</span><span class="mchip" title="MPT1327 trunking: the control channel messages of analog trunked radio systems">MPT1327 trunking</span><span class="mchip" title="LTR trunking: the subaudible control words of an analog trunked system">LTR trunking</span><span class="mchip" title="Motorola Type II trunking: SmartNet and SmartZone control channels and voice calls">Motorola Type II</span><span class="mchip" title="TETRA Direct Mode: DSB and DNB bursts, DM-SETUP and the calls">TETRA DMO</span><span class="mchip" title="OpenSky: identification only, the channel is measured and nothing is decoded">OpenSky identifier</span><span class="mchip" title="EDACS trunking: control channel frames, calls and analog voice following of a trunked system">EDACS trunking</span><span class="mchip" title="Voice inversion scrambler: detection and descrambling of full-band inversion">Voice inversion scrambler</span><span class="mchip" title="DCR: user codes, call signs, calls and data (351 MHz channel scan)">DCR (Japan digital convenience radio)</span></div></div>
+  <div class="catblk"><h5>电视<em>20</em></h5><div class="chips2"><span class="mchip p0" title="DVB-T2 and DVB-T, automatic (Europe, Middle East, Africa, Asia, Australia)">DVB</span><span class="mchip" title="TV, automatic: the standard and its parameters are measured from the signal">TV (auto)</span><span class="mchip p0" title="ATSC 1.0, 8-VSB (US, Canada, Mexico, South Korea)">ATSC</span><span class="mchip" title="ATSC 3.0, NextGen TV">ATSC 3.0</span><span class="mchip" title="ISDB-T (Japan, Brazil, South America)">ISDB-T</span><span class="mchip" title="ISDB-TSB: Japanese narrow-band broadcasting of one or three ISDB-T segments (430 kHz or 1.3 MHz). Tune the centre of the band, 2 Msps">ISDB-TSB·宽</span><span class="mchip" title="DVB-S / S2 / S2X satellite television, needs a dish and an LNB">DVB-S/S2</span><span class="mchip" title="DVB-NIP: internet data over DVB-S2, service lists and files (receive only)">DVB-NIP</span><span class="mchip" title="Internet TV: playlists and stream addresses (HLS, MPEG-TS, UDP, RTP), no radio needed">Internet TV (IPTV)</span><span class="mchip" title="TV sat beacon decoder: carrier level, offset and drift, with telemetry frames and a decoded view when the beacon carries data">TV sat beacon decoder</span><span class="mchip p0" title="DTMB digital terrestrial television (China, Hong Kong, Macau, Cuba, Pakistan)">DTMB</span><span class="mchip" title="ISDB-S, BS satellite TV of Japan (ARIB STD-B20), clear streams only">ISDB-S (BS)</span><span class="mchip" title="DVB-SH: satellite and terrestrial mobile TV (S band 2170 - 2200 MHz, also UHF and L band), OFDM and TDM forms">DVB-SH</span><span class="mchip" title="DVB-C2 second generation digital cable television (OFDM), needs the cable network as the input (not an antenna)">DVB-C2</span><span class="mchip" title="DVB-C digital cable television, needs the cable network as the input (not an antenna)">DVB-C</span><span class="mchip" title="Analogue television (PAL, SECAM, NTSC)">Analog TV</span><span class="mchip" title="Analog FPV video (frequency modulated PAL / NTSC, 5.8 GHz bands A / B / E / F / Raceband / Low race and 1.2 GHz): every channel with its level, a scan">FPV video (analog)</span><span class="mchip" title="MAC/packet satellite TV: picture, 4:3 / 16:9, channel name, digital sound, EuroCrypt detected">MAC</span><span class="mchip" title="MUSE Hi-Vision: the 1125-line 16:9 analogue HDTV of the Japanese BS satellites, FM, about 27 MHz wide; picture and digital sound">MUSE</span><span class="mchip" title="CMMB, the Chinese mobile multimedia broadcasting channel (GY/T 220.1-2006): beacon, OFDM, RS and LDPC, transport stream out">CMMB</span></div></div>
+  <div class="catblk"><h5>立方星与小卫星<em>20</em></h5><div class="chips2"><span class="mchip" title="Geoscan cubesats: 9k6 FSK frames on 70 cm">Geoscan</span><span class="mchip" title="Lucky-7 cubesat: 4k8 FSK frames">Lucky-7</span><span class="mchip" title="Spino cubesat: 2k4 FSK frames">Spino</span><span class="mchip" title="Erminaz cubesat: 9k6 FSK CCSDS frames">Erminaz</span><span class="mchip" title="QO-100: the amateur satellite's transponders with exact frequencies from its beacons">QO-100</span><span class="mchip" title="Doppler logger: TCA, Doppler span, slope, carrier">Satellite Doppler curve logger</span><span class="mchip" title="CubeSat telemetry: frames from amateur satellites, named and dumped">CubeSat telemetry</span><span class="mchip" title="AX100 Mode 5 (ASM + Golay): GOMspace satellite frames, CSP packets">AX100 Mode 5</span><span class="mchip" title="AX100 Mode 6 (Reed-Solomon): GOMspace satellite frames, CSP packets">AX100 Mode 6</span><span class="mchip" title="USP (Sputnix): satellite frames with CRC">USP</span><span class="mchip" title="NGHam: satellite frames with Reed-Solomon">NGHam</span><span class="mchip" title="U482C (AFSK 4800): GOMspace satellite frames">U482C</span><span class="mchip" title="BEESAT (Mobitex): satellite frames from TU Berlin cubesats">BEESAT / Mobitex</span><span class="mchip" title="Zombie satellite carriers: found and checked against their orbits">Zombie satellites</span><span class="mchip" title="Names an unknown satellite carrier from its Doppler curve (mystery satellite hunter)">What satellite is this?</span><span class="mchip" title="TDRS forward link carriers">TDRS carriers</span><span class="mchip" title="Chinese crewed spacecraft carriers">Tiangong / Shenzhou carriers</span><span class="mchip" title="ISS downlinks, automatic per pass">Space station</span><span class="mchip" title="LoRa satellites: LoRa frames with the Doppler shift and its rate followed">LoRa satellites</span><span class="mchip" title="PSK demodulator: blind symbol rate and order, constellation, bits">PSK demodulator (experimental)</span></div></div>
+  <div class="catblk"><h5>业余文本<em>19</em></h5><div class="chips2"><span class="mchip" title="Passband: what each signal in 48 kHz is">Passband signal classifier</span><span class="mchip" title="Throb: two-tone keyboard mode, six variants found automatically, receive only">Throb</span><span class="mchip" title="PSK31: keyboard chat, every signal in the passband">PSK31</span><span class="mchip" title="MT63: robust keyboard chat on 64 carriers">MT63</span><span class="mchip" title="FSQ: directed keyboard chat on 33 tones">FSQ</span><span class="mchip" title="IFKP: keyboard chat on 33 tones, three speeds">IFKP</span><span class="mchip" title="SITOR: the text of CCIR 476 FEC broadcasts (SITOR-B) and ARQ links (SITOR-A / AMTOR), found automatically">SITOR</span><span class="mchip" title="ARDOP: Winlink HF modem frames, monitor only">ARDOP</span><span class="mchip" title="JS8Call: weak-signal messages, heartbeats and relays">JS8Call</span><span class="mchip p0" title="RTTY: radio teletype text">RTTY</span><span class="mchip p0" title="CW: Morse code from every signal in the window, speed and callsigns">CW</span><span class="mchip" title="Olivia: text that gets through noise">Olivia</span><span class="mchip" title="Contestia: Olivia's faster cousin">Contestia</span><span class="mchip" title="MFSK: error-corrected keyboard text">MFSK</span><span class="mchip" title="THOR: robust keyboard text">THOR</span><span class="mchip" title="DominoEX: keyboard text that ignores tuning">DominoEX</span><span class="mchip" title="CP16: Chinese characters drawn on the waterfall by 16 carriers (CRAC)">CP16</span><span class="mchip" title="Hell: text drawn as a picture">Hellschreiber</span><span class="mchip" title="ROS (HF): detects the ROS weak-signal mode and its sub-mode, marks it on the waterfall; text decoding partial (needs a public spec)">ROS (HF)</span></div></div>
+  <div class="catblk"><h5>业余弱信号<em>18</em></h5><div class="chips2"><span class="mchip" title="QRSS: very slow Morse read from a spectrogram, receive only">QRSS grabber</span><span class="mchip" title="DFCW: slow Morse with a frequency for dots and one for dashes, receive only">DFCW grabber</span><span class="mchip" title="FSK441: meteor scatter pings, 441 baud 4-FSK, receive only">FSK441</span><span class="mchip" title="JT6M: 6 m meteor and ionospheric scatter, 44-tone FSK, receive only">JT6M</span><span class="mchip" title="Moon echo test: delay, Doppler shift, level and spread of your own signal reflected from the Moon (receive only)">Moon echo (EME) test</span><span class="mchip" title="Beacon events: openings of a VHF beacon logged with time, S/N, Doppler width and a character class (aurora / TEP / sporadic-E like)">Aurora / Es / TEP beacons</span><span class="mchip" title="ISCAT: 42-tone scatter mode, A and B found automatically, receive only">ISCAT</span><span class="mchip" title="PI4: microwave beacon mode, 27 s frames with an 8 character message, receive only">PI4</span><span class="mchip p0" title="FT8: weak-signal amateur contacts">FT8</span><span class="mchip p0" title="FT4: fast weak-signal amateur contacts">FT4</span><span class="mchip" title="FT2: the fastest of the FT modes">FT2</span><span class="mchip p0" title="WSPR: weak-signal propagation reports">WSPR</span><span class="mchip" title="JT65: weak-signal amateur contacts and EME">JT65</span><span class="mchip" title="JT9: narrow weak-signal amateur contacts">JT9</span><span class="mchip" title="Q65: weak-signal, EME and scatter contacts">Q65</span><span class="mchip" title="FST4: slow weak-signal contacts and FST4W beacons">FST4</span><span class="mchip" title="MSK144: meteor scatter bursts">MSK144</span><span class="mchip" title="JT4: EME and weak-signal contacts">JT4</span></div></div>
+  <div class="catblk"><h5>Mesh与LoRa<em>17</em></h5><div class="chips2"><span class="mchip p0" title="LoRaWAN: IoT devices around you, from the headers every gateway receives">LoRaWAN</span><span class="mchip" title="LR-FHSS: long-range hopping LoRa uplinks, with hop pattern, DevAddr and frame counter">LR-FHSS</span><span class="mchip p0" title="Meshtastic: LoRa mesh network nodes and messages">Meshtastic</span><span class="mchip" title="MeshCore: LoRa mesh network nodes and messages">MeshCore</span><span class="mchip p0" title="Zigbee / 802.15.4: networks and devices from the headers every sniffer sees (receive only, no decryption; needs a fast 2.4 GHz radio)">Zigbee / 802.15.4</span><span class="mchip" title="WirelessHART: networks, devices and packet types from the link and network headers (payloads encrypted)">WirelessHART</span><span class="mchip" title="Thread: networks and devices from beacons and 802.15.4 headers, 6LoWPAN where sent in the clear (receive only, encrypted traffic is shown as encrypted">Thread</span><span class="mchip" title="Wi-Fi HaLow / 802.11ah: the long-range sub-GHz networks around you from their beacons (receive only, no decryption)">Wi-Fi HaLow (802.11ah)</span><span class="mchip" title="Amazon Sidewalk: sub-GHz FSK beacons and frame headers, payloads encrypted">Amazon Sidewalk</span><span class="mchip" title="Wi-SUN FAN: smart meter and street light mesh networks, nodes and links (receive only, no decryption)">Wi-SUN FAN</span><span class="mchip p0" title="LoRa (raw): point-to-point LoRa frames as hex and text, SF / bandwidth set or searched (receive only, no decryption)">LoRa (raw)</span><span class="mchip" title="Sigfox: uplink device IDs, counters and payloads at 868 / 902 MHz (receive only, no keys)">Sigfox</span><span class="mchip" title="LoRaWAN (all channels): every channel of a regional plan at once, headers only">LoRaWAN (all channels)</span><span class="mchip" title="Reticulum / RNode: LoRa mesh network monitor. Tune the channel and pick bandwidth and spreading factor under Advanced, or leave the automatic search o">Reticulum (RNode)</span><span class="mchip" title="mioty: telegram-splitting LPWAN for sensors (868 MHz in Europe). Tune the channel centre (868.18 MHz), 1 Msps or more. Uplink only">mioty·宽</span><span class="mchip" title="DECT NR+ (ETSI TS 103 636): the license-exempt 1.9 GHz mesh standard. Tune the channel centre (1881.792 MHz and up in 0.864 MHz steps), 4 Msps. Contro">DECT NR+·宽</span><span class="mchip" title="Flipper Zero Sub-GHz chat: talk to Flippers on 433.92 MHz, plain or AES-encrypted (receive and send)">Flipper Zero Sub-GHz chat</span></div></div>
+  <div class="catblk"><h5>HF电报与FSK<em>17</em></h5><div class="chips2"><span class="mchip" title="STANAG 4481 FSK: naval broadcast, single or 16-channel FSK, plain text shown">STANAG 4481 FSK</span><span class="mchip" title="Piccolo Mk VI: HF MFSK teleprinter">Piccolo Mk VI</span><span class="mchip" title="Coquelet-8: HF MFSK teleprinter">Coquelet-8</span><span class="mchip" title="CIS-36-50 / CIS-50-50 (BEE): message framing of the Russian Navy FSK system, characters as hex (receive only)">CIS-36-50 / 50-50 (BEE)</span><span class="mchip" title="CIS-14: 96 Bd FSK, 14-bit frames shown raw (receive only)">CIS-14</span><span class="mchip" title="CIS-12 (MS5): 12-carrier PSK modem, pilot and phase steps (physical layer only)">CIS-12 (MS5)</span><span class="mchip" title="CIS-36 MFSK: identification only">CIS-36 (MFSK)</span><span class="mchip" title="CIS OFDM HDR (CIS-45 / 60 / 93): identification only">CIS OFDM HDR</span><span class="mchip" title="CIS-128: identification only">CIS-128</span><span class="mchip" title="CIS-3000: identification only">CIS-3000</span><span class="mchip" title="FSK modems: Bell 103, V.21, V.23 and Bell 202 bytes">FSK modems (Bell 103, V.21, V.23, Bell 202)</span><span class="mchip" title="XPA: five-figure groups of the 10 / 20 Bd MFSK number sender">XPA (10 / 20 Bd)</span><span class="mchip" title="XPA2: five-figure groups of the 7.8 Bd MFSK number sender">XPA2</span><span class="mchip" title="CROWD36: characters of the 34-tone 40 Bd MFSK">CROWD36</span><span class="mchip" title="FSK200/500 (F01): figure groups of the 200 Bd FSK">FSK200/500 (F01)</span><span class="mchip" title="FSK200/1000 (F06, F06a): blocks, figure groups and files">FSK200/1000 (F06, F06a)</span><span class="mchip" title="GW FSK: Globe Wireless channel markers, ship packets and positions">GW FSK (100 Bd)</span></div></div>
+  <div class="catblk"><h5>测量仪表<em>17</em></h5><div class="chips2"><span class="mchip" title="Modulation quality meter: the MER and EVM of a BPSK, QPSK or 8-PSK carrier found blind (symbol rate, order, carrier offset, roll-off), 300 baud to abo">Modulation quality (MER) meter</span><span class="mchip" title="Carrier frequency accuracy meter: tune a carrier of a known frequency (a time-signal or broadcast station, a GPS-locked beacon) and read the radio's e">Carrier frequency accuracy meter</span><span class="mchip" title="PTT and duty-cycle logger for one 12.5 kHz channel: every transmission with its start, length, strength and the gap since the one before; kerchunks (k">PTT and duty-cycle logger</span><span class="mchip" title="SDR input health meter: the level of the samples that reach the program (RMS, peak, crest factor, dB re full scale), clipping, the DC offset, and the ">SDR input health meter</span><span class="mchip" title="Phase noise meter: the single-sideband phase noise of a carrier (a generator, an oscillator, a beacon) in dBc/Hz at 10 Hz to 100 kHz offsets, the spur">Phase noise meter</span><span class="mchip" title="SSB transmitter test meter: tune the dial frequency while the transmitter sends one test tone or two: carrier leak, opposite sideband and audio harmon">SSB transmitter test meter</span><span class="mchip" title="FM SINAD meter: a carrier modulated with a test tone (1 kHz) read through the radio: SINAD in 300 - 3000 Hz (flat weighting), THD, peak deviation and ">FM SINAD meter</span><span class="mchip" title="FSK parameter analyser for an unknown FSK or GFSK signal: the symbol rate, 2 or 4 levels, the shift, the modulation index (MSK is 0.5), the centre fre">FSK parameter analyser</span><span class="mchip" title="Noise figure (Y-factor) meter: switch a noise source on and off in front of the receiver and read the step in the middle 200 kHz of the capture: Y in ">Noise figure (Y-factor) meter</span><span class="mchip" title="CW keying quality meter for a keyed carrier within 1.5 kHz of the tuned frequency: speed in wpm (PARIS), dit and dah lengths and their ratio (ideal 3)">CW keying quality meter</span><span class="mchip" title="Noise floor logger for a wide capture: the noise floor in 16 sub-bands, once a second, over hours (the median bin power, so narrow signals do not coun">Noise floor logger</span><span class="mchip" title="Narrowband FM deviation and CTCSS meter for two-way radio: the voice peak deviation (300 - 3000 Hz), the CTCSS tone (frequency, nearest of the 50 stan">Narrowband FM deviation and CTCSS meter</span><span class="mchip" title="AFSK tone tuner for 1200 baud packet (Bell 202, APRS, AX.25) on FM: for each burst the mark and space tones (error against 1200 and 2200 Hz), the twis">AFSK (TNC) tone tuner</span><span class="mchip" title="Transmitter frequency stability meter for one channel: for every transmission of a second or more the frequency at the start and at the end, the key-u">Transmitter frequency stability meter</span><span class="mchip" title="Crest factor meter: the distribution of the instantaneous power of the captured signal against its mean: crest factor, and the levels exceeded 10, 1, ">Crest factor (PAPR / CCDF) meter</span><span class="mchip" title="Occupied bandwidth meter (ITU-R SM.328): for the strongest signal of a wide capture, the 99 percent occupied bandwidth, the bandwidths at 3, 6, 20 and">Occupied bandwidth meter</span><span class="mchip" title="SDR stream glitch detector, for debugging a radio link or a driver: dropped and repeated samples (a phase step of the strongest steady tone, with the ">SDR stream glitch detector</span></div></div>
+  <div class="catblk"><h5>移动与数据卫星<em>16</em></h5><div class="chips2"><span class="mchip" title="Inmarsat-C: satellite safety and news broadcasts, needs an L-band antenna">Inmarsat-C</span><span class="mchip" title="Inmarsat Aero: aircraft satellite data link, needs an L-band antenna">Inmarsat Aero</span><span class="mchip" title="Iridium satellite downlink bursts, needs an L-band antenna">Iridium</span><span class="mchip" title="Orbcomm satellite downlinks: satellite IDs, positions, channel assignments, messages">Orbcomm</span><span class="mchip" title="Thuraya: spot beams, system information, paging, assignments, calls (receive only)">Thuraya</span><span class="mchip" title="Globalstar: channel activity and Doppler (content is not decoded)">Globalstar</span><span class="mchip" title="Active channels on UHF military satellites (detection only)">UHF SATCOM skimmer</span><span class="mchip" title="Fleet Broadcast: 16 x 75 Bd UHF SATCOM multiplex, framing and channel activity (receive only, nothing decoded)">Fleet Broadcast (UHF SATCOM)</span><span class="mchip" title="Active Thuraya channels, detection only">Thuraya GMR-1 channels</span><span class="mchip" title="Starlink frame detection, no decoding">Starlink detector</span><span class="mchip" title="OneWeb frame detection, no decoding">OneWeb detector</span><span class="mchip" title="Russian navigation satellite carriers">Tsikada / Parus</span><span class="mchip" title="Gonets downlink bursts, no decoding">Gonets</span><span class="mchip" title="Tiantong activity, no decoding">Tiantong signalling</span><span class="mchip" title="Inmarsat: all Aero P and Inmarsat-C carriers at once, needs an L-band antenna and a wide radio (needs a user test)">Inmarsat (all carriers)·宽</span><span class="mchip" title="Inmarsat BGAN: forward carriers, bearer types, spot beams and network from the broadcast signalling (needs a user test, signalling only)">Inmarsat BGAN</span></div></div>
+  <div class="catblk"><h5>HF数据<em>16</em></h5><div class="chips2"><span class="mchip" title="PACTOR-II: HF D-PSK carriers, symbols and frame structure (physical layer, PACTOR-II text unvalidated)">PACTOR-II</span><span class="mchip" title="PACTOR-III: HF multi-carrier D-PSK, carrier set and frame structure (physical layer only; no text)">PACTOR-III</span><span class="mchip" title="PACTOR-IV: HF 1800 baud single carrier, detection and constellation estimate (physical layer only; no text)">PACTOR-IV</span><span class="mchip" title="MIL-STD-188-110: serial tone HF data modem with STANAG 5066 framing">MIL-STD-188-110 serial</span><span class="mchip" title="STANAG 4285: NATO HF data modem with STANAG 5066 framing">STANAG 4285</span><span class="mchip" title="STANAG 4539: MIL-STD-188-110C high-rate HF data modem, 3200 to 12800 bit/s">STANAG 4539</span><span class="mchip" title="3G-ALE: third-generation HF link setup, traffic management and HDL / LDL data bursts BW0 to BW4">3G-ALE</span><span class="mchip" title="Link 11 CLEW: message detector and frame structure, no data">Link 11 CLEW</span><span class="mchip" title="ARQ-E: HF duplex ARQ teleprinter">ARQ-E</span><span class="mchip" title="ARQ-N: HF duplex ARQ teleprinter">ARQ-N</span><span class="mchip" title="AUTOSPEC: HF FEC teleprinter">AUTOSPEC</span><span class="mchip" title="SPREAD: HF FEC teleprinter with bit spreading">SPREAD</span><span class="mchip" title="G-TOR: HF ARQ monitor">G-TOR</span><span class="mchip" title="Robust Packet: HF AX.25 packet, 8 OFDM carriers, speed level and bursts (physical layer only, needs a recording)">Robust Packet (RPR, needs a user test)</span><span class="mchip" title="HF ALE: who calls whom, soundings and AMD messages">HF ALE</span><span class="mchip" title="PACTOR-I: HF ARQ and FEC packets of both stations, monitor only (experimental)">PACTOR-I (experimental)</span></div></div>
+  <div class="catblk"><h5>科学与探测<em>15</em></h5><div class="chips2"><span class="mchip" title="Radio Jove: burst list">Radio Jove bursts</span><span class="mchip" title="Beacon monitor: path class, level, Doppler spread">Beacon propagation monitor</span><span class="mchip" title="Fading: K-factor, fade rate and depth, Doppler spread">Fading analyser</span><span class="mchip" title="Sferics: lightning strikes counted from their radio crackle">Sferics (lightning)</span><span class="mchip" title="Lightning position: strikes located from several stations' arrival times">Lightning position (network)</span><span class="mchip" title="Schumann resonances: ELF peaks near 7.83 Hz, a spectrogram, the fundamental over time and transient events (needs an ELF sensor input)">Schumann resonance monitor</span><span class="mchip" title="Whistlers and tweeks: VLF lightning-launched tones found in a spectrogram, with time and dispersion (needs a VLF audio input)">Whistler and tweek detector</span><span class="mchip" title="Radio Jove: bursts and the background at 20.1 MHz in a spectrogram, with an event list and CSV (receive only)">Radio Jove</span><span class="mchip" title="e-CALLISTO style solar bursts: spectrogram, burst list with drift rate, CSV (one capture of the radio, no frequency sweep)">e-CALLISTO solar bursts</span><span class="mchip" title="SuperSID: VLF station levels and the sudden changes of solar flares, receive only">SuperSID (VLF)</span><span class="mchip" title="Riometer: ionospheric absorption from the cosmic noise level, receive only">Riometer</span><span class="mchip" title="Pulsar folding: dedisperse and fold a record to find a pulsar, needs a dish or array">Pulsar folding</span><span class="mchip" title="Meteor scatter: pings of meteor trails reflecting a distant beacon, counted and logged">Meteor scatter</span><span class="mchip" title="Ionospheric sounders: chirp ionosondes and the ionogram they give">Ionospheric sounders</span><span class="mchip" title="Radio astronomy: the hydrogen line of the Milky Way">Radio astronomy</span></div></div>
+  <div class="catblk"><h5>气象卫星低速<em>13</em></h5><div class="chips2"><span class="mchip" title="Meteor-M LRPT: weather satellite pictures as the satellite passes">Meteor-M LRPT</span><span class="mchip" title="GOES HRIT: geostationary weather images and EMWIN text (needs a dish and an LNA)">GOES HRIT</span><span class="mchip" title="Elektro-L: geostationary weather images (HRIT / LRIT) and GGAK (needs a dish and an LNA)">Elektro-L</span><span class="mchip" title="GK-2A LRIT: Korean geostationary weather pictures (needs a dish and an LNA, KMA keys for the pictures)">GK-2A LRIT</span><span class="mchip" title="GK-2A HRIT: Korean geostationary weather pictures, 3 Msym/s QPSK (needs a dish, an LNA and a fast radio)">GK-2A HRIT·宽</span><span class="mchip" title="FY-4 LRIT: geostationary weather pictures from FengYun-4A or 4B (needs a dish and an LNA)">FY-4 LRIT</span><span class="mchip" title="FY-4A HRIT: full-resolution geostationary pictures from FengYun-4A (needs a dish and an LNA)">FY-4A HRIT-II/III</span><span class="mchip" title="FY-2 S-VISSR: full-disk scan-line pictures from FengYun-2 (needs a dish and an LNA)">FY-2 S-VISSR</span><span class="mchip" title="NOAA APT: 137 MHz analogue weather pictures (retired 2025, recordings)">NOAA APT</span><span class="mchip" title="NOAA DSB: TIP telemetry and HIRS at 137 MHz (retired 2025, recordings)">NOAA DSB</span><span class="mchip" title="Elektro-L RDAS: MSU-GS discs at X-band (dish, 40 Msps)">Elektro-L RDAS·宽</span><span class="mchip" title="Arktika-M RDAS: MSU-GS discs at X-band (dish, 40 Msps)">Arktika-M RDAS·宽</span><span class="mchip" title="Arktika-M GGAK (experimental): space-weather telemetry on 1703 MHz">Arktika-M GGAK</span></div></div>
+  <div class="catblk"><h5>航空数据链<em>12</em></h5><div class="chips2"><span class="mchip p0" title="ADS-B aircraft position and identity reports">ADS-B</span><span class="mchip" title="Mode A/C: squawks and altitudes of aircraft answering secondary radar">Mode A/C</span><span class="mchip p0" title="ACARS: short messages between aircraft and the ground">ACARS</span><span class="mchip p0" title="VDL Mode 2: ACARS and ATN messages between aircraft and ground stations, positions on a map">VDL2</span><span class="mchip" title="VDL Mode 4: synchronization and DLS bursts, CPR positions when decoded in the clear">VDL4</span><span class="mchip" title="VDL Mode 3: management, voice and data bursts on a 25 kHz VHF channel, receive only">VDL3</span><span class="mchip" title="HFDL: ACARS, squitters and positions of aircraft over oceans and remote areas, on HF">HFDL</span><span class="mchip p0" title="UAT 978 MHz: ADS-B, FIS-B weather and TIS-B relay">UAT</span><span class="mchip" title="LDACS: L-band data link, structure only">LDACS (structure)</span><span class="mchip" title="AeroMACS: airport data link, structure only">AeroMACS (structure)</span><span class="mchip" title="ADS-L: light aircraft conspicuity on 868 and 869.5 MHz">ADS-L</span><span class="mchip" title="ASTERIX: radar and ADS-B surveillance data from UDP or a file">ASTERIX</span></div></div>
+  <div class="catblk"><h5>蜂窝与铁路<em>12</em></h5><div class="chips2"><span class="mchip" title="End of train: US freight train telemetry">End of train (AAR EOT/HOT)</span><span class="mchip" title="Cell towers: the public broadcast information of LTE cells">Cell towers</span><span class="mchip" title="5G NR cells: the public broadcast of NR cells (PSS / SSS / PBCH, MIB)">5G NR cells</span><span class="mchip" title="NB-IoT cells: the public broadcast information of narrowband IoT carriers (receive only)">NB-IoT cells</span><span class="mchip" title="GSM-R: the public broadcast information of railway GSM cells">GSM-R</span><span class="mchip" title="KLW: railway end-of-train data">KLW</span><span class="mchip" title="TDCS: railway train dispatch data">TDCS</span><span class="mchip" title="LBJ: railway train warning broadcasts (821 MHz)">LBJ</span><span class="mchip" title="UMTS: 3G cells by primary scrambling code">UMTS cells</span><span class="mchip" title="CDMA2000: base stations by pilot PN, SID / NID and system time from the Sync Channel">CDMA2000 cells</span><span class="mchip" title="TD-SCDMA: cells by SYNC-DL code and cell parameter">TD-SCDMA cells</span><span class="mchip" title="Balise up-link: Eurobalise telegrams (SUBSET-036); EBICab bursts listed only (needs a user test)">EBICab / Eurobalise (needs a user test)</span></div></div>
+  <div class="catblk"><h5>智能设备与RFID<em>12</em></h5><div class="chips2"><span class="mchip" title="EM4100 tags: ID and modulation depth">EM4100 LF RFID (125 kHz)</span><span class="mchip" title="UHF RFID: reader commands, Tari and tag rate">UHF RFID reader (EPC Gen2)</span><span class="mchip" title="Qi: packets from the phone to the charger">Qi wireless charging</span><span class="mchip" title="OOK analyser: modulation, bits, timings, repeats">OOK / ASK pulse analyser</span><span class="mchip p0" title="ISM sensors: weather stations, TPMS, remotes and meters around you (the rtl_433 idea)">ISM sensors</span><span class="mchip p0" title="Sub-GHz sensors: the rtl_433 decoders with a live sensor list, history, export and an unknown signal analyser (RTL-SDR or HackRF at 250 kHz and up)">Sub-GHz sensors</span><span class="mchip" title="ANT+ sensors: heart rate, bike speed, cadence, power and footpod data on 2457 MHz">ANT+ sensors</span><span class="mchip" title="DECT: cordless phone base stations and carriers on 1880 - 1900 MHz (no voice)">DECT cordless phones</span><span class="mchip" title="Wireless M-Bus: the utility meters around you, their IDs and readings (encrypted data stays encrypted)">Wireless M-Bus (meters)</span><span class="mchip" title="NFC / RFID 13.56 MHz: ISO 14443 A/B and ISO 15693 frames, tag UIDs and NDEF (receive only, nothing cloned)">NFC / RFID 13.56 MHz</span><span class="mchip" title="Z-Wave: smart home networks, nodes and commands from the headers (receive only, encrypted payloads stay encrypted)">Z-Wave</span><span class="mchip" title="SCADA telemetry: Modbus RTU and DNP3 over utility data radios (receive only; check local law)">SCADA radio telemetry (Modbus, DNP3)</span></div></div>
+  <div class="catblk"><h5>广播<em>11</em></h5><div class="chips2"><span class="mchip p0" title="DAB and DAB+ digital radio">DAB / DAB+</span><span class="mchip p0" title="FM broadcast radio with stereo and RDS">FM</span><span class="mchip" title="DRM digital radio: DRM30 below 30 MHz, DRM+ in the VHF bands">DRM</span><span class="mchip" title="HD Radio: the digital part of hybrid FM and AM stations">HD Radio</span><span class="mchip p0" title="AM broadcast: medium wave 531 - 1602 kHz and the shortwave broadcast bands, in the general receiver (AM mode)">AM broadcast</span><span class="mchip" title="AM stereo: C-QUAM on medium wave, stereo found by its 25 Hz pilot">AM stereo (C-QUAM)</span><span class="mchip" title="CDR: China's digital radio in the FM band">CDR</span><span class="mchip" title="FM monitor: deviation, pilot, RDS, MPX power">FM modulation monitor</span><span class="mchip" title="STL link: composite or mono analogue studio-to-transmitter audio">STL link (studio-to-transmitter)</span><span class="mchip" title="FM 76 kHz data subcarrier">DARC</span><span class="mchip" title="AM monitor: depth, peaks, hum, bandwidth">AM modulation monitor</span></div></div>
+  <div class="catblk"><h5>航模遥控<em>11</em></h5><div class="chips2"><span class="mchip" title="RC model PPM: channel count and stick values">RC model PPM (72 MHz)</span><span class="mchip" title="DTR 900 MHz hopsets, dwell and hop map">Motorola DTR (900 MHz FHSS)</span><span class="mchip" title="ExpressLRS: open-source RC link. Receive only. Tune the middle of the hop plan (EU868 866.4 MHz) with a wide sample rate">ExpressLRS</span><span class="mchip" title="MAVLink over SiK telemetry radios (ArduPilot, PX4). Receive only. A wider capture covers more hop channels">MAVLink (SiK radio)</span><span class="mchip" title="FrSky ACCST D8 / D16: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR">FrSky RC (D8 / D16)</span><span class="mchip" title="FlySky AFHDS / AFHDS 2A: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR">FlySky RC (AFHDS / 2A)</span><span class="mchip" title="Futaba S-FHSS: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR">Futaba RC (S-FHSS)</span><span class="mchip" title="Spektrum DSM2 / DSMX: 2.4 GHz RC link monitor, receive only. 8 Msps or more around 2.44 GHz">Spektrum RC (DSM2 / DSMX)·宽</span><span class="mchip" title="TBS Crossfire: long-range RC link recognised and measured (protocol not public)">TBS Crossfire</span><span class="mchip" title="wfb-ng / OpenHD: open digital video links for drones (Wi-Fi radios in monitor mode). Receive only. 20 Msps. Video stays encrypted, structure only">wfb-ng / OpenHD·宽</span><span class="mchip" title="nRF24L01: Enhanced ShockBurst frames of mice, sensors and remotes on one 2.4 GHz channel (needs a 2.4 GHz SDR)">nRF24L01 (needs a user test)</span></div></div>
+  <div class="catblk"><h5>业余语音与分组<em>11</em></h5><div class="chips2"><span class="mchip" title="Simplex FM: amateur voice on 2 m, 70 cm and 10 m, in the general receiver (narrow FM, squelch on)">Simplex FM</span><span class="mchip" title="CATS: balloon packet radio, 9600 bd 2-FSK, callsign, position, altitude, comment">CATS</span><span class="mchip" title="FreeDV: open digital voice on HF">FreeDV</span><span class="mchip p0" title="M17: open digital voice, text messages and positions on VHF / UHF">M17</span><span class="mchip" title="D-STAR: callsigns, repeaters, messages and D-PRS positions on VHF / UHF">D-STAR</span><span class="mchip" title="Yaesu Fusion: source / destination callsigns, repeater, call mode and slow data (voice only with a codec you install)">Yaesu Fusion</span><span class="mchip p0" title="APRS and AX.25 packet radio, 1200 bd AFSK on VHF (not LoRa APRS)">APRS (AFSK)</span><span class="mchip" title="LoRa APRS: APRS stations over LoRa on 433 MHz">LoRa APRS</span><span class="mchip" title="MeshCom: amateur LoRa mesh messages and positions on 433 MHz">MeshCom</span><span class="mchip" title="Ham FM repeaters: 2 m and 70 cm outputs with offsets, the tone heard on each, call log and recording (receive only)">Ham FM repeaters</span><span class="mchip" title="HF packet 300 Bd: AX.25 frames, full decode">HF packet 300 Bd</span></div></div>
+  <div class="catblk"><h5>导航台与雷达<em>9</em></h5><div class="chips2"><span class="mchip p0" title="Airband: tower, ground and ATIS voice on several channels at once">Airband</span><span class="mchip p0" title="VOR: your bearing from a navigation beacon, its Morse identification and voice">VOR</span><span class="mchip p0" title="ILS: left / right of the runway centreline and above / below the glide path">ILS</span><span class="mchip" title="NDB: the Morse identification of a long-wave navigation beacon">NDB</span><span class="mchip" title="SELCAL: which aircraft is being called on the channel">SELCAL (aircraft tone call)</span><span class="mchip" title="GBAS VDB: burst structure of satellite landing data">GBAS VDB</span><span class="mchip" title="DME: distance measuring equipment beacons, pulse pairs and ident">DME</span><span class="mchip" title="eLoran / Loran-C: 100 kHz hyperbolic navigation pulses, GRI and station arrival times">eLoran / Loran-C</span><span class="mchip" title="ILS marker beacons: outer, middle and inner marker tones and keying">ILS marker beacons (75 MHz)</span></div></div>
+  <div class="catblk"><h5>无线网络<em>8</em></h5><div class="chips2"><span class="mchip" title="Auracast: Bluetooth LE Audio broadcasts, with name, language and LC3 sound">Auracast</span><span class="mchip p0" title="Bluetooth LE: the advertising packets devices broadcast openly">Bluetooth LE</span><span class="mchip" title="BLE tracker detector: item trackers around you, and an alert for one that follows you">BLE tracker detector</span><span class="mchip" title="ESP-NOW: ESP8266 / ESP32 packets on a 2.4 GHz Wi-Fi channel, devices and payloads (receive only; needs 20 MHz of bandwidth)">ESP-NOW</span><span class="mchip" title="Bluetooth Classic: devices and piconets by LAP, discoverable devices with address and class of device (receive only)">Bluetooth Classic</span><span class="mchip p0" title="Wi-Fi networks: the access points around you, from the beacons they broadcast">Wi-Fi networks</span><span class="mchip" title="New Packet Radio (NPR-70): 4GFSK IP modems on 70 cm. Tune the channel centre, 4 Msps. Sync words and network ID only">New Packet Radio (NPR-70)·宽</span><span class="mchip" title="WINMOR: Winlink HF sound card modem, retired in 2020. Tune the dial frequency (upper sideband), any sample rate. Pilot detection only">WINMOR</span></div></div>
+  <div class="catblk"><h5>HF监测<em>8</em></h5><div class="chips2"><span class="mchip" title="EFR: DCF49 / DCF39 radio teleswitch telegrams">EFR teleswitch</span><span class="mchip" title="UVB-76: buzz rate and breaks">UVB-76 buzzer monitor</span><span class="mchip" title="VLF MSK: carrier, bit rate, on / off">VLF MSK transmitter monitor</span><span class="mchip" title="Datawell Buoy HF Link: wave heights, periods and spectra from wave buoys on HF (receive only)">Datawell Buoy HF Link</span><span class="mchip" title="Shortwave listening with one-click decoders: retune and they follow">Shortwave</span><span class="mchip" title="HF waveform ID: what kind of HF data signal this is (an estimate; identification only)">HF waveform ID</span><span class="mchip" title="HF beacons: what is open from here, band by band">HF beacons</span><span class="mchip" title="HFGCS / HF voice: USB on the HFGCS and VOLMET frequencies, VOLMET minute schedules, a scan that steps through them (receive only)">HFGCS / HF voice</span></div></div>
+  <div class="catblk"><h5>干扰查找<em>8</em></h5><div class="chips2"><span class="mchip" title="Power-line and impulse noise analyser: finds the impulses in a band and measures their rate and level, and tells a repetition at twice the mains frequ">Power-line noise locator</span><span class="mchip" title="Spectrum occupancy monitor: the whole captured span in 25 kHz channels, judged busy or idle every 10 ms against a noise floor that follows the quietes">Spectrum occupancy monitor</span><span class="mchip" title="Intermodulation finder for a wide capture: finds the strong signals and the peaks at 2 f1 - f2, 2 f2 - f1 and f2 - f1, and tests whether such a peak f">Intermodulation finder</span><span class="mchip" title="Spur and image finder for your own SDR: the DC spike, the mirror image of each strong signal at -f (image rejection in dB and the gain or phase mismat">Spur and image finder</span><span class="mchip" title="Frequency-hopper analyser for a wide capture: the hop rate, dwell and guard time, the number of channels, their spacing and the span of one hopper (th">Frequency-hopper analyser</span><span class="mchip" title="Persistent carrier finder for a wide capture: the narrow, steady carriers (birdies, spurs, switching supplies, a neighbour's equipment) present most o">Persistent carrier (birdie) finder</span><span class="mchip" title="Burst finder for a wide capture: every short transmission wherever it is in the span, with frequency, length, bandwidth (narrow or wide) and level, ma">Burst finder</span><span class="mchip" title="Spectral kurtosis RFI finder (the estimator used in radio astronomy) for a wide capture: which frequencies hold something that is not Gaussian noise, ">Spectral kurtosis RFI finder</span></div></div>
+  <div class="catblk"><h5>雷达<em>7</em></h5><div class="chips2"><span class="mchip" title="Mode S uplink: interrogators, rotation periods, aircraft asked for registers, TCAS coordination">Mode S uplink</span><span class="mchip" title="Marine radar: rotation and pulse pattern">Marine radar (detect)</span><span class="mchip" title="Weather radar: scan pattern and pulse timing">Weather radar (detect)</span><span class="mchip" title="GRAVES: meteor echo list">GRAVES meteor echoes</span><span class="mchip" title="Radar pulses: PRI, width, stagger, antenna turn">Radar pulse analyser</span><span class="mchip" title="CODAR / HF ocean radar: the coastal radar chirps on the HF bands (receive only)">CODAR / HF ocean radar</span><span class="mchip" title="SSR interrogations: which modes the radars around you ask, and how often">SSR interrogations (1030 MHz)</span></div></div>
+  <div class="catblk"><h5>海事<em>7</em></h5><div class="chips2"><span class="mchip p0" title="AIS: ship positions and identities">AIS</span><span class="mchip" title="VDES: ASM frames decoded, VDE-TER bursts logged and classified">VDES</span><span class="mchip p0" title="NAVTEX: safety messages for ships on 518 and 490 kHz">NAVTEX</span><span class="mchip p0" title="DSC: digital selective calling between ships and coast stations">DSC</span><span class="mchip p0" title="Weather fax: HF radiofax charts for ships">Weather fax</span><span class="mchip p0" title="Marine VHF: channel picker, scan, 16 watch, whole-span activity list, recording; regional plans (ITU, Europe, Baltic, USA, Canada)">Marine VHF</span><span class="mchip" title="ATIS: identity of the ship that just stopped talking (country, call sign, name), message list, stations heard, narrow FM audio of the channel">ATIS (inland waterways)</span></div></div>
+  <div class="catblk"><h5>无人机与轻型航空<em>6</em></h5><div class="chips2"><span class="mchip" title="Drone Remote ID: drones and their operators, from the identification every drone must broadcast">Drone Remote ID</span><span class="mchip" title="FANET: paragliders and gliders over LoRa">FANET</span><span class="mchip" title="OGN tracker: gliders broadcasting on 868 MHz">OGN tracker</span><span class="mchip" title="FLARM aircraft: gliders and light aircraft on 868 MHz">FLARM</span><span class="mchip" title="PilotAware P3i aircraft on 869.525 MHz">PilotAware P3i</span><span class="mchip" title="DJI drones: OcuSync / Lightbridge-like signals by shape, and DroneID packets decoded">DJI drones</span></div></div>
+  <div class="catblk"><h5>卫星导航<em>6</em></h5><div class="chips2"><span class="mchip" title="GNSS: satellite tracking and position fix">GNSS</span><span class="mchip" title="DGPS beacons: the differential correction stations that broadcast GPS corrections">DGPS beacon</span><span class="mchip" title="GNSS interference: class, level, sweep">GNSS interference detector</span><span class="mchip" title="NavIC navigation message, L5">NavIC</span><span class="mchip" title="SBAS: the correction messages of the geostationary augmentation satellites">SBAS</span><span class="mchip" title="RTK radio links: RTCM 3 corrections, base position and message counts (receive only)">RTK radio (RTCM3)</span></div></div>
+  <div class="catblk"><h5>气象与探空<em>6</em></h5><div class="chips2"><span class="mchip" title="NOAA Weather Radio SAME: weather and emergency alerts, decoded and explained (receive only)">NOAA Weather Radio SAME</span><span class="mchip p0" title="Radiosonde weather balloons: position, altitude and weather data">Radiosonde</span><span class="mchip" title="Horus Binary and RTTY high-altitude balloons: position, altitude, temperature, voltage, satellites (receive only)">Horus balloons</span><span class="mchip" title="Time signals: the time stations and your computer clock against them">Time signals</span><span class="mchip" title="e-Czas: Polish official time on 225 kHz long wave, decoded; needs a long-wave capable radio or an upconverter">e-Czas (225 kHz, Poland)</span><span class="mchip" title="SSDV: balloon and satellite pictures, built up packet by packet">SSDV pictures</span></div></div>
+  <div class="catblk"><h5>寻呼<em>6</em></h5><div class="chips2"><span class="mchip" title="ERMES: European paging on 169 MHz">ERMES paging</span><span class="mchip" title="MOBITEX: packet data frames from base stations (receive only)">MOBITEX</span><span class="mchip p0" title="POCSAG pager messages">POCSAG</span><span class="mchip p0" title="FLEX pager messages">FLEX</span><span class="mchip" title="GSC pager messages">Golay paging (GSC)</span><span class="mchip" title="Multitone Paging: tone and FFSK pagers for hospitals and sites, detector only (receive only)">Multitone Paging</span></div></div>
+  <div class="catblk"><h5>自定义模式Kris<em>6</em></h5><div class="chips2"><span class="mchip" title="KAAL: digital voice with a station beacon, receive and transmit">KAAL</span><span class="mchip" title="KAVB: KAAL video link, 1-2 MHz wide (no video decoder in this build)">KAVB</span><span class="mchip" title="KAIT: pictures in 10 s bursts, receive and transmit">KAIT</span><span class="mchip" title="KAPP: KAAL packet data, 100 kHz wide">KAPP</span><span class="mchip" title="KAFT: KAAL file transfer, 200 kHz to 1 MHz wide">KAFT</span><span class="mchip" title="KAWS: HF weak-signal chat and beacons, 2.4 kHz">KAWS</span></div></div>
+  <div class="catblk"><h5>搜救与追踪<em>5</em></h5><div class="chips2"><span class="mchip" title="COSPAS-SARSAT: 406 MHz distress beacon messages decoded, with the country and position on a map (receive only; test and self-test beacons are marked)">COSPAS-SARSAT 406 MHz</span><span class="mchip" title="Argos: PTT uplink IDs and data at 401.65 MHz, or the 465.9875 MHz satellite downlink with its Doppler (receive only)">Argos</span><span class="mchip" title="GOES DCS: river gauges, weather stations and buoys reporting through the GOES and Meteosat satellites">GOES DCS</span><span class="mchip" title="Meteosat HRDCP: high rate weather and hydrology platforms reporting through Meteosat">Meteosat HRDCP</span><span class="mchip" title="ELT 121.5 MHz: swept-tone detection">ELT 121.5 MHz</span></div></div>
+  <div class="catblk"><h5>接收机与频谱仪<em>4</em></h5><div class="chips2"><span class="mchip" title="Signal workbench: analyse, demodulate and read any recording">Signal workbench</span><span class="mchip p0" title="General receiver: NFM, WFM, AM, USB, LSB and CW anywhere">General receiver</span><span class="mchip" title="Spectrum explorer: look, measure and sweep">Spectrum explorer</span><span class="mchip p0" title="Spectrum analyser: fast wide sweeps with markers and band labels">Spectrum analyser</span></div></div>
+  <div class="catblk"><h5>车辆与道路<em>3</em></h5><div class="chips2"><span class="mchip" title="Road toll beacons: frame structure only">DSRC road toll (EN 12253)</span><span class="mchip" title="802.11p: vehicle safety messages on 5.9 GHz">802.11p V2X (ITS-G5, DSRC)</span><span class="mchip" title="C-V2X: LTE sidelink, structure only">C-V2X (structure)</span></div></div>
+  <div class="catblk"><h5>业余图像与数据<em>2</em></h5><div class="chips2"><span class="mchip p0" title="SSTV: slow-scan television pictures">SSTV</span><span class="mchip" title="HamDRM: digital SSTV pictures (EasyPal, QSSTV DRM)">HamDRM</span></div></div>
+  <div class="catblk"><h5>插件<em>1</em></h5><div class="chips2"><span class="mchip" title="Plugins: manage the decoder and action plugins you installed">Plugins</span></div></div>
+  <div class="catblk"><h5>自定义模式<em>1</em></h5><div class="chips2"><span class="mchip" title="Mode Builder: decoders built from a description, and the custom modes you registered">Mode Builder</span></div></div>
 </section>
 
 <section class="block" id="rtl">
@@ -1025,8 +1100,539 @@ svg{display:block}
   </table>
 </section>
 
+<section class="block" id="tuning">
+  <h2 class="sec"><span class="num">07</span>调谐：手输、步进、频段表</h2>
+  <p class="sub">频率必须能"打字输入"，也要能"一格一格走"。这两件事在多数安卓 SDR 上只做了一半，结果是想精确到 12.5 kHz 就得反复拖游标。</p>
+
+  <h3 class="sub3">三种输入方式并存</h3>
+  <table>
+    <thead><tr><th>方式</th><th>触发</th><th>适用</th><th>关键行为</th></tr></thead>
+    <tbody>
+      <tr><td><b>直接输入</b></td><td>点频率大字</td><td>已知确切频率</td><td>弹全屏数字键盘，支持 <code>433.92</code> / <code>433920k</code> / <code>1090M</code> / <code>7.074 MHz</code> / <code>145 500 000</code></td></tr>
+      <tr><td><b>步进</b></td><td>频率两侧 ◀ ▶，或音量键</td><td>顺着频段找信号</td><td>步进可在 1 Hz 到 1 MHz 间选，长按连续步进，松手吸附到步进网格</td></tr>
+      <tr><td><b>手势</b></td><td>拖频谱 / 双指捏合</td><td>粗略定位</td><td>松手后吸附到当前步进，不会停在 433.918 这种半格上</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">输入解析必须宽容<span>用户不会按格式来</span></h3>
+  <table>
+    <thead><tr><th>输入</th><th>解析结果</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">433.92</td><td class="mono">433 920 000 Hz</td><td>无单位时按界面当前单位（默认 MHz）</td></tr>
+      <tr><td class="mono">433920k</td><td class="mono">433 920 000 Hz</td><td>k / K / kHz / 千 等价</td></tr>
+      <tr><td class="mono">1090M</td><td class="mono">1 090 000 000 Hz</td><td>M / mhz / 兆 等价</td></tr>
+      <tr><td class="mono">145 500 000</td><td class="mono">145 500 000 Hz</td><td>空格自动剔除；纯数字按位数判断单位</td></tr>
+      <tr><td class="mono">7,074</td><td class="mono">7 074 000 Hz</td><td>逗号与中文句号都当小数点</td></tr>
+      <tr><td class="mono">99999</td><td class="pill no">超出设备范围</td><td>给出设备真实上下限，不静默截断</td></tr>
+      <tr><td class="mono">abc</td><td class="pill no">无法识别的数字</td><td>保留原输入，方便改错</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>纯数字的歧义按位数定：</b>1–3 位当 MHz，4–6 位当 kHz，7 位以上当 Hz。这样 <code>145</code> 是 145 MHz，<code>145500</code> 是 145.5 MHz，<code>145500000</code> 也是 145.5 MHz——三种写法都得到用户想要的结果。
+  </div>
+
+  <h3 class="sub3">步进档位<span>按业务给默认值，不全局一个数</span></h3>
+  <table>
+    <thead><tr><th>业务</th><th>默认步进</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td>航空 VHF 118–137</td><td class="mono">8.33 kHz</td><td>欧洲已改 8.33，国内仍 25 kHz，两者都要能切</td></tr>
+      <tr><td>航空 UHF 225–400</td><td class="mono">25 kHz</td><td>军航信道间隔</td></tr>
+      <tr><td>海事 VHF 156–174</td><td class="mono">25 kHz</td><td>ITU 海事信道表</td></tr>
+      <tr><td>CB 26.965–27.405</td><td class="mono">10 kHz</td><td>40 信道正好铺满</td></tr>
+      <tr><td>业余 2m / 70cm</td><td class="mono">12.5 kHz</td><td>中继信道间隔</td></tr>
+      <tr><td>HF 短波</td><td class="mono">1 kHz</td><td>广播与业余通联习惯</td></tr>
+      <tr><td>ISM 433</td><td class="mono">25 kHz</td><td>门铃遥控载频离散，25 kHz 足够掠过</td></tr>
+    </tbody>
+  </table>
+
+  <div class="phones" style="margin-top:22px">
+    <div class="pw">
+      <div class="phone"><div class="scr" data-th="dark">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>手动输入</span><span>MHz</span></span></div>
+        <div class="stage" style="padding:14px 16px 0">
+          <div style="font-size:9px;color:var(--dim);margin-bottom:6px">输入频率</div>
+          <div class="mono" style="font-size:30px;font-weight:600;letter-spacing:-1.2px;line-height:1.1">
+            433.920<span style="font-size:12px;color:var(--pri);margin-left:4px">MHz</span>
+          </div>
+          <div style="font-size:9px;color:var(--dimmer);margin-top:4px" class="mono">= 433 920 000 Hz · 步进 25 kHz</div>
+          <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
+            <span class="st" style="color:#fff;background:linear-gradient(120deg,var(--pri),var(--pri2));border-color:transparent">MHz</span>
+            <span class="st">kHz</span><span class="st">Hz</span>
+          </div>
+          <div class="kbd">
+            <span>1</span><span>2</span><span>3</span>
+            <span>4</span><span>5</span><span>6</span>
+            <span>7</span><span>8</span><span>9</span>
+            <span class="fn">.</span><span>0</span><span class="fn">⌫</span>
+            <span class="fn">433.92</span><span class="fn">1090</span><span class="go">调谐</span>
+          </div>
+          <div style="margin-top:12px;font-size:9px;color:var(--dimmer);letter-spacing:.4px">最近用过</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
+            <span class="mchip">433.920</span><span class="mchip">145.500</span>
+            <span class="mchip">1090.000</span><span class="mchip">162.025</span>
+          </div>
+        </div>
+        <div class="sheet" style="height:96px;padding-bottom:12px">
+          <div class="grab"></div>
+          <div style="display:flex;justify-content:space-between;font-size:8.5px;color:var(--dim)">
+            <span>− 25 kHz</span><span style="color:var(--text)">步进 25 kHz</span><span>+ 25 kHz</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <div class="dkg" style="flex:1;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px">◀</div>
+            <div class="dkg" style="flex:2;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--dim)">长按连续步进</div>
+            <div class="dkg" style="flex:1;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px">▶</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="cap"><b>手动输入</b>：全屏键盘 + 单位切换 + 即时换算；下面常驻步进条，输完可以立刻一格一格微调。</p>
+    </div>
+
+    <div class="pw" style="justify-content:flex-start">
+      <div class="card glass" style="width:302px">
+        <h4>为什么不做"单一数字滑条"</h4>
+        <p>1060 MHz 的带宽里，一个像素大约等于 300 kHz。想在屏幕上拖到 12.5 kHz 精度是不可能的，硬拖的结果就是"永远差一点"。所以手势只负责粗定位，精调必须交给输入与步进。</p>
+      </div>
+      <div class="card glass" style="width:302px">
+        <h4>长按加速</h4>
+        <p>长按 ◀ ▶ 超过 600 ms 进入连续步进，速度按 1×→4×→16× 递增；中途反向立即回 1×。这样从 400 MHz 走到 450 MHz 不用按两百次。</p>
+      </div>
+      <div class="card glass" style="width:302px">
+        <h4>越界处理</h4>
+        <p>步进到设备边界时不给"跳回另一端"，而是停住并轻微震一下——跳回会让人以为设备换台了。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="spectrum">
+  <h2 class="sec"><span class="num">08</span>专业频谱工作台</h2>
+  <p class="sub">上一版频谱只有“曲线 + 瀑布”。专业频谱要能回答四个问题：<b>这条线怎么算出来的、这个峰多高、这段占多宽、噪声底在哪</b>。参数必须可调、可解释。</p>
+
+  <h3 class="sub3">核心参数<span>竖屏只露前四项，其余收进“频谱设置”</span></h3>
+  <table>
+    <thead><tr><th>参数</th><th>取值</th><th>默认</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td>Span（跨度）</td><td class="mono">10 kHz – 61.44 MHz</td><td class="mono">2.4 MHz</td><td>决定采样率需求，也决定一个像素代表多少 Hz</td></tr>
+      <tr><td>FFT 点数</td><td class="mono">1024 / 2048 / 4096 / 8192 / 16384</td><td class="mono">4096</td><td>点数越大频率分辨率越高，但每帧更慢</td></tr>
+      <tr><td>参考电平</td><td class="mono">−120 – +20 dBm</td><td class="mono">−30 dBm</td><td>频谱顶格对应的功率</td></tr>
+      <tr><td>纵向范围</td><td class="mono">20 – 120 dB</td><td class="mono">80 dB</td><td>一屏显示多少动态范围</td></tr>
+      <tr><td>检波器</td><td>采样 / 正峰 / 负峰 / RMS / 平均</td><td>RMS</td><td>一个像素代表什么统计量</td></tr>
+      <tr><td>窗函数</td><td>矩形 / 汉宁 / 布莱克曼-哈里斯 / 平顶</td><td>布莱克曼-哈里斯</td><td>抑制泄漏，影响幅度准确度</td></tr>
+      <tr><td>平均次数</td><td class="mono">1 / 2 / 4 / 8 / 16</td><td class="mono">4</td><td>压噪声看弱信号</td></tr>
+      <tr><td>峰值保持</td><td>开 / 关 / 无限</td><td>开</td><td>找间歇信号与跳频</td></tr>
+      <tr><td>最小保持</td><td>开 / 关</td><td>关</td><td>看噪声底被抬高多少</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>RBW 不是随手给的数：</b><code>RBW = Span ÷ FFT点数 × 窗函数ENBW</code>。4096 点、2.4 MHz 跨度、布莱克曼-哈里斯下，RBW ≈ 1.11 kHz。界面直接把 RBW 与 VBW 显示出来，用户才知道“两个靠得很近的载波为什么分不开”。
+  </div>
+
+  <h3 class="sub3">五种检波器<span>不是炫技，是四种完全不同的读数</span></h3>
+  <table>
+    <thead><tr><th>检波器</th><th>取什么</th><th>什么时候用</th><th>副作用</th></tr></thead>
+    <tbody>
+      <tr><td><b>采样</b></td><td>该像素的瞬时值</td><td>看调制包络、追求刷新率</td><td>帧间跳变明显，读数不稳</td></tr>
+      <tr><td><b>正峰</b></td><td>该像素内最大值</td><td>找毛刺、找瞬态、找跳频</td><td>会把噪声尖峰读高 2–3 dB</td></tr>
+      <tr><td><b>负峰</b></td><td>该像素内最小值</td><td>看噪声底、看陷波深度</td><td>弱信号会被压低</td></tr>
+      <tr><td><b>RMS</b></td><td>均方根</td><td>功率测量、占空比测量</td><td>峰值读数低于正峰</td></tr>
+      <tr><td><b>平均</b></td><td>算术平均</td><td>曲线最平滑，适合截图与汇报</td><td>瞬态信号会被抹掉</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">标记与测量<span>不用截图去别的软件里量</span></h3>
+  <table>
+    <thead><tr><th>能力</th><th>说明</th><th>怎么触发</th></tr></thead>
+    <tbody>
+      <tr><td>M1–M4 常规标记</td><td>每个标记显示频率与功率，可拖、可改数值</td><td>长按频谱 → 放置标记</td></tr>
+      <tr><td>Δ 相对标记</td><td>相对某个标记的频率差与幅度差</td><td>选中标记 → 切“Δ”，再点参考标记</td></tr>
+      <tr><td>噪声底</td><td>取中位数，画一条虚线并标数值</td><td>默认常显，可关</td></tr>
+      <tr><td>信道功率</td><td>两个标记之间的功率积分</td><td>拖出区间 → 自动显示</td></tr>
+      <tr><td>占用带宽 OBW</td><td>包含 99% 能量的区间宽度</td><td>一键测量，结果标在频谱上</td></tr>
+      <tr><td>峰值表</td><td>自动找前 8 个峰，按突出度过滤，列表可点跳转</td><td>常驻右侧或抽屉</td></tr>
+      <tr><td>SNR</td><td>峰值减噪声底</td><td>随峰值表一起显示</td></tr>
+    </tbody>
+  </table>
+
+  <div class="phones" style="margin-top:22px">
+    <div class="pw">
+      <div class="phone"><div class="scr" data-th="dark">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>频谱</span><span class="mono">2.4M</span><span>78%</span></span></div>
+        <div class="stage">
+          <svg viewBox="0 0 302 470" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+            <defs>
+              <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8FC2FF" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#8FC2FF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect width="302" height="470" fill="#06080E"/>
+            <g stroke="rgba(255,255,255,.06)" stroke-width="1">
+              <path d="M0 60h302M0 130h302M0 200h302M0 270h302M0 340h302"/>
+              <path d="M60 0v302M151 0v302M241 0v302"/>
+            </g>
+            <path d="M0 300 L18 296 L30 302 L44 292 L52 120 L58 292 L70 296 L86 290 L98 298 L110 294 L124 246 L130 288 L146 296 L158 292 L170 298 L186 294 L198 300 L214 296 L228 250 L236 298 L252 292 L268 298 L284 294 L302 300" fill="none" stroke="#8FC2FF" stroke-width="1.6"/>
+            <path d="M0 300 L18 296 L30 302 L44 292 L52 120 L58 292 L70 296 L86 290 L98 298 L110 294 L124 246 L130 288 L146 296 L158 292 L170 298 L186 294 L198 300 L214 296 L228 250 L236 298 L252 292 L268 298 L284 294 L302 300 L302 302 L0 302 Z" fill="url(#sg)"/>
+            <line x1="0" y1="286" x2="302" y2="286" stroke="rgba(152,165,186,.55)" stroke-width="1" stroke-dasharray="3 4"/>
+            <rect x="110" y="0" width="28" height="302" fill="rgba(192,166,255,.10)"/>
+            <line x1="52" y1="0" x2="52" y2="302" stroke="#8FC2FF" stroke-width="1"/>
+            <line x1="124" y1="0" x2="124" y2="302" stroke="#C0A6FF" stroke-width="1"/>
+          </svg>
+          <div class="mark" style="left:17.2%"><b>M1 −42.6</b></div>
+          <div class="mark d" style="left:41%"><b>M2 −58.1</b></div>
+          <div class="floatui">
+            <div class="hudTop">
+              <div class="fchunk">
+                <div class="big">433.920<em>MHZ</em></div>
+                <div class="sm">span 2.4 MHz · RBW 1.11 kHz · RMS</div>
+              </div>
+              <div class="statusCol">
+                <div class="st">底噪 <b>−96.4</b> dBm</div>
+                <div class="st">峰值 <b>−42.6</b> dBm</div>
+                <div class="st">SNR <b>53.8</b> dB</div>
+              </div>
+            </div>
+          </div>
+          <div class="sheet" style="height:196px;padding-bottom:12px">
+            <div class="grab"></div>
+            <div class="param"><span>FFT 点数</span><b>4096</b></div>
+            <div class="param"><span>检波器</span><b>RMS</b></div>
+            <div class="param"><span>窗函数</span><b>Blackman-Harris</b></div>
+            <div class="param"><span>占用带宽 OBW</span><b>186.4 kHz</b></div>
+            <div class="param"><span>峰值表</span><b>5 个</b></div>
+          </div>
+          <div class="tabbar glass">
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="cap"><b>专业频谱</b>：虚线是噪声底，M1/M2 两个标记，紫色框是 OBW 区间；参数抽屉常驻可调。</p>
+    </div>
+
+    <div class="pw" style="justify-content:flex-start">
+      <div class="card glass" style="width:302px">
+        <h4>为什么噪声底要单独画</h4>
+        <p>噪声底是判断“信号到底有没有”的唯一基准。凭肉眼估计总会差 3–5 dB，画成虚线并给出数值，才知道 SNR 是 12 dB 还是 4 dB。</p>
+      </div>
+      <div class="card glass" style="width:302px">
+        <h4>峰值表按突出度排序</h4>
+        <p>不是简单按幅度排。突出度取左右谷底中较高的那个，宽带信号的肩上小鼓包就不会被误认成独立载波——这决定列表里是 5 个真信号还是 40 个噪声尖。</p>
+      </div>
+      <div class="card glass" style="width:302px">
+        <h4>性能护栏</h4>
+        <p>FFT 超过 8192 且瀑布 60 fps 时，中端机会掉帧。策略：先降平均次数，再降瀑布 fps，最后才降 FFT 点数——因为点数一变，RBW 和用户读数都会变。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="scan">
+  <h2 class="sec"><span class="num">09</span>频段搜索：从手动找到自动告诉我</h2>
+  <p class="sub">
+    找信号是最耗时的动作。专业工作台要能<b>给一段起止频率，自己跑完并列出命中</b>，
+    而不是让人一格一格按下一千次。这里定义两种扫描方式、一个状态机，以及扫完怎么呈现。
+  </p>
+
+  <h3 class="sub3">两种扫描<span>解决两类完全不同的问题</span></h3>
+  <table>
+    <thead><tr><th>方式</th><th>原理</th><th>适合</th><th>代价</th><th>界面表现</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>逐信道</b></td>
+        <td>按步进一个个跳，每格停留 dwell 时间测电平</td>
+        <td>已知信道间隔的业务：空管 8.33 / 25、海事 25、CB 10、对讲 12.5</td>
+        <td>扫完一遍慢；跳频切换有建立时间</td>
+        <td>游标自己走，命中格闪一下并进列表</td>
+      </tr>
+      <tr>
+        <td><b>全带找峰</b></td>
+        <td>一次采整段，在频谱上做峰值搜索</td>
+        <td>未知信号、找干扰源、看整段占用</td>
+        <td>需要设备带宽覆盖整段；弱信号可能被强信号压住</td>
+        <td>频谱上一次画完，命中的峰打标签并列成表</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">扫描参数<span>全部可调，且有合理默认</span></h3>
+  <table>
+    <thead><tr><th>参数</th><th>默认</th><th>范围</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>起始 / 终止频率</td><td class="mono">按预设</td><td class="mono">设备范围内</td><td>手输，支持 118M / 136.975M 这类写法</td></tr>
+      <tr><td>步进</td><td class="mono">25 kHz</td><td class="mono">1 kHz – 1 MHz</td><td>逐信道模式必填；全带模式忽略</td></tr>
+      <tr><td>驻留时间 dwell</td><td class="mono">120 ms</td><td class="mono">20 – 2000 ms</td><td>太短会漏语音，太长扫得慢</td></tr>
+      <tr><td>静噪门限</td><td class="mono">-80 dBm</td><td class="mono">-120 – -20 dBm</td><td>高于门限算命中，自动记入列表</td></tr>
+      <tr><td>扫描方式</td><td class="mono">逐信道</td><td>逐信道 / 全带找峰</td><td>见上表</td></tr>
+      <tr><td>命中后动作</td><td class="mono">记录</td><td>记录 / 停下播放 / 记录并继续</td><td>现场监听一般选停下播放</td></tr>
+      <tr><td>循环</td><td class="mono">开</td><td>开 / 单次</td><td>单次扫完就停，适合做占用统计</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">内置扫描预设<span>覆盖最常被搜的十二段</span></h3>
+  <div class="grid3">
+    <div class="card glass"><h4>空管 VHF</h4><p class="mono" style="font-size:11px">118.000 – 136.975 MHz · 8.33 kHz</p></div>
+    <div class="card glass"><h4>空管 UHF</h4><p class="mono" style="font-size:11px">225 – 400 MHz · 25 kHz</p></div>
+    <div class="card glass"><h4>409 公众对讲</h4><p class="mono" style="font-size:11px">409.750 – 410.000 MHz · 12.5 kHz</p></div>
+    <div class="card glass"><h4>PMR446</h4><p class="mono" style="font-size:11px">446.006 – 446.194 MHz · 12.5 kHz</p></div>
+    <div class="card glass"><h4>433 ISM</h4><p class="mono" style="font-size:11px">433.050 – 434.790 MHz · 25 kHz</p></div>
+    <div class="card glass"><h4>CB 40 信道</h4><p class="mono" style="font-size:11px">26.965 – 27.405 MHz · 10 kHz</p></div>
+    <div class="card glass"><h4>海事 VHF</h4><p class="mono" style="font-size:11px">156.050 – 162.025 MHz · 25 kHz</p></div>
+    <div class="card glass"><h4>业余 2m 中继</h4><p class="mono" style="font-size:11px">145.000 – 145.800 MHz · 12.5 kHz</p></div>
+    <div class="card glass"><h4>业余 70cm 中继</h4><p class="mono" style="font-size:11px">430 – 440 MHz · 12.5 kHz</p></div>
+    <div class="card glass"><h4>寻呼 138–174</h4><p class="mono" style="font-size:11px">138 – 174 MHz · 12.5 kHz</p></div>
+    <div class="card glass"><h4>铁路 450–470</h4><p class="mono" style="font-size:11px">450 – 470 MHz · 12.5 kHz</p></div>
+    <div class="card glass"><h4>FM 广播找台</h4><p class="mono" style="font-size:11px">87.5 – 108 MHz · 全带找峰</p></div>
+  </div>
+
+  <div class="phones" style="margin-top:22px">
+    <div class="pw">
+      <div class="phone"><div class="scr" data-th="dark">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>扫描中</span><span class="mono">2.4M</span><span>78%</span></span></div>
+        <div class="stage" style="padding:10px 12px 0">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end">
+            <div>
+              <div style="font-size:9px;color:var(--dim)">正在扫描</div>
+              <div class="mono" style="font-size:19px;font-weight:600;letter-spacing:-.7px">118.000–136.975</div>
+              <div style="font-size:8.5px;color:var(--dimmer);margin-top:2px" class="mono">空管 VHF · 8.33 kHz · 第 2 遍</div>
+            </div>
+            <div style="text-align:right">
+              <div class="mono" style="font-size:15px;color:var(--pri);font-weight:700">3</div>
+              <div style="font-size:8px;color:var(--dim)">命中</div>
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <div style="display:flex;justify-content:space-between;font-size:8px;color:var(--dim);margin-bottom:4px">
+              <span class="mono">120.400 MHz</span><span>进度 34%</span>
+            </div>
+            <div class="scanbar"><i style="width:34%"></i></div>
+          </div>
+          <div class="dkg" style="margin-top:12px;border-radius:14px;padding:9px 10px">
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--dim)">
+              <span>当前信道</span><span class="mono" style="color:var(--text)">-92.4 dBm</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--dim);margin-top:4px">
+              <span>门限</span><span class="mono" style="color:var(--text)">-85.0 dBm</span>
+            </div>
+          </div>
+          <div style="margin-top:12px;font-size:9px;color:var(--dimmer);letter-spacing:.4px">命中记录</div>
+          <div style="margin-top:5px;display:flex;flex-direction:column;gap:4px">
+            <div class="dkg" style="border-radius:11px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center">
+              <div><div class="mono" style="font-size:11px;font-weight:650">121.900</div><div style="font-size:8px;color:var(--dim)">塔台 · AM 25k</div></div>
+              <div class="mono" style="font-size:9px;color:var(--pri)">-61.2</div>
+            </div>
+            <div class="dkg" style="border-radius:11px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center">
+              <div><div class="mono" style="font-size:11px;font-weight:650">118.700</div><div style="font-size:8px;color:var(--dim)">地面 · AM 25k</div></div>
+              <div class="mono" style="font-size:9px;color:var(--pri)">-68.9</div>
+            </div>
+            <div class="dkg" style="border-radius:11px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center">
+              <div><div class="mono" style="font-size:11px;font-weight:650">127.600</div><div style="font-size:8px;color:var(--dim)">ATIS · AM 25k</div></div>
+              <div class="mono" style="font-size:9px;color:var(--pri)">-74.5</div>
+            </div>
+          </div>
+        </div>
+        <div class="tabbar glass">
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+          <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>扫描</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+        </div>
+      </div></div>
+      <p class="cap"><b>扫描中</b>：进度条 + 当前信道电平 + 命中记录三件套；命中项可直接点进主界面听。</p>
+    </div>
+
+    <div class="pw" style="justify-content:flex-start">
+      <div class="card glass" style="width:302px">
+        <h4>门限要看得见</h4>
+        <p>扫描最难解释的是为什么没扫到。所以把当前信道电平和门限并排显示，用户一眼能看出是信号太弱还是门限太高。频谱上同步画一条门限虚线。</p>
+      </div>
+      <div class="card glass" style="width:302px">
+        <h4>扫完的产物是列表，不是动画</h4>
+        <p>命中结果按频率排序，可导出 CSV，可一键全部加入会话。扫描的价值在于留下可复查的记录，而不是看游标跳。</p>
+      </div>
+      <div class="card glass" style="width:302px">
+        <h4>别把扫描做成卡死</h4>
+        <p>扫描期间调谐请求排队而不是丢弃；用户点停止要在 100 ms 内响应。全带找峰模式下一次 FFT 就要出结果，不能等整段采完。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="landscape">
+  <h2 class="sec"><span class="num">10</span>横屏与多形态布局</h2>
+  <p class="sub">
+    横屏不是把竖屏拉宽。手机横过来以后可用高度只剩 300 dp 出头，竖屏那套“上下五段”会被压死。
+    所以横屏改成<b>左轨 + 主区 + 右侧检视栏</b>的三栏结构，瀑布权重加大，参数常驻而不是收进抽屉。
+  </p>
+
+  <h3 class="sub3">三种形态的分栏规则</h3>
+  <table>
+    <thead><tr><th>形态</th><th>结构</th><th>频谱:瀑布</th><th>导航位置</th><th>解码面板</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>竖屏手机</b></td>
+        <td>上下五段（状态条 → 频谱 → 瀑布 → VFO 轨道 → 浮层）</td>
+        <td class="mono">1 : 1</td>
+        <td>底部悬浮胶囊</td>
+        <td>抽屉 0 / 45% / 90%</td>
+      </tr>
+      <tr>
+        <td><b>横屏手机</b></td>
+        <td>左 60 dp 竖排 rail + 中间频谱瀑布 + 右 150 dp 检视栏</td>
+        <td class="mono">1 : 1.1</td>
+        <td>左侧竖排 rail</td>
+        <td>右侧检视栏常驻，不遮挡瀑布</td>
+      </tr>
+      <tr>
+        <td><b>平板 / 折叠展开</b></td>
+        <td>84 dp rail + 主区 + 320 dp 详情栏（可拖分隔条）</td>
+        <td class="mono">1 : 1.2</td>
+        <td>左侧竖排 rail</td>
+        <td>右侧详情栏 + 底部记录列表</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">横屏要重排的四件事<span>不是简单缩放</span></h3>
+  <div class="grid2">
+    <div class="card glass">
+      <h4>1. 频率大字从“顶部”移到“主区左上”</h4>
+      <p>横屏高度紧张，顶部单独占一行 60 dp 太浪费。改成叠在频谱左上角，字号从 30 降到 22，配合状态胶囊横排。</p>
+    </div>
+    <div class="card glass">
+      <h4>2. 模式轨道变成左侧竖排 rail</h4>
+      <p>横屏横向空间宝贵，底部横向滑轨会吃掉瀑布高度。改成左侧 60 dp 竖排图标，一屏放 5 个，滚动切换。</p>
+    </div>
+    <div class="card glass">
+      <h4>3. 参数抽屉变成右侧常驻检视栏</h4>
+      <p>横屏最该利用的是宽度。把 RBW、底噪、峰值、OBW、解调参数常驻右侧，用户可以边看波形边调参数，不用反复开合。</p>
+    </div>
+    <div class="card glass">
+      <h4>4. 瀑布权重上调到 1.1</h4>
+      <p>横屏下瀑布是唯一能“看时间”的视图。压一点频谱高度换更多瀑布历史行数，找跳频与突发更有效。</p>
+    </div>
+  </div>
+
+  <h3 class="sub3">横屏手势差异</h3>
+  <table>
+    <thead><tr><th>手势</th><th>竖屏</th><th>横屏</th></tr></thead>
+    <tbody>
+      <tr><td>上下拖频谱</td><td>调参考电平</td><td>调参考电平（不变）</td></tr>
+      <tr><td>左右拖频谱</td><td>平移中心频率</td><td>平移中心频率（不变）</td></tr>
+      <tr><td>双指纵向捏合</td><td>调瀑布速度与对比度</td><td>调瀑布高度分配比例</td></tr>
+      <tr><td>左边缘右滑</td><td>无</td><td>拉出解码抽屉</td></tr>
+      <tr><td>右边缘左滑</td><td>无</td><td>拉出频段表与扫描预设</td></tr>
+      <tr><td>三指上/下</td><td>切视图预设</td><td>切视图预设（不变）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>旋转时的状态保持：</b>旋转不重建频谱、不重连设备、不丢瀑布历史。做法是旋转只触发重新布局，DSP 管线与环形缓冲继续跑；
+    唯一需要重建的是 canvas 的尺寸与 DPR，这在上层处理，不影响驱动层。
+  </div>
+
+  <div class="lands">
+    <div class="pw">
+      <div class="phone land">
+        <div class="scr" data-th="dark">
+          <div class="sbar" style="height:22px">
+            <span class="mono">9:41</span>
+            <span class="r"><span>Pluto · USB OTG</span><span class="mono">6.0M</span><span>41°C</span><span>86%</span></span>
+          </div>
+          <div style="flex:1;display:flex;min-height:0">
+            <div class="railv">
+              <div class="rt on"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+              <div class="rt"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+              <div class="rt"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+              <div class="rt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+              <div style="margin-top:auto"><div class="rt" style="color:var(--dan)">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M8 4h8"/></svg>发射</div></div>
+            </div>
+            <div class="landMain">
+              <div style="position:relative;flex:1;min-height:0;overflow:hidden">
+                <svg viewBox="0 0 380 150" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+                  <rect width="380" height="150" fill="#06080E"/>
+                  <g stroke="rgba(255,255,255,.06)" stroke-width="1">
+                    <path d="M0 30h380M0 60h380M0 90h380M0 120h380"/>
+                    <path d="M76 0v150M152 0v150M228 0v150M304 0v150"/>
+                  </g>
+                  <path d="M0 126 L16 122 L28 128 L40 120 L52 124 L60 40 L68 122 L80 126 L96 120 L110 126 L124 122 L138 126 L150 62 L158 120 L172 126 L188 122 L200 126 L216 120 L230 126 L244 96 L252 124 L266 126 L280 122 L296 126 L310 122 L324 126 L340 118 L354 124 L368 126 L380 124" fill="none" stroke="#8FC2FF" stroke-width="1.4"/>
+                  <line x1="0" y1="136" x2="380" y2="136" stroke="rgba(152,165,186,.5)" stroke-width="1" stroke-dasharray="3 4"/>
+                </svg>
+                <div style="position:absolute;left:8px;top:6px">
+                  <div class="mono" style="font-size:17px;font-weight:600;letter-spacing:-.6px;color:#F2F5FB">1090.000<span style="font-size:8px;color:#7E9DFF;margin-left:3px">MHz</span></div>
+                  <div style="font-size:7.5px;color:#98A5BA;margin-top:1px" class="mono">span 2.4 MHz · RBW 1.11 kHz · RMS</div>
+                </div>
+                <div style="position:absolute;right:8px;top:6px;display:flex;gap:4px">
+                  <span class="st" style="font-size:7px;padding:1px 5px">底噪 <b>-96.4</b></span>
+                  <span class="st" style="font-size:7px;padding:1px 5px">峰值 <b>-42.6</b></span>
+                </div>
+                <div style="position:absolute;right:8px;bottom:6px;display:flex;gap:3px">
+                  <span class="st" style="font-size:7px;padding:1px 5px;background:linear-gradient(120deg,#7E9DFF,#A78BFA);color:#fff;border-color:transparent">ADS-B</span>
+                  <span class="st" style="font-size:7px;padding:1px 5px">2 VFO</span>
+                </div>
+              </div>
+              <div style="position:relative;flex:1.1;min-height:0;overflow:hidden;border-top:1px solid var(--line)">
+                <svg viewBox="0 0 380 120" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+                  <rect width="380" height="120" fill="#05070D"/>
+                  <g opacity=".85">
+                    <rect x="52" y="0" width="18" height="120" fill="#B4573F" opacity=".55"/>
+                    <rect x="50" y="0" width="4" height="120" fill="#FFC85C" opacity=".8"/>
+                    <rect x="146" y="0" width="12" height="120" fill="#7A4FA8" opacity=".6"/>
+                    <rect x="246" y="0" width="26" height="120" fill="#2E6FA8" opacity=".45"/>
+                    <rect x="316" y="0" width="8" height="120" fill="#A8553F" opacity=".5"/>
+                  </g>
+                  <g stroke="rgba(255,255,255,.05)" stroke-width="1"><path d="M0 40h380M0 80h380"/></g>
+                </svg>
+                <div style="position:absolute;left:0;top:0;bottom:0;width:1px;background:#7E9DFF;box-shadow:0 0 10px rgba(126,157,255,.9)"></div>
+                <div style="position:absolute;left:0;top:2px;margin-left:3px;background:#7E9DFF;color:#08101F;font-size:6.5px;font-weight:700;padding:0 3px;border-radius:3px" class="mono">VFO1 ADS-B</div>
+                <div style="position:absolute;left:38%;top:0;bottom:0;width:1px;background:#A78BFA;box-shadow:0 0 10px rgba(167,139,250,.9)"></div>
+                <div style="position:absolute;left:38%;top:2px;margin-left:3px;background:#A78BFA;color:#120A24;font-size:6.5px;font-weight:700;padding:0 3px;border-radius:3px" class="mono">VFO2 NFM</div>
+              </div>
+            </div>
+            <div class="insp">
+              <div style="font-size:7.5px;color:var(--dimmer);letter-spacing:.4px;margin-bottom:3px">频谱参数</div>
+              <div class="param"><span>FFT</span><b>4096</b></div>
+              <div class="param"><span>RBW</span><b>1.11k</b></div>
+              <div class="param"><span>检波</span><b>RMS</b></div>
+              <div class="param"><span>平均</span><b>4</b></div>
+              <div style="font-size:7.5px;color:var(--dimmer);letter-spacing:.4px;margin:7px 0 3px">测量</div>
+              <div class="param"><span>底噪</span><b>-96.4</b></div>
+              <div class="param"><span>峰值</span><b>-42.6</b></div>
+              <div class="param"><span>SNR</span><b>53.8</b></div>
+              <div class="param"><span>OBW</span><b>186k</b></div>
+              <div style="font-size:7.5px;color:var(--dimmer);letter-spacing:.4px;margin:7px 0 3px">解码 · ADS-B</div>
+              <div style="font-size:8px;color:var(--pri)" class="mono">58 帧/s · CRC 98%</div>
+              <div style="font-size:7.5px;color:var(--dim);margin-top:3px;line-height:1.5">在线 42 架 · 最远 186 km</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>横屏主界面（Pluto）</b>：左 60 dp 竖排 rail、中间频谱+瀑布、右 150 dp 检视栏。参数常驻，不用开抽屉。</p>
+    </div>
+  </div>
+
+  <h3 class="sub3">竖屏与横屏的取舍表</h3>
+  <table>
+    <thead><tr><th>要素</th><th>竖屏</th><th>横屏</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td>频率大字</td><td class="mono">30</td><td class="mono">22</td><td>横屏高度只有 300 dp，字号不降会压掉瀑布</td></tr>
+      <tr><td>状态胶囊</td><td>右上竖排 3 行</td><td>右上横排 2 个</td><td>横排省高度</td></tr>
+      <tr><td>VFO 卡片</td><td>底部横滑 2–6 张</td><td>叠加在瀑布上，只显示标签</td><td>横屏没纵向空间放卡片</td></tr>
+      <tr><td>底栏</td><td>悬浮胶囊 64 dp</td><td>左侧 rail 60 dp</td><td>横屏底部空间要留给瀑布</td></tr>
+      <tr><td>解码面板</td><td>抽屉三档</td><td>右侧常驻栏</td><td>宽度富余但不该遮住波形</td></tr>
+      <tr><td>调节粒度</td><td>滑块 + 手势</td><td>数值 + 步进按钮</td><td>横屏用两只手，点按更准</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <section class="block" id="next">
-  <h2 class="sec"><span class="num">07</span>落地顺序与验证点</h2>
+  <h2 class="sec"><span class="num">11</span>落地顺序与验证点</h2>
   <div class="grid2">
     <div class="card glass">
       <h4>先验证的三件事</h4>
@@ -1053,7 +1659,7 @@ svg{display:block}
 
 <footer style="margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
   font-size:11.5px;color:var(--dimmer);text-align:center;line-height:1.9">
-  SDR Pro · 界面设计 v2（设计稿 0.3）· 频谱与瀑布为按主题实时绘制的合成数据，仅表达视觉与信息密度<br>
+  SDR Pro · 界面设计 v3（设计稿 0.4）· 频谱与瀑布为按主题实时绘制的合成数据，仅表达视觉与信息密度<br>
   配色、圆角、模糊半径均可通过 CSS 变量整体替换；样稿中的频率与呼号为示例
 </footer>
 
