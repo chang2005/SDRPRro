@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SDR Pro · 界面设计 v2（液态玻璃 / 双主题 / 悬浮底栏）</title>
+<title>SDR Pro · 界面设计 v4（首页就地调频 / 横屏工作台 / 首页录制）</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -342,6 +342,117 @@ svg{display:block}
   background:var(--glass);border:1px solid var(--line);font-size:9px;color:var(--dim)}
 .field b{color:var(--text);font-family:ui-monospace,Menlo,monospace}
 
+/* ---------- v2.1 新增：模式菜单 / 设置中心 / 日志 ---------- */
+.menuChip{margin-top:7px;display:inline-flex;align-items:center;gap:6px;font-size:9.5px;
+  padding:5px 10px;border-radius:999px;color:var(--text);
+  background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--line2);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:0 12px 26px -14px rgba(0,0,0,.7), inset 0 1px 0 var(--sheen)}
+.menuChip i{font-style:normal;color:var(--pri);font-weight:700}
+.menuChip .cv{width:9px;height:9px;fill:none;stroke:var(--dim);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.menuPanel{position:absolute;left:10px;right:10px;top:58px;z-index:7;border-radius:20px;padding:9px 10px 10px;
+  background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--line2);
+  -webkit-backdrop-filter:blur(34px) saturate(190%);backdrop-filter:blur(34px) saturate(190%);
+  box-shadow:0 26px 60px -22px rgba(0,0,0,.9), inset 0 1px 0 var(--sheen)}
+.menuPanel .q{display:flex;align-items:center;gap:6px;height:26px;border-radius:9px;padding:0 8px;
+  background:var(--glass2);border:1px solid var(--line);font-size:9px;color:var(--dimmer)}
+.menuPanel .q b{color:var(--text);font-weight:600}
+.menuPanel .mt{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;
+  font-size:8px;letter-spacing:.5px;color:var(--dimmer);font-weight:700}
+.menuPanel .mt em{font-style:normal;color:var(--pri)}
+.mItem{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;
+  padding:6px 9px;border-radius:10px;font-size:9.5px;color:var(--text);
+  background:var(--glass);border:1px solid var(--line)}
+.mItem small{font-size:8px;color:var(--dim);font-family:ui-monospace,Menlo,monospace}
+.mItem.on{background:linear-gradient(120deg,var(--pri),var(--pri2));color:#fff;border-color:transparent;
+  box-shadow:0 10px 22px -12px color-mix(in srgb,var(--pri) 90%,transparent)}
+.mItem.on small{color:rgba(255,255,255,.86)}
+.mSeg{display:flex;gap:3px;margin-top:7px}
+.mSeg span{flex:1;text-align:center;font-size:8px;padding:4px 0;border-radius:7px;color:var(--dim);
+  background:var(--glass);border:1px solid var(--line)}
+.mSeg span.on{color:var(--text);border-color:color-mix(in srgb,var(--pri) 55%,transparent);
+  background:color-mix(in srgb,var(--pri) 16%,transparent);font-weight:650}
+
+.setWrap{position:relative;z-index:2;padding:0 2px}
+.setTitle{font-size:19px;font-weight:800;letter-spacing:-.5px;margin:1px 2px 8px}
+.setTitle em{font-style:normal;font-size:8.5px;font-weight:600;color:var(--dimmer);margin-left:6px;letter-spacing:0}
+.setGrp{border-radius:15px;padding:3px 10px;margin-bottom:7px}
+.setGrp>h6{margin:6px 2px 1px;font-size:8px;letter-spacing:.7px;color:var(--dimmer);font-weight:700}
+.setRow{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--line);font-size:10px}
+.setRow:last-child{border-bottom:0}
+.setRow .ic{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;flex:0 0 auto;
+  background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--pri)}
+.setRow .ic svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.setRow .tx{flex:1;min-width:0}
+.setRow .tx b{display:block;font-size:9.5px;font-weight:650}
+.setRow .tx span{display:block;font-size:7.5px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setRow .val{font-size:8px;color:var(--dim);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.setRow .cv{width:8px;height:8px;fill:none;stroke:var(--dimmer);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.sw{width:27px;height:15px;border-radius:99px;background:var(--glass2);border:1px solid var(--line2);position:relative;flex:0 0 auto}
+.sw::after{content:"";position:absolute;top:1.5px;left:1.5px;width:10px;height:10px;border-radius:50%;background:var(--dim)}
+.sw.on{background:linear-gradient(120deg,var(--pri),var(--pri2));border-color:transparent}
+.sw.on::after{left:13px;background:#fff}
+.seg{display:flex;gap:2px;padding:2px;border-radius:8px;background:var(--glass2);border:1px solid var(--line)}
+.seg span{font-size:7.5px;padding:2px 6px;border-radius:6px;color:var(--dim)}
+.seg span.on{background:linear-gradient(120deg,var(--pri),var(--pri2));color:#fff;font-weight:650}
+.logBox{font-family:ui-monospace,Menlo,monospace;font-size:7px;line-height:1.8;color:var(--dim);
+  background:color-mix(in srgb,var(--text) 7%,transparent);border-radius:9px;padding:6px 7px;
+  border:1px solid var(--line);margin-top:4px}
+.logBox u{text-decoration:none;color:var(--ok)}
+.logBox .w{color:var(--warn)}
+.ghLink{display:inline-flex;align-items:center;gap:4px;font-size:8px;color:var(--pri);
+  font-family:ui-monospace,Menlo,monospace;text-decoration:none}
+.ghLink svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+
+/* ---------- v4-tune：首页就地调频 / 首页录制 / 横屏工具条 ---------- */
+.tuneRow{display:flex;align-items:center;gap:3px;min-width:0}
+.tuneRow .big{white-space:nowrap}
+.tuneBtn{flex:0 0 auto;width:22px;height:27px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;font-size:10px;color:var(--text);
+  background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--line2);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.tuneBtn.k{width:25px;color:#fff;border-color:transparent;
+  background:linear-gradient(120deg,var(--pri),var(--pri2));
+  box-shadow:0 8px 18px -10px color-mix(in srgb,var(--pri) 85%,transparent)}
+.tuneBtn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.recPill{margin-top:6px;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  width:max-content;font-size:9px;font-weight:750;letter-spacing:.35px;color:var(--dan);
+  background:color-mix(in srgb,var(--dan) 12%,var(--glass));border:1px solid color-mix(in srgb,var(--dan) 46%,transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.recPill i{width:7px;height:7px;border-radius:50%;background:var(--dan);
+  box-shadow:0 0 10px color-mix(in srgb,var(--dan) 90%,transparent)}
+.inlineTune{position:absolute;left:10px;right:10px;top:96px;z-index:8;padding:9px 10px 10px;border-radius:18px;
+  background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--line2);
+  -webkit-backdrop-filter:blur(34px) saturate(190%);backdrop-filter:blur(34px) saturate(190%);
+  box-shadow:0 22px 46px -18px rgba(0,0,0,.88), inset 0 1px 0 var(--sheen)}
+.inlineHead{display:flex;align-items:center;gap:5px;margin-bottom:7px;font-size:8.5px;color:var(--dim)}
+.inlineHead em{font-style:normal;margin-left:auto;color:var(--text);font-weight:700}
+.inlineHead b{font-size:7.5px;color:var(--pri);padding:1px 5px;border-radius:6px;
+  background:color-mix(in srgb,var(--pri) 14%,transparent)}
+.inlineKbd{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.inlineKbd span{height:27px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-family:ui-monospace,Menlo,monospace;color:var(--text);
+  background:var(--glass);border:1px solid var(--line)}
+.inlineKbd span.fn{font-size:8px;color:var(--dim)}
+.inlineKbd span.wide{grid-column:span 2}
+.inlineKbd span.go{grid-column:span 2;color:#fff;font-size:9px;font-weight:750;border-color:transparent;
+  background:linear-gradient(120deg,var(--pri),var(--pri2))}
+.inlineHint{display:flex;justify-content:space-between;margin-top:6px;font-size:7.5px;color:var(--dimmer);
+  font-family:ui-monospace,Menlo,monospace}
+.landTune{display:flex;align-items:center;gap:3px}
+.landTune .tuneBtn{width:18px;height:22px;border-radius:7px;font-size:8px}
+.landTune .tuneBtn.k{width:21px}
+.landTune .tuneBtn svg{width:11px;height:11px}
+.landFreq{font-size:17px;font-weight:600;letter-spacing:-.6px;color:#F2F5FB}
+.landFreq em{font-style:normal;font-size:8px;color:#7E9DFF;margin-left:3px}
+.landRec{display:inline-flex;align-items:center;gap:3px;margin-left:4px;padding:2px 6px;border-radius:999px;
+  font-size:7px;font-weight:750;color:#FFD2D8;background:rgba(251,113,133,.15);
+  border:1px solid rgba(251,113,133,.5)}
+.landRec i{width:5px;height:5px;border-radius:50%;background:#FB7185}
+
 </style>
 </head>
 <body>
@@ -352,14 +463,17 @@ svg{display:block}
 
 <header class="top">
   <div class="wrap">
-    <h1>SDR Pro<br>界面设计 v2</h1>
-    <p class="lede">液态玻璃 · 双主题 · iOS 式悬浮底栏 · 模式库 · RTL-SDR 全兼容。这一版把"界面"当产品重做，而不是给功能配一层皮。</p>
+    <h1>SDR Pro<br>界面设计 v4</h1>
+    <p class="lede">液态玻璃 · 双主题 · iOS 式悬浮底栏 · 412 模式库 · 专业频谱 · 解码矩阵 · 设置中心。v4 把调频与录制都拉回首页：频率旁直接 ◀ ▶、小键盘与 REC，横屏采用接近 SDR++ 的三栏工作台。</p>
     <div class="hchips">
-      <span class="badge"><b>v0.3</b> 设计稿</span>
+      <span class="badge"><b>v0.6</b> 设计稿</span>
       <span class="badge">液态玻璃 <b>Liquid Glass</b></span>
       <span class="badge">白天 / 夜间 <b>双主题</b></span>
-      <span class="badge">模式库 <b>26 类</b></span>
+      <span class="badge">模式库 <b>412 个</b></span>
       <span class="badge">设备 <b>RTL-SDR · Pluto</b></span>
+      <span class="badge">解码 <b>电视 · 航图 · 海图 · 图像</b></span>
+      <span class="badge">设置 <b>连接 / 外观 / 诊断 / 关于</b></span>
+      <span class="badge">首页 <b>就地调频 · 一键录制</b></span>
     </div>
   </div>
 </header>
@@ -371,10 +485,13 @@ svg{display:block}
   <a href="#mocks">界面样稿</a>
   <a href="#modes">模式库</a>
   <a href="#rtl">RTL-SDR</a>
-  <a href="#tuning">调谐</a>
+  <a href="#decode">解码矩阵</a>
+  <a href="#tuning">就地调频</a>
   <a href="#spectrum">频谱工作台</a>
+  <a href="#viewmenu">菜单体系</a>
   <a href="#scan">频段搜索</a>
   <a href="#landscape">横屏</a>
+  <a href="#settings">设置中心</a>
   <a href="#next">下一步</a>
 </nav>
 
@@ -517,7 +634,7 @@ svg{display:block}
       <tr><td><b>频谱</b></td><td>主界面：频谱 + 瀑布 + VFO + 解码抽屉</td><td>常驻</td></tr>
       <tr><td><b>模式</b></td><td>模式库：按场景分组的预设（含 433 / 对讲 / 航空 / 海事…）</td><td>常驻</td></tr>
       <tr><td><b>解码</b></td><td>统一记录列表 + 航图 + 导出</td><td>常驻</td></tr>
-      <tr><td><b>设备</b></td><td>设备管理、增益、采样率、主题、语言、诊断</td><td>常驻</td></tr>
+      <tr><td><b>设置</b></td><td>设置中心：连接、设备信息、外观、诊断日志、关于（开源地址）</td><td>常驻</td></tr>
       <tr><td><b>发射</b></td><td>PTT、调制、功率、合规门禁</td><td><span class="pill no">仅 TX 设备</span> 插入到第 3 位，RTL-SDR 时整项不存在</td></tr>
     </tbody>
   </table>
@@ -543,7 +660,7 @@ svg{display:block}
 
 <section class="block" id="mocks">
   <h2 class="sec"><span class="num">04</span>界面样稿</h2>
-  <p class="sub">六张样稿覆盖真实使用路径：夜间接收 → 白天接收 → 选模式 → 看解码结果 → 换设备 → 发射（仅 Pluto）。频谱与瀑布是按当前主题实时绘制的，点右上角开关可以看到日夜切换的效果。</p>
+  <p class="sub">八张样稿覆盖真实使用路径：夜间接收（含首页调频与 REC）→ 白天接收 → 选模式 → 看解码结果 → 频谱菜单 → 设置中心 → 专业频谱 → 发射（仅 Pluto）。频谱与瀑布是按当前主题实时绘制的，点右上角开关可以看到日夜切换的效果。</p>
 
   <div class="phones">
 
@@ -563,7 +680,7 @@ svg{display:block}
           <div class="floatui">
             <div class="hudTop">
               <div class="fchunk">
-                <div class="big">433.920<em>MHZ</em></div>
+                <div class="tuneRow"><span class="tuneBtn" title="步退">◀</span><div class="big">433.920<em>MHZ</em></div><span class="tuneBtn" title="步进">▶</span><span class="tuneBtn k" title="输入频率"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h2"/></svg></span></div>
                 <div class="sm">ISM 433 · 200 kHz · OOK</div>
               </div>
               <div class="statusCol">
@@ -573,6 +690,7 @@ svg{display:block}
               </div>
             </div>
             <div class="modeChip">433 遥控 / 门铃 <i>OOK · AM</i></div>
+            <div class="recPill"><i></i>REC · 直接录制</div>
           </div>
           <div class="vfoRail">
             <div class="vcard dkg on">
@@ -590,7 +708,7 @@ svg{display:block}
             <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
             <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
             <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
-            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
           </div>
         </div>
       </div></div>
@@ -612,7 +730,7 @@ svg{display:block}
           <div class="floatui">
             <div class="hudTop">
               <div class="fchunk">
-                <div class="big">145.500<em>MHZ</em></div>
+                <div class="tuneRow"><span class="tuneBtn" title="步退">◀</span><div class="big">145.500<em>MHZ</em></div><span class="tuneBtn" title="步进">▶</span><span class="tuneBtn k" title="输入频率"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h2"/></svg></span></div>
                 <div class="sm">业余 2m · NFM · 12.5 kHz</div>
               </div>
               <div class="statusCol">
@@ -622,6 +740,7 @@ svg{display:block}
               </div>
             </div>
             <div class="modeChip">2m 中继 <i>NFM · 88.5 亚音</i></div>
+            <div class="recPill"><i></i>REC · 直接录制</div>
           </div>
           <div class="vfoRail">
             <div class="vcard dkg on">
@@ -640,7 +759,7 @@ svg{display:block}
             <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
             <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M8 4h8"/></svg>发射</div>
             <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
-            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
           </div>
         </div>
       </div></div>
@@ -692,19 +811,267 @@ svg{display:block}
           <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
           <div class="tab on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
           <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
-          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
         </div>
       </div></div>
       <p class="cap"><b>模式库</b>：一个模式 = 频率 + 带宽 + 解调 + 解码器 + 步进的<b>预设包</b>，不是让你从 AM/NFM 里猜。</p>
     </div>
 
   </div>
+    <!-- 4 频谱菜单 -->
+    <div class="pw">
+      <div class="phone"><div class="scr" data-th="dark">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>RTL-SDR</span><span class="mono">2.4M</span><span>78%</span></span></div>
+        <div class="stage">
+          <div class="specWrap"><canvas class="viz" id="sp3" data-vis="spec"></canvas></div>
+          <div class="wfWrap"><canvas class="viz" id="wf3" data-vis="wf"></canvas></div>
+          <div class="floatui">
+            <div class="hudTop">
+              <div class="fchunk">
+                <div class="tuneRow"><span class="tuneBtn" title="步退">◀</span><div class="big">666.000<em>MHZ</em></div><span class="tuneBtn" title="步进">▶</span><span class="tuneBtn k" title="输入频率"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h2"/></svg></span></div>
+                <div class="sm">DTMB · 8 MHz · 64QAM</div>
+              </div>
+              <div class="menuChip"><i>视图</i> 双窗
+                <svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="menuPanel">
+            <div class="mt"><span>视图</span><em>双窗 · 42 / 58</em></div>
+            <div class="mSeg"><span class="on">双窗</span><span>全频谱</span><span>全瀑布</span><span>零跨度</span></div>
+            <div class="mt" style="margin-top:9px"><span>模式</span><em>最近 6 个</em></div>
+            <div class="mItem on"><span>DTMB 国标电视</span><small>666.000 · 8 MHz</small></div>
+            <div class="mItem"><span>AIS 船舶</span><small>162.025 · 25 kHz</small></div>
+            <div class="mItem"><span>ADS-B 1090</span><small>1090.000 · 2.4 MHz</small></div>
+            <div class="mItem"><span>全部 412 个模式</span><small>按分组浏览</small></div>
+            <div class="mt" style="margin-top:9px"><span>叠加层</span><em>2 / 3</em></div>
+            <div class="mSeg"><span class="on">航图</span><span class="on">海图</span><span>基站</span><span>图像</span></div>
+            <div class="mt" style="margin-top:9px"><span>就地搜索</span><em>当前 span · 30 s</em></div>
+            <div class="q"><b>扫这一段</b><span style="flex:1"></span><span class="mono">622–670 MHz</span></div>
+          </div>
+          <div class="tabbar glass">
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="cap"><b>频谱页 · 菜单浮层</b>：右上角胶囊写“视图 + 当前模式”，点开是五分区的玻璃面板——视图 / 模式 / 叠加层 / 显示参数 / 就地搜索，选完即生效，频谱不重建。</p>
+    </div>
+
+    <!-- 5 设置中心 -->
+    <div class="pw">
+      <div class="phone lt"><div class="scr" data-th="light">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>设置</span><span>1 台</span></span></div>
+        <div class="stage" style="padding-top:6px">
+          <div class="setWrap">
+            <div class="setTitle">设置<em>0.6.0</em></div>
+
+            <div class="setGrp dkg">
+              <h6>连接</h6>
+              <div class="setRow" style="border-bottom:0">
+                <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></span>
+                <span class="tx"><b>RTL-SDR · Blog V4</b><span>24–1766 MHz · 2.4 Msps · R828D</span></span>
+                <span class="st" style="color:#fff;background:var(--pri);border-color:transparent">已连接</span>
+              </div>
+              <div class="setRow">
+                <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2 3"/></svg></span>
+                <span class="tx"><b>扫描新设备</b><span>USB 与网络设备</span></span>
+                <span class="val">1 台</span>
+                <svg class="cv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+              </div>
+              <div class="setRow">
+                <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M8 17v3M16 17v3"/></svg></span>
+                <span class="tx"><b>PlutoSDR · AD9364</b><span>未连接 · 192.168.2.1 · 收发</span></span>
+                <span class="val">重连</span>
+                <svg class="cv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+              </div>
+              <div class="setRow">
+                <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/></svg></span>
+                <span class="tx"><b>自动重连</b><span>插拔后自动恢复上次设备</span></span>
+                <span class="sw on"></span>
+              </div>
+            </div>
+
+            <div class="setGrp dkg">
+              <h6>设备信息</h6>
+              <div class="setRow">
+                <span class="tx"><b>频率范围</b><span>实时校验调谐输入</span></span>
+                <span class="val">24–1766 MHz</span>
+              </div>
+              <div class="setRow">
+                <span class="tx"><b>采样率</b><span>稳定档位</span></span>
+                <span class="val">2.4 Msps</span>
+              </div>
+              <div class="setRow">
+                <span class="tx"><b>手动增益</b><span>29 档离散表</span></span>
+                <span class="val">28.0 dB</span>
+              </div>
+              <div class="setRow">
+                <span class="tx"><b>PPM 校准</b><span>频偏补偿</span></span>
+                <span class="val">+2</span>
+              </div>
+              <div class="setRow">
+                <span class="tx"><b>Bias-T</b><span>给有源天线供电</span></span>
+                <span class="sw"></span>
+              </div>
+            </div>
+
+            <div class="setGrp dkg">
+              <h6>外观</h6>
+              <div class="setRow">
+                <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+                <span class="tx"><b>主题</b><span>跟随系统 · 白天 · 夜间</span></span>
+                <span class="seg"><span>系统</span><span class="on">白天</span><span>夜间</span></span>
+              </div>
+              <div class="setRow">
+                <span class="tx"><b>液态玻璃</b><span>关闭可省约 30% GPU</span></span>
+                <span class="sw on"></span>
+              </div>
+              <div class="setRow">
+                <span class="tx"><b>瀑布色阶</b><span>冰蓝 · 蓝紫 · 热力 · 灰度</span></span>
+                <span class="val">蓝紫</span>
+              </div>
+            </div>
+
+            <div class="setGrp dkg">
+              <h6>诊断</h6>
+              <div class="setRow">
+                <span class="tx"><b>运行指标</b><span>USB 24 MB/s · 丢样 0.02% · 41 ℃</span></span>
+                <span class="val">正常</span>
+              </div>
+              <div class="logBox">
+                <u>I</u> usb: bulk 24.1 MB/s, 0 drops<br>
+                <u>I</u> tune: 666.000 MHz span 8.0 MHz<br>
+                <span class="w">W</span> adc: near saturation, gain -3 dB<br>
+                <u>I</u> fft: 4096 pt, 11.2 ms, rbw 2.2 kHz<br>
+                <u>I</u> decode:dtmb lock, 3 services
+              </div>
+              <div class="setRow" style="border-bottom:0">
+                <span class="tx"><b>导出日志</b><span>打包 logcat + 指标 + 设备信息</span></span>
+                <svg class="cv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+              </div>
+            </div>
+
+            <div class="setGrp dkg">
+              <h6>关于</h6>
+              <div class="setRow">
+                <span class="tx"><b>SDR Pro</b><span>便携 SDR 工作站</span></span>
+                <span class="val">0.6.0</span>
+              </div>
+              <div class="setRow" style="border-bottom:0">
+                <span class="tx"><b>开源地址</b><span>GNU GPL v3.0</span></span>
+                <a class="ghLink" href="https://github.com/chang2005/SDRPRro" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24"><path d="M10 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4"/><path d="M14 4h6v6"/><path d="M20 4l-9 9"/></svg>
+                  chang2005/SDRPRro
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar glass">
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+            <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="cap"><b>设置中心（白天）</b>：连接 / 设备信息 / 外观 / 诊断 / 关于五组固定分区。主题是分段开关而不是下拉框，诊断日志直接给可读的五行，关于给出可点开源地址。</p>
+    </div>
+
+    <!-- 6 专业频谱 -->
+    <div class="pw">
+      <div class="phone"><div class="scr" data-th="dark">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>DTMB</span><span class="mono">8.0M</span><span>78%</span></span></div>
+        <div class="stage">
+          <div class="specWrap" style="position:absolute;inset:0"><canvas class="viz" id="sp4" data-vis="spec"></canvas></div>
+          <canvas class="viz" id="wf4" style="display:none"></canvas>
+
+          <svg style="position:absolute;inset:0;width:100%;height:100%;z-index:2" viewBox="0 0 302 600" preserveAspectRatio="none">
+            <g stroke="rgba(255,255,255,.075)" stroke-width="1">
+              <path d="M0 70h302M0 175h302M0 280h302M0 385h302M0 490h302"/>
+            </g>
+            <g stroke="rgba(255,255,255,.05)" stroke-width="1">
+              <path d="M62 0v600M124 0v600M186 0v600M248 0v600"/>
+            </g>
+            <line x1="0" y1="330" x2="302" y2="330" stroke="rgba(74,222,128,.5)" stroke-width="1" stroke-dasharray="5 4"/>
+          </svg>
+
+          <div style="position:absolute;inset:0;z-index:3;pointer-events:none;font-family:ui-monospace,Menlo,monospace;font-size:7px;color:var(--dimmer)">
+            <span style="position:absolute;left:6px;top:64px">−20</span>
+            <span style="position:absolute;left:6px;top:169px">−35</span>
+            <span style="position:absolute;left:6px;top:274px">−50</span>
+            <span style="position:absolute;left:6px;top:379px">−65</span>
+            <span style="position:absolute;left:6px;top:484px">−80</span>
+            <span style="position:absolute;left:6px;top:324px;color:var(--ok)">底噪 −71.8</span>
+            <span style="position:absolute;left:9%;bottom:46px">662.0</span>
+            <span style="position:absolute;left:30%;bottom:46px">664.0</span>
+            <span style="position:absolute;left:51%;bottom:46px">666.0</span>
+            <span style="position:absolute;left:72%;bottom:46px">668.0</span>
+            <span style="position:absolute;left:89%;bottom:46px">670.0</span>
+            <span style="position:absolute;left:51%;bottom:58px;color:var(--pri)">▲ M1 −38.2</span>
+            <span style="position:absolute;left:20%;bottom:88px;color:var(--spec2)">M2 −61.4</span>
+            <span style="position:absolute;left:75%;bottom:76px;color:var(--dim)">M3 −68.9</span>
+            <span style="position:absolute;left:24%;top:96px;color:var(--warn)">OBW 7.98 MHz</span>
+          </div>
+
+          <div class="floatui">
+            <div class="hudTop">
+              <div class="fchunk">
+                <div class="tuneRow"><span class="tuneBtn" title="步退">◀</span><div class="big">666.000<em>MHZ</em></div><span class="tuneBtn" title="步进">▶</span><span class="tuneBtn k" title="输入频率"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h2"/></svg></span></div>
+                <div class="sm">DTMB · 8 MHz · 64QAM · 直连 8.0 Msps</div>
+              </div>
+              <div class="menuChip"><i>视图</i> 全频谱
+                <svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">
+              <span class="st">RBW <b>11.1</b> kHz</span>
+              <span class="st">VBW <b>30</b> Hz</span>
+              <span class="st">4096 点</span>
+              <span class="st">BH-7 窗</span>
+              <span class="st">RMS · 平均 4</span>
+              <span class="st">峰值保持</span>
+            </div>
+          </div>
+
+          <div class="sheet" style="height:186px;padding-bottom:10px">
+            <div class="grab"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+              <span style="font-size:10px;font-weight:700">峰值表</span>
+              <span style="font-size:8px;color:var(--dim)">Δ 相对 M1 · 导出 CSV</span>
+            </div>
+            <div class="recRow"><b>M1</b><span>666.000 MHz</span><i>−38.2</i></div>
+            <div class="recRow"><b>M2</b><span>664.312 MHz</span><i>−61.4</i></div>
+            <div class="recRow"><b>M3</b><span>668.905 MHz</span><i>−68.9</i></div>
+            <div class="recRow"><b>M4</b><span>662.180 MHz</span><i>−70.6</i></div>
+            <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">
+              <span class="st">信道功率 <b>−31.4</b> dBm</span>
+              <span class="st">± 8 MHz 内 <b>3</b> 个信号</span>
+            </div>
+          </div>
+
+          <div class="tabbar glass">
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="cap"><b>专业频谱</b>：纵轴 dBm 刻度、横轴频率刻度、底噪虚线、M1–M4 标记、RBW / VBW / 窗函数 / 检波器常显，峰值表直接给信道功率与占用带宽。</p>
+    </div>
+
 </section>
 
 <section class="block" style="margin-top:14px">
   <div class="phones">
 
-    <!-- 4 解码 / 航图 -->
+    <!-- 7 解码 / 航图 -->
     <div class="pw">
       <div class="phone"><div class="scr" data-th="dark">
         <div class="notch"></div>
@@ -762,58 +1129,14 @@ svg{display:block}
             <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
             <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
             <div class="tab on"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
-            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
           </div>
         </div>
       </div></div>
       <p class="cap"><b>解码 · 航图</b>：地图铺满，抽屉上滑到 60% 露出记录；底栏仍浮在最上层，随时能切回频谱。</p>
     </div>
 
-    <!-- 5 设备 -->
-    <div class="pw">
-      <div class="phone"><div class="scr" data-th="light">
-        <div class="notch"></div>
-        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>设备</span><span>2 台</span></span></div>
-        <div class="stage" style="padding-top:10px">
-          <div class="devCard dkg" style="border-color:color-mix(in srgb,var(--pri) 45%,transparent)">
-            <div class="t"><b>RTL-SDR · Blog V4</b><span class="st" style="color:#08101F;background:var(--pri);border-color:transparent">已连接</span></div>
-            <div class="kv"><span>24–1766 MHz</span><span>2.4 Msps</span><span>8-bit</span><span>R828D</span><span class="pill no">仅接收</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:8.5px;color:var(--dim);margin:8px 0 3px">
-              <span>手动增益</span><span class="mono" style="color:var(--text)">28.0 dB</span>
-            </div>
-            <div class="meter"><i style="width:56%"></i></div>
-            <div style="display:flex;gap:5px;margin-top:8px">
-              <span class="st">AGC 关</span><span class="st">Offset 调谐</span><span class="st">Bias-T 关</span><span class="st">PPM <b>+2</b></span>
-            </div>
-          </div>
-          <div class="devCard dkg" style="opacity:.72">
-            <div class="t"><b>PlutoSDR · AD9364</b><span class="st">未连接</span></div>
-            <div class="kv"><span>70–6000 MHz</span><span>61.44 Msps</span><span>12-bit</span><span class="pill ok">收发</span></div>
-          </div>
-          <div style="margin:6px 12px 0">
-            <div class="devCard dkg" style="margin:0 0 7px;padding:9px 12px">
-              <div class="t"><b>外观</b><span style="font-size:9px;color:var(--dim)">跟随系统 · 夜间</span></div>
-              <div style="display:flex;gap:6px;margin-top:7px">
-                <div style="flex:1;height:26px;border-radius:9px;background:#0A0E1A;border:1px solid var(--line2)"></div>
-                <div style="flex:1;height:26px;border-radius:9px;background:#F7F9FD;border:1px solid var(--line2)"></div>
-              </div>
-            </div>
-            <div class="devCard dkg" style="margin:0;padding:9px 12px">
-              <div class="t"><b>诊断</b><span style="font-size:9px;color:var(--dim)">USB 2.0 · 24 MB/s · 41 ℃</span></div>
-            </div>
-          </div>
-          <div class="tabbar glass">
-            <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
-            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
-            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
-            <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
-          </div>
-        </div>
-      </div></div>
-      <p class="cap"><b>设备（白天）</b>：RTL-SDR 与 Pluto 并存，能力用徽标写清（仅接收 / 收发）。浅色主题下玻璃转为"毛玻璃白"。</p>
-    </div>
-
-    <!-- 6 发射 -->
+    <!-- 8 发射 -->
     <div class="pw">
       <div class="phone"><div class="scr" data-th="dark">
         <div class="notch"></div>
@@ -848,7 +1171,7 @@ svg{display:block}
             <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
             <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M8 4h8"/></svg>发射</div>
             <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
-            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
           </div>
         </div>
       </div></div>
@@ -945,8 +1268,12 @@ svg{display:block}
     }
   }
   function drawAll(){
-    draw(document.getElementById('sp1'), document.getElementById('wf1'), 1.7);
-    draw(document.getElementById('sp2'), document.getElementById('wf2'), 3.4);
+    var pairs = [['sp1','wf1',1.7],['sp2','wf2',3.4],['sp3','wf3',2.2],['sp4','wf4',5.1],['sp5','wf5',2.7]];
+    for (var i=0;i<pairs.length;i++){
+      var s = document.getElementById(pairs[i][0]);
+      if (!s || !s.clientWidth) continue;
+      draw(s, document.getElementById(pairs[i][1]), pairs[i][2]);
+    }
   }
 
   var sw = document.getElementById('themeSwitch');
@@ -1100,15 +1427,91 @@ svg{display:block}
   </table>
 </section>
 
+<section class="block" id="decode">
+  <h2 class="sec"><span class="num">07</span>解码矩阵：电视、航图、船舶、图像、WiFi / 蓝牙 / 基站</h2>
+  <p class="sub">解码能力不能写成“支持若干协议”，而要写成一张<b>矩阵</b>：同一段频谱上可能同时压着电视、船舶、飞机和基站，矩阵要回答三件事——<b>能解什么、需要什么设备、频率怎么自动对上</b>。</p>
+
+  <h3 class="sub3">矩阵总表<span>按输出形态分组，设备不满足时置灰并写明原因</span></h3>
+  <table>
+    <thead><tr><th>类别</th><th>解码器</th><th>频率 / 带宽</th><th>设备门槛</th><th>输出</th></tr></thead>
+    <tbody>
+      <tr><td><b>电视</b></td><td>DTMB（国标地面电视）</td><td class="mono">474–858 MHz · 8 MHz</td><td><span class="pill no">≥ 8 Msps · 仅 Pluto</span></td><td>视频 + 节目表</td></tr>
+      <tr><td><b>电视</b></td><td>DVB-T / T2</td><td class="mono">174–230 / 470–862 MHz · 6/7/8 MHz</td><td><span class="pill no">≥ 8 Msps</span></td><td>视频 + 服务列表</td></tr>
+      <tr><td><b>电视</b></td><td>ATSC 1.0</td><td class="mono">54–806 MHz · 6 MHz</td><td><span class="pill no">≥ 6 Msps</span></td><td>视频</td></tr>
+      <tr><td><b>电视</b></td><td>模拟电视 PAL / SECAM</td><td class="mono">48.25–855.25 MHz · 8 MHz</td><td><span class="pill no">≥ 8 Msps</span></td><td>图像 + 伴音</td></tr>
+      <tr><td><b>航空</b></td><td>ADS-B 1090ES</td><td class="mono">1090 MHz · 2.4 MHz</td><td><span class="pill ok">RTL 可</span></td><td>航图 + 航班列表</td></tr>
+      <tr><td><b>航空</b></td><td>UAT 978</td><td class="mono">978 MHz · 1 MHz</td><td><span class="pill ok">RTL 可</span></td><td>航图（含气象上行）</td></tr>
+      <tr><td><b>航空</b></td><td>ACARS / VDL2</td><td class="mono">131.550 / 136.975 MHz · 25 kHz</td><td><span class="pill ok">RTL 可</span></td><td>报文流</td></tr>
+      <tr><td><b>船舶</b></td><td>AIS（A/B 类）</td><td class="mono">161.975 / 162.025 MHz · 25 kHz</td><td><span class="pill ok">RTL 可</span></td><td>海图 + 船位 / 航向 / 航速</td></tr>
+      <tr><td><b>船舶</b></td><td>NAVTEX / DSC</td><td class="mono">518 kHz / 156.525 MHz</td><td><span class="pill ok">RTL 可</span></td><td>航行警告 / 遇险呼叫</td></tr>
+      <tr><td><b>图像</b></td><td>SSTV（Robot 36 / Martin / Scottie）</td><td class="mono">14.230 USB · 145.800 MHz</td><td><span class="pill ok">RTL 可</span></td><td>单帧图像 + 自动存图</td></tr>
+      <tr><td><b>图像</b></td><td>气象卫星 APT / LRPT</td><td class="mono">137.100 / 137.9125 / 137.900 MHz</td><td><span class="pill ok">RTL 可</span></td><td>云图（条带拼接）</td></tr>
+      <tr><td><b>无线</b></td><td>WiFi 2.4 / 5 GHz</td><td class="mono">2412–2484 / 5180–5825 MHz · 20 MHz</td><td><span class="pill no">≥ 20 Msps · 仅 Pluto</span></td><td>信道占用 + 前导检测</td></tr>
+      <tr><td><b>无线</b></td><td>蓝牙 BLE 广播</td><td class="mono">2402–2480 MHz · 1 MHz</td><td><span class="pill ok">RTL 2.4M 可</span></td><td>广播包（地址 / 名称 / RSSI）</td></tr>
+      <tr><td><b>无线</b></td><td>蜂窝基站 LTE / NR</td><td class="mono">band 1/3/8/34/39/41 · n41/n78</td><td><span class="pill no">≥ 5 Msps</span></td><td>小区列表（频点 / PCI / 相对电平）</td></tr>
+      <tr><td><b>广播</b></td><td>DAB / DAB+</td><td class="mono">174–240 MHz · 1.5 MHz</td><td><span class="pill ok">RTL 可</span></td><td>电台名 + 节目表</td></tr>
+      <tr><td><b>广播</b></td><td>FM + RDS</td><td class="mono">87.5–108 MHz · 200 kHz</td><td><span class="pill ok">RTL 可</span></td><td>音频 + 台名 / 节目类型</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>电视为什么必须写“仅 Pluto”：</b>DTMB 一个信道就是 8 MHz，RTL-SDR 稳定采样率只有 2.4 Msps，物理上装不下。界面上不能只把按钮变灰，要在卡片第二行直接写“需要 ≥ 8 Msps 的设备，当前设备 2.4 Msps”——用户才知道是设备限制，不是软件不支持。
+  </div>
+
+  <h3 class="sub3">自动匹配频率<span>三种触发，一条优先级链</span></h3>
+  <table>
+    <thead><tr><th>触发方式</th><th>行为</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td><b>选模式即定频</b></td><td>用模式预设的频率与带宽；若开启“就近命中”，先按该业务的频道表扫一遍，落到最强的那个信道</td><td>点“DTMB” → 扫 UHF 13–57 频道 → 落到本地 666 MHz</td></tr>
+      <tr><td><b>自动识别</b></td><td>对当前 span 提取特征：占用带宽、突发周期、符号率、谱形（平台状 / 窄峰 / 梳状），给出 1–3 个候选解码器</td><td>2.4 MHz 内出现 200 kHz 平台 → 候选 DAB / FM / 数字对讲</td></tr>
+      <tr><td><b>扫描命中</b></td><td>频段搜索结果里每条命中都带带宽与调制猜测，一键把该段交给对应解码器</td><td>433.92 命中 → OOK 遥控；162.025 命中 → AIS</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">特征到解码器的映射<span>规则公开，用户能纠正</span></h3>
+  <table>
+    <thead><tr><th>观察到的特征</th><th>优先候选</th><th>次选</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">OBW ≈ 8 MHz，平台状，带导频</td><td>DTMB</td><td>DVB-T</td></tr>
+      <tr><td class="mono">OBW ≈ 1.5 MHz，平台状</td><td>DAB</td><td>DVB-T（窄带模式）</td></tr>
+      <tr><td class="mono">OBW ≈ 200 kHz，连续</td><td>FM 广播</td><td>数字对讲</td></tr>
+      <tr><td class="mono">25 kHz，突发 256 bit，GMSK</td><td>AIS</td><td>DSC</td></tr>
+      <tr><td class="mono">1 MHz 突发，前后短前导</td><td>ADS-B</td><td>BLE 广播</td></tr>
+      <tr><td class="mono">2.7 kHz 单边带，长音调起头</td><td>SSTV</td><td>RTTY / 传真</td></tr>
+      <tr><td class="mono">8 MHz 平台 + 循环前缀明显</td><td>DTMB</td><td>LTE 宽带载波</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">并发与预算<span>前端带宽是硬约束</span></h3>
+  <table>
+    <thead><tr><th>设备</th><th>可用带宽</th><th>窄带并发</th><th>宽带宽解码</th></tr></thead>
+    <tbody>
+      <tr><td>RTL-SDR</td><td class="mono">2.4 MHz</td><td>最多 8 路（每路 ≤ 200 kHz）</td><td><span class="pill no">0</span> 电视 / WiFi 全部置灰</td></tr>
+      <tr><td>Pluto</td><td class="mono">最高 61.44 MHz</td><td>最多 8 路</td><td>2 路（如 DTMB + AIS 同时）</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">两个解码器抢同一段频谱时，按“带宽小者优先、优先级高者优先”排序，并在卡片上提示“这段也可能是 X”。绝不允许静默抢占——用户必须知道自己的 VFO 被谁拿走了。</p>
+
+  <h3 class="sub3">解码输出统一成三种形态<span>不要一个解码器一套界面</span></h3>
+  <table>
+    <thead><tr><th>形态</th><th>内容</th><th>典型解码器</th></tr></thead>
+    <tbody>
+      <tr><td><b>记录流</b></td><td>时间、频率、电平、字段键值，可排序、筛选、导出 CSV / JSON</td><td>ACARS、POCSAG、DMR、APRS</td></tr>
+      <tr><td><b>地图图层</b></td><td>经纬度 + 图标 + 轨迹，支持离线瓦片与图层叠加</td><td>ADS-B、AIS、APRS、探空仪</td></tr>
+      <tr><td><b>媒体流</b></td><td>视频 / 图像 / 音频，落到相册与“解码作品”列表</td><td>DTMB、模拟电视、SSTV、APT</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <section class="block" id="tuning">
-  <h2 class="sec"><span class="num">07</span>调谐：手输、步进、频段表</h2>
-  <p class="sub">频率必须能"打字输入"，也要能"一格一格走"。这两件事在多数安卓 SDR 上只做了一半，结果是想精确到 12.5 kHz 就得反复拖游标。</p>
+  <h2 class="sec"><span class="num">08</span>首页就地调频：小键盘与 ◀ ▶ 不离开频谱</h2>
+  <p class="sub">频率必须能“打字输入”，也要能“一格一格走”，但这两件事都应该发生在首页。频率大字旁直接放小键盘按钮与 ◀ ▶：点键盘在频谱上叠出紧凑输入层，点箭头按当前步进走，不新增“调谐页”，也不打断瀑布。</p>
 
   <h3 class="sub3">三种输入方式并存</h3>
   <table>
     <thead><tr><th>方式</th><th>触发</th><th>适用</th><th>关键行为</th></tr></thead>
     <tbody>
-      <tr><td><b>直接输入</b></td><td>点频率大字</td><td>已知确切频率</td><td>弹全屏数字键盘，支持 <code>433.92</code> / <code>433920k</code> / <code>1090M</code> / <code>7.074 MHz</code> / <code>145 500 000</code></td></tr>
+      <tr><td><b>就地输入</b></td><td>频率旁的小键盘按钮</td><td>已知确切频率</td><td>在首页叠出紧凑键盘，支持 <code>433.92</code> / <code>433920k</code> / <code>1090M</code> / <code>7.074 MHz</code> / <code>145 500 000</code>；确认后原地更新 VFO</td></tr>
       <tr><td><b>步进</b></td><td>频率两侧 ◀ ▶，或音量键</td><td>顺着频段找信号</td><td>步进可在 1 Hz 到 1 MHz 间选，长按连续步进，松手吸附到步进网格</td></tr>
       <tr><td><b>手势</b></td><td>拖频谱 / 双指捏合</td><td>粗略定位</td><td>松手后吸附到当前步进，不会停在 433.918 这种半格上</td></tr>
     </tbody>
@@ -1128,6 +1531,7 @@ svg{display:block}
     </tbody>
   </table>
   <div class="note">
+    <b>调频是首页动作，不是独立路由：</b>小键盘只占频谱上方一块玻璃浮层，返回键先收键盘；◀ ▶ 就在频率两侧，长按连续步进。录制键同样常驻首页，不需要进入工具页。<br><br>
     <b>纯数字的歧义按位数定：</b>1–3 位当 MHz，4–6 位当 kHz，7 位以上当 Hz。这样 <code>145</code> 是 145 MHz，<code>145500</code> 是 145.5 MHz，<code>145500000</code> 也是 145.5 MHz——三种写法都得到用户想要的结果。
   </div>
 
@@ -1145,68 +1549,77 @@ svg{display:block}
     </tbody>
   </table>
 
-  <div class="phones" style="margin-top:22px">
+    <div class="phones" style="margin-top:22px">
     <div class="pw">
       <div class="phone"><div class="scr" data-th="dark">
         <div class="notch"></div>
-        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>手动输入</span><span>MHz</span></span></div>
-        <div class="stage" style="padding:14px 16px 0">
-          <div style="font-size:9px;color:var(--dim);margin-bottom:6px">输入频率</div>
-          <div class="mono" style="font-size:30px;font-weight:600;letter-spacing:-1.2px;line-height:1.1">
-            433.920<span style="font-size:12px;color:var(--pri);margin-left:4px">MHz</span>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>频谱 · 就地调频</span><span class="mono">2.4M</span><span>78%</span></span></div>
+        <div class="stage">
+          <div class="specWrap"><canvas class="viz" id="sp5" data-vis="spec"></canvas></div>
+          <div class="wfWrap"><canvas class="viz" id="wf5" data-vis="wf"></canvas></div>
+          <div class="floatui">
+            <div class="hudTop">
+              <div class="fchunk">
+                <div class="tuneRow">
+                  <span class="tuneBtn" title="步退">◀</span>
+                  <div class="big">433.920<em>MHZ</em></div>
+                  <span class="tuneBtn" title="步进">▶</span>
+                  <span class="tuneBtn k" title="输入频率"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h2"/></svg></span>
+                </div>
+                <div class="sm">ISM 433 · 步进 25 kHz · 键盘浮层已打开</div>
+              </div>
+              <div class="statusCol">
+                <div class="st"><b>2.4M</b> 采样</div>
+                <div class="st">增益 <b>28.0</b> dB</div>
+                <div class="recPill" style="margin-top:0"><i></i>REC</div>
+              </div>
+            </div>
           </div>
-          <div style="font-size:9px;color:var(--dimmer);margin-top:4px" class="mono">= 433 920 000 Hz · 步进 25 kHz</div>
-          <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-            <span class="st" style="color:#fff;background:linear-gradient(120deg,var(--pri),var(--pri2));border-color:transparent">MHz</span>
-            <span class="st">kHz</span><span class="st">Hz</span>
+          <div class="inlineTune">
+            <div class="inlineHead"><span>就地输入</span><em>433.920 MHz</em><b>MHz</b></div>
+            <div class="inlineKbd">
+              <span>1</span><span>2</span><span>3</span><span class="fn">⌫</span>
+              <span>4</span><span>5</span><span>6</span><span class="fn">.</span>
+              <span>7</span><span>8</span><span>9</span><span class="fn">MHz</span>
+              <span>00</span><span>0</span><span class="fn">◀</span><span class="fn">▶</span>
+              <span class="fn wide">取消</span><span class="go">调谐到 433.920</span>
+            </div>
+            <div class="inlineHint"><span>返回键只收键盘</span><span>步进 25 kHz</span><span>当前 VFO 原地更新</span></div>
           </div>
-          <div class="kbd">
-            <span>1</span><span>2</span><span>3</span>
-            <span>4</span><span>5</span><span>6</span>
-            <span>7</span><span>8</span><span>9</span>
-            <span class="fn">.</span><span>0</span><span class="fn">⌫</span>
-            <span class="fn">433.92</span><span class="fn">1090</span><span class="go">调谐</span>
-          </div>
-          <div style="margin-top:12px;font-size:9px;color:var(--dimmer);letter-spacing:.4px">最近用过</div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
-            <span class="mchip">433.920</span><span class="mchip">145.500</span>
-            <span class="mchip">1090.000</span><span class="mchip">162.025</span>
-          </div>
-        </div>
-        <div class="sheet" style="height:96px;padding-bottom:12px">
-          <div class="grab"></div>
-          <div style="display:flex;justify-content:space-between;font-size:8.5px;color:var(--dim)">
-            <span>− 25 kHz</span><span style="color:var(--text)">步进 25 kHz</span><span>+ 25 kHz</span>
-          </div>
-          <div style="display:flex;gap:6px;margin-top:8px">
-            <div class="dkg" style="flex:1;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px">◀</div>
-            <div class="dkg" style="flex:2;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--dim)">长按连续步进</div>
-            <div class="dkg" style="flex:1;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px">▶</div>
+          <div class="tabbar glass">
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
           </div>
         </div>
       </div></div>
-      <p class="cap"><b>手动输入</b>：全屏键盘 + 单位切换 + 即时换算；下面常驻步进条，输完可以立刻一格一格微调。</p>
+      <p class="cap"><b>首页就地调频（不是独立页面）</b>：频率旁的键盘键打开紧凑浮层，频谱和瀑布仍在背景；确认后原地刷新 VFO，返回键只收起键盘。</p>
     </div>
 
     <div class="pw" style="justify-content:flex-start">
       <div class="card glass" style="width:302px">
-        <h4>为什么不做"单一数字滑条"</h4>
-        <p>1060 MHz 的带宽里，一个像素大约等于 300 kHz。想在屏幕上拖到 12.5 kHz 精度是不可能的，硬拖的结果就是"永远差一点"。所以手势只负责粗定位，精调必须交给输入与步进。</p>
+        <h4>键盘从频率旁“长出来”</h4>
+        <p>小键盘按钮紧贴频率大字，点击后在首页叠出输入层。没有页面跳转，没有新路由，也不会让用户忘记当前正在看哪段频谱。</p>
       </div>
       <div class="card glass" style="width:302px">
-        <h4>长按加速</h4>
-        <p>长按 ◀ ▶ 超过 600 ms 进入连续步进，速度按 1×→4×→16× 递增；中途反向立即回 1×。这样从 400 MHz 走到 450 MHz 不用按两百次。</p>
+        <h4>◀ ▶ 就在频率两侧</h4>
+        <p>单击按当前步进走一格；长按超过 600 ms 进入连续步进，速度按 1× → 4× → 16× 递增，中途反向立即回 1×。</p>
       </div>
       <div class="card glass" style="width:302px">
-        <h4>越界处理</h4>
-        <p>步进到设备边界时不给"跳回另一端"，而是停住并轻微震一下——跳回会让人以为设备换台了。</p>
+        <h4>手势只负责粗定位</h4>
+        <p>1060 MHz 带宽里一个像素约等于 300 kHz，拖频谱无法稳定到 12.5 kHz。手势定位后由 ◀ ▶ 与键盘做精调，结果吸附到步进网格。</p>
+      </div>
+      <div class="card glass" style="width:302px">
+        <h4>录制不藏在工具页</h4>
+        <p>首页 HUD 常驻红色 REC 键，单击开始或停止，长按打开采样率、保存目录与 SigMF 元数据设置；录制时按钮显示计时与剩余空间。</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="block" id="spectrum">
-  <h2 class="sec"><span class="num">08</span>专业频谱工作台</h2>
+  <h2 class="sec"><span class="num">09</span>专业频谱工作台</h2>
   <p class="sub">上一版频谱只有“曲线 + 瀑布”。专业频谱要能回答四个问题：<b>这条线怎么算出来的、这个峰多高、这段占多宽、噪声底在哪</b>。参数必须可调、可解释。</p>
 
   <h3 class="sub3">核心参数<span>竖屏只露前四项，其余收进“频谱设置”</span></h3>
@@ -1285,7 +1698,7 @@ svg{display:block}
           <div class="floatui">
             <div class="hudTop">
               <div class="fchunk">
-                <div class="big">433.920<em>MHZ</em></div>
+                <div class="tuneRow"><span class="tuneBtn" title="步退">◀</span><div class="big">433.920<em>MHZ</em></div><span class="tuneBtn" title="步进">▶</span><span class="tuneBtn k" title="输入频率"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h2"/></svg></span></div>
                 <div class="sm">span 2.4 MHz · RBW 1.11 kHz · RMS</div>
               </div>
               <div class="statusCol">
@@ -1307,7 +1720,7 @@ svg{display:block}
             <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
             <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
             <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
-            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
           </div>
         </div>
       </div></div>
@@ -1331,8 +1744,63 @@ svg{display:block}
   </div>
 </section>
 
+<section class="block" id="viewmenu">
+  <h2 class="sec"><span class="num">10</span>菜单体系：底栏管“去哪”，菜单管“这一页怎么看”</h2>
+  <p class="sub">频谱页要同时容纳视图切换、模式选择、解码叠加、显示参数和就地搜索。全部塞进底栏会挤爆，全部做成页面又会打断听感。解法是<b>一个右上角菜单胶囊</b>：下拉一块玻璃面板，选完即生效，频谱不重建。</p>
+
+  <h3 class="sub3">菜单入口<span>频率大字的右侧，单手可及</span></h3>
+  <table>
+    <thead><tr><th>位置</th><th>形态</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>频谱右上角</td><td>胶囊按钮：<code>视图 · 双窗 ▾</code></td><td>胶囊文字永远显示“当前视图 + 当前模式”，点开是面板，不用猜里面有什么</td></tr>
+      <tr><td>面板锚点</td><td>贴着胶囊向下展开，宽 = 屏宽 − 20 dp</td><td>不遮挡频率大字与 VFO 卡片；超出屏幕时向上翻</td></tr>
+      <tr><td>横屏</td><td>改为右侧抽屉（宽 320 dp）</td><td>频谱横向空间宝贵，面板不压在曲线上</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">面板的五个分区<span>按使用频率排序</span></h3>
+  <table>
+    <thead><tr><th>分区</th><th>内容</th><th>交互</th></tr></thead>
+    <tbody>
+      <tr><td><b>视图</b></td><td>双窗 / 全频谱 / 全瀑布 / 零跨度（时域）/ 瀑布 + 表格</td><td>单选，立即生效，不重建 VFO</td></tr>
+      <tr><td><b>模式</b></td><td>最近使用的 6 个模式 + “全部 412 个”入口</td><td>选中即改频率 / 带宽 / 解调 / 解码器；卡片右上角显示是否会中断当前解码</td></tr>
+      <tr><td><b>叠加层</b></td><td>航图 / 海图 / 基站 / 电视 / 图像</td><td>多选，最多 3 层；层数超限时最早的自动关掉并提示</td></tr>
+      <tr><td><b>显示参数</b></td><td>检波器、平均次数、峰值保持、窗函数、色阶</td><td>就地改，菜单不关，方便边看边调</td></tr>
+      <tr><td><b>就地搜索</b></td><td>在当前 span 内扫 30 秒，命中列表直接列在面板下方</td><td>点命中 → 新建 VFO 或替换当前 VFO</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">五个视图预设<span>三指上下切，也能在菜单里点</span></h3>
+  <table>
+    <thead><tr><th>视图</th><th>比例</th><th>适用</th></tr></thead>
+    <tbody>
+      <tr><td><b>双窗</b>（默认）</td><td>频谱 42% / 瀑布 58%</td><td>日常接收：看形状也看历史</td></tr>
+      <tr><td><b>全频谱</b></td><td>频谱 100%</td><td>测带宽、量电平常、找杂散</td></tr>
+      <tr><td><b>全瀑布</b></td><td>瀑布 100%</td><td>找间歇信号、跳频、遥控器按键</td></tr>
+      <tr><td><b>零跨度</b></td><td>时域波形</td><td>看 OOK 包络、看 AIS 突发、调增益防饱和</td></tr>
+      <tr><td><b>瀑布 + 表格</b></td><td>瀑布 62% + 命中表 38%</td><td>扫描结束后逐条核对</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>为什么模式要放进频谱页的菜单：</b>用户在频谱上看到一个信号，第一反应是“这是什么、用什么解”，而不是“先去另一个页面选个模式再回来”。菜单里换模式是<b>就地换</b>——频率、带宽、解调、解码器一次性到位，频谱保持连续，耳朵不会断。
+  </div>
+
+  <h3 class="sub3">与手势、底栏的边界<span>三套操作不能互相打架</span></h3>
+  <table>
+    <thead><tr><th>操作</th><th>行为</th></tr></thead>
+    <tbody>
+      <tr><td>菜单打开时单指拖频谱</td><td>不调谐，只滚动面板；避免“想选模式却把频率拖走”</td></tr>
+      <tr><td>点面板外任意处</td><td>关闭面板，不改任何设置</td></tr>
+      <tr><td>长按胶囊</td><td>复位为默认视图 + 默认参数</td></tr>
+      <tr><td>底栏切页</td><td>面板自动收起；回来时保留上次选择</td></tr>
+      <tr><td>横竖屏切换</td><td>面板形态在胶囊与抽屉之间切换，展开的分区保持不变</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <section class="block" id="scan">
-  <h2 class="sec"><span class="num">09</span>频段搜索：从手动找到自动告诉我</h2>
+  <h2 class="sec"><span class="num">11</span>频段搜索：从手动找到自动告诉我</h2>
   <p class="sub">
     找信号是最耗时的动作。专业工作台要能<b>给一段起止频率，自己跑完并列出命中</b>，
     而不是让人一格一格按下一千次。这里定义两种扫描方式、一个状态机，以及扫完怎么呈现。
@@ -1440,7 +1908,7 @@ svg{display:block}
           <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
           <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>扫描</div>
           <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
-          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
         </div>
       </div></div>
       <p class="cap"><b>扫描中</b>：进度条 + 当前信道电平 + 命中记录三件套；命中项可直接点进主界面听。</p>
@@ -1464,7 +1932,7 @@ svg{display:block}
 </section>
 
 <section class="block" id="landscape">
-  <h2 class="sec"><span class="num">10</span>横屏与多形态布局</h2>
+  <h2 class="sec"><span class="num">12</span>横屏与多形态布局</h2>
   <p class="sub">
     横屏不是把竖屏拉宽。手机横过来以后可用高度只剩 300 dp 出头，竖屏那套“上下五段”会被压死。
     所以横屏改成<b>左轨 + 主区 + 右侧检视栏</b>的三栏结构，瀑布权重加大，参数常驻而不是收进抽屉。
@@ -1498,7 +1966,7 @@ svg{display:block}
     </tbody>
   </table>
 
-  <h3 class="sub3">横屏要重排的四件事<span>不是简单缩放</span></h3>
+  <h3 class="sub3">横屏要重排的六件事<span>不是简单缩放，接近 SDR++ 的工作台密度</span></h3>
   <div class="grid2">
     <div class="card glass">
       <h4>1. 频率大字从“顶部”移到“主区左上”</h4>
@@ -1515,6 +1983,14 @@ svg{display:block}
     <div class="card glass">
       <h4>4. 瀑布权重上调到 1.1</h4>
       <p>横屏下瀑布是唯一能“看时间”的视图。压一点频谱高度换更多瀑布历史行数，找跳频与突发更有效。</p>
+    </div>
+    <div class="card glass">
+      <h4>5. 频率旁直接放 ◀ ▶ 与小键盘</h4>
+      <p>横屏不再打开独立调谐页。步进键与输入键贴着频率，键盘以侧边浮层出现，右手操作时仍能看到整个频谱。</p>
+    </div>
+    <div class="card glass">
+      <h4>6. REC 常驻主区工具条</h4>
+      <p>录制键放在频率条右侧，和桌面 SDR++ 一样无需进菜单；录制状态、计时与剩余空间直接回写到按钮。</p>
     </div>
   </div>
 
@@ -1549,7 +2025,7 @@ svg{display:block}
               <div class="rt on"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
               <div class="rt"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
               <div class="rt"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
-              <div class="rt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+              <div class="rt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设置</div>
               <div style="margin-top:auto"><div class="rt" style="color:var(--dan)">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M8 4h8"/></svg>发射</div></div>
             </div>
@@ -1565,7 +2041,13 @@ svg{display:block}
                   <line x1="0" y1="136" x2="380" y2="136" stroke="rgba(152,165,186,.5)" stroke-width="1" stroke-dasharray="3 4"/>
                 </svg>
                 <div style="position:absolute;left:8px;top:6px">
-                  <div class="mono" style="font-size:17px;font-weight:600;letter-spacing:-.6px;color:#F2F5FB">1090.000<span style="font-size:8px;color:#7E9DFF;margin-left:3px">MHz</span></div>
+                  <div class="landTune">
+                    <span class="tuneBtn">◀</span>
+                    <div class="mono landFreq">1090.000<em>MHz</em></div>
+                    <span class="tuneBtn">▶</span>
+                    <span class="tuneBtn k"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h2"/></svg></span>
+                    <span class="landRec"><i></i>REC</span>
+                  </div>
                   <div style="font-size:7.5px;color:#98A5BA;margin-top:1px" class="mono">span 2.4 MHz · RBW 1.11 kHz · RMS</div>
                 </div>
                 <div style="position:absolute;right:8px;top:6px;display:flex;gap:4px">
@@ -1613,7 +2095,7 @@ svg{display:block}
           </div>
         </div>
       </div>
-      <p class="cap"><b>横屏主界面（Pluto）</b>：左 60 dp 竖排 rail、中间频谱+瀑布、右 150 dp 检视栏。参数常驻，不用开抽屉。</p>
+      <p class="cap"><b>横屏主界面（Pluto）</b>：左 60 dp 竖排 rail、中间频谱+瀑布、右 150 dp 检视栏。频率旁直接步进、输入与 REC，参数常驻，不用开抽屉。</p>
     </div>
   </div>
 
@@ -1625,14 +2107,87 @@ svg{display:block}
       <tr><td>状态胶囊</td><td>右上竖排 3 行</td><td>右上横排 2 个</td><td>横排省高度</td></tr>
       <tr><td>VFO 卡片</td><td>底部横滑 2–6 张</td><td>叠加在瀑布上，只显示标签</td><td>横屏没纵向空间放卡片</td></tr>
       <tr><td>底栏</td><td>悬浮胶囊 64 dp</td><td>左侧 rail 60 dp</td><td>横屏底部空间要留给瀑布</td></tr>
+      <tr><td>调频与录制</td><td>频率旁 ◀ ▶ / 键盘，REC 常驻 HUD</td><td>频率条内嵌步进 / 键盘 / REC</td><td>关键动作不离开首页，不占额外页面</td></tr>
       <tr><td>解码面板</td><td>抽屉三档</td><td>右侧常驻栏</td><td>宽度富余但不该遮住波形</td></tr>
       <tr><td>调节粒度</td><td>滑块 + 手势</td><td>数值 + 步进按钮</td><td>横屏用两只手，点按更准</td></tr>
     </tbody>
   </table>
 </section>
 
+<section class="block" id="settings">
+  <h2 class="sec"><span class="num">13</span>设置中心：连接、设备信息、外观、诊断、关于</h2>
+  <p class="sub">上一版把“设备”当成一页卡片堆，用户找不到“我要换主题”“我要看日志”“这是哪个开源项目”。新版把这一页改成<b>系统设置中心</b>：五组固定分区，从上到下就是“连什么 → 这台设备什么参数 → 长什么样 → 出问题看哪 → 我是谁”。</p>
+
+  <h3 class="sub3">五个分组<span>顺序即心智模型，不放可选项之外的入口</span></h3>
+  <table>
+    <thead><tr><th>分组</th><th>内容</th><th>为什么在这里</th></tr></thead>
+    <tbody>
+      <tr><td><b>连接</b></td><td>已连接设备、可用设备列表、USB 授权状态、自动重连、网络设备（rtl_tcp / SoapyRemote）</td><td>换设备是最高频操作，必须第一屏第一组</td></tr>
+      <tr><td><b>设备信息</b></td><td>型号、频率范围、采样率档位、位深、Tuner、序列号、固件、当前增益与 PPM</td><td>只读信息与可调参数分开：只读用等宽字体，可调右侧带数值</td></tr>
+      <tr><td><b>外观</b></td><td>主题（跟随系统 / 白天 / 夜间）、玻璃强度、瀑布色阶、字号、动效开关</td><td>与“看频谱”直接相关，排在设备信息之后</td></tr>
+      <tr><td><b>诊断</b></td><td>日志级别、实时日志窗、导出日志、USB 吞吐、温度、丢样统计、环回自测</td><td>出问题第一时间来这里；日志必须能一键导出</td></tr>
+      <tr><td><b>关于</b></td><td>版本号、构建时间、许可证、开源地址、上游致谢、第三方库</td><td>开源项目必须给出可点击仓库地址与许可证</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">连接菜单<span>不是“扫描中…”，而是有状态的列表</span></h3>
+  <table>
+    <thead><tr><th>状态</th><th>界面表现</th><th>可执行动作</th></tr></thead>
+    <tbody>
+      <tr><td>已连接</td><td>设备名 + 品牌色描边 + <span class="pill ok">已连接</span>，下方显示实时采样率与增益</td><td>断开、重设增益、查看设备信息</td></tr>
+      <tr><td>已插入未授权</td><td><span class="pill no">待授权</span>，并写明“Android 需要允许本应用访问 USB 设备”</td><td>重新申请授权、打开系统设置</td></tr>
+      <tr><td>已授权但打开失败</td><td>红字给出内核原因（busy / no such device / permission denied）</td><td>重试、导出日志</td></tr>
+      <tr><td>历史设备</td><td>灰显，附带上次使用时间</td><td>点击重连；长按删除</td></tr>
+      <tr><td>网络设备</td><td>手输 <code>host:port</code>，支持 <code>rtl_tcp</code> 与 SoapyRemote</td><td>保存为常用、测试连通性</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>RTL-SDR 与 Pluto 的连接差异必须写清：</b>RTL-SDR 是“插上就一个设备”，Pluto 是“USB 网卡 + 需要 IP”。所以 Pluto 卡片多一行 <code>192.168.2.1</code>（可改），未连接时给出“检查 USB 网络共享 / 是否被系统占用”的下一步，而不是只说“连接失败”。
+  </div>
+
+  <h3 class="sub3">外观切换<span>开关而不是下拉框</span></h3>
+  <table>
+    <thead><tr><th>项</th><th>控件</th><th>行为</th></tr></thead>
+    <tbody>
+      <tr><td>主题</td><td>三档分段控件：跟随系统 / 白天 / 夜间</td><td>立即生效，不重启 Activity；跟随系统时随系统深浅色变化</td></tr>
+      <tr><td>液态玻璃</td><td>开关 + 强度（0 / 50 / 100%）</td><td>关掉后变半透明纯色，低端机可省约 30% GPU</td></tr>
+      <tr><td>瀑布色阶</td><td>四色阶预览（冰蓝 / 蓝紫 / 热力 / 灰度）</td><td>点色阶块直接预览，不是“选中再返回”</td></tr>
+      <tr><td>字号</td><td>小 / 标准 / 大</td><td>只缩放文字，不缩放频谱刻度，避免刻度失真</td></tr>
+      <tr><td>动效</td><td>开关</td><td>关闭后取消玻璃过渡与抽屉弹簧，仅保留淡入</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">诊断日志<span>可读、可筛、可导出</span></h3>
+  <table>
+    <thead><tr><th>能力</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>实时日志窗</td><td>等宽字体，按级别着色（INFO 正常 / WARN 黄 / ERROR 红），自动滚底，可暂停</td></tr>
+      <tr><td>级别过滤</td><td>VERBOSE / DEBUG / INFO / WARN / ERROR 五档，默认 INFO</td></tr>
+      <tr><td>关键字过滤</td><td>支持 <code>usb</code>、<code>tune</code>、<code>fft</code>、<code>decode:ais</code> 等标签</td></tr>
+      <tr><td>运行指标</td><td>USB 吞吐 MB/s、丢样率、CPU、温度、FFT 耗时、瀑布帧率</td></tr>
+      <tr><td>一键导出</td><td>打包 logcat + 指标 + 设备信息为 zip，走系统分享</td></tr>
+      <tr><td>环回自测</td><td>仅 Pluto：发射单音 → 自身接收 → 报告频偏与幅度，确认通道正常</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">关于<span>开源地址必须能点</span></h3>
+  <table>
+    <thead><tr><th>项</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td>版本</td><td class="mono">SDR Pro 0.6.0 (build 2026.12)</td></tr>
+      <tr><td>许可证</td><td>GNU GPL v3.0</td></tr>
+      <tr><td>源码仓库</td><td><span class="mono">github.com/chang2005/SDRPRro</span></td></tr>
+      <tr><td>问题反馈</td><td>跳转仓库 Issues，自动附带版本号与设备型号</td></tr>
+      <tr><td>第三方</td><td>SoapySDR / libiio / liquid-dsp / FFTW / MUI / React（逐条列出许可证）</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>不要在“关于”里写营销文案。</b>这一页只回答三个问题：这是哪个版本、什么许可证、源码在哪。用户来这一页通常是要提 issue。
+  </div>
+</section>
+
 <section class="block" id="next">
-  <h2 class="sec"><span class="num">11</span>落地顺序与验证点</h2>
+  <h2 class="sec"><span class="num">14</span>落地顺序与验证点</h2>
   <div class="grid2">
     <div class="card glass">
       <h4>先验证的三件事</h4>
@@ -1659,8 +2214,9 @@ svg{display:block}
 
 <footer style="margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
   font-size:11.5px;color:var(--dimmer);text-align:center;line-height:1.9">
-  SDR Pro · 界面设计 v3（设计稿 0.4）· 频谱与瀑布为按主题实时绘制的合成数据，仅表达视觉与信息密度<br>
-  配色、圆角、模糊半径均可通过 CSS 变量整体替换；样稿中的频率与呼号为示例
+  SDR Pro · 界面设计 v4（设计稿 0.6）· 八张全屏样稿 · 14 个章节 · 频谱与瀑布为按主题实时绘制的合成数据
+  <br>
+  配色、圆角、模糊半径均可通过 CSS 变量整体替换；样稿中的频率、呼号与日志均为示例
 </footer>
 
 </div>
