@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="zh-CN" data-th="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SDR Pro · 界面设计 v2（液态玻璃 / 双主题 / 悬浮底栏）</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+
+/* ---------- 设计令牌：双主题 ---------- */
+[data-th="dark"]{
+  --bg0:#06080E; --bg1:#0A0E1A; --bg2:#111a2e;
+  --glass:rgba(255,255,255,.065);
+  --glass2:rgba(255,255,255,.105);
+  --line:rgba(255,255,255,.115);
+  --line2:rgba(255,255,255,.22);
+  --text:#F2F5FB; --dim:#98A5BA; --dimmer:#63708A;
+  --pri:#7E9DFF; --pri2:#A78BFA;
+  --ok:#4ADE80; --warn:#FBBF24; --dan:#FB7185;
+  --spec:#8FC2FF; --spec2:#C0A6FF; --wf0:#05070D;
+  --shadow:0 30px 70px -24px rgba(0,0,0,.92);
+  --sheen:rgba(255,255,255,.30);
+}
+[data-th="light"]{
+  --bg0:#EDF1F9; --bg1:#F7F9FD; --bg2:#E3EAF7;
+  --glass:rgba(255,255,255,.52);
+  --glass2:rgba(255,255,255,.74);
+  --line:rgba(16,28,52,.10);
+  --line2:rgba(16,28,52,.20);
+  --text:#0E1524; --dim:#525E76; --dimmer:#7A8698;
+  --pri:#4C63F0; --pri2:#8B5CF6;
+  --ok:#12A150; --warn:#C2740A; --dan:#DC2749;
+  --spec:#2C63EF; --spec2:#7C3AED; --wf0:#FFFFFF;
+  --shadow:0 28px 60px -30px rgba(28,48,90,.44);
+  --sheen:rgba(255,255,255,.85);
+}
+body{
+  margin:0;background:var(--bg0);color:var(--text);
+  font-family:-apple-system,"SF Pro Text","Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  transition:background .45s ease,color .45s ease;
+  background-image:
+    radial-gradient(900px 620px at 12% -8%, rgba(126,157,255,.20), transparent 62%),
+    radial-gradient(760px 560px at 92% 4%, rgba(167,139,250,.16), transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, rgba(56,189,248,.10), transparent 64%);
+  background-attachment:fixed;
+}
+[data-th="light"] body{
+  background-image:
+    radial-gradient(860px 600px at 10% -6%, rgba(76,99,240,.16), transparent 60%),
+    radial-gradient(720px 540px at 94% 2%, rgba(139,92,246,.13), transparent 58%),
+    radial-gradient(900px 700px at 50% 106%, rgba(56,189,248,.10), transparent 62%);
+}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- 液态玻璃 ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(180deg,var(--glass2),var(--glass));
+  border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  backdrop-filter:blur(30px) saturate(180%);
+  box-shadow:var(--shadow), inset 0 1px 0 var(--sheen);
+}
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(130% 90% at 16% -20%, rgba(255,255,255,.26), transparent 58%);
+  opacity:.7;mix-blend-mode:screen;
+}
+[data-th="light"] .glass::after{mix-blend-mode:normal;opacity:.55}
+
+/* ---------- 页面骨架 ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 90px}
+header.top{position:relative;overflow:hidden;padding:56px 0 30px;text-align:center}
+header.top h1{
+  margin:0;font-size:clamp(30px,5.4vw,52px);line-height:1.08;letter-spacing:-1.2px;font-weight:800;
+  background:linear-gradient(96deg,var(--text) 12%,var(--pri) 58%,var(--pri2) 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+header.top .lede{max-width:640px;margin:14px auto 0;color:var(--dim);font-size:14.5px}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.badge{
+  font-size:11.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--glass);color:var(--dim);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)
+}
+.badge b{color:var(--text);font-weight:600}
+
+.themeSwitch{
+  position:fixed;top:16px;right:16px;z-index:60;display:flex;align-items:center;gap:8px;
+  padding:8px 10px;border-radius:999px;cursor:pointer;font-size:12px;color:var(--dim);
+  background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:var(--shadow)
+}
+.themeSwitch .knob{
+  width:34px;height:20px;border-radius:999px;position:relative;flex:0 0 auto;
+  background:linear-gradient(90deg,var(--pri),var(--pri2));box-shadow:inset 0 1px 2px rgba(0,0,0,.35)
+}
+.themeSwitch .knob i{
+  position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;
+  transition:transform .28s cubic-bezier(.34,1.4,.5,1)
+}
+[data-th="light"] .themeSwitch .knob i{transform:translateX(14px)}
+
+nav.pillbar{position:sticky;top:14px;z-index:50;margin:0 auto 26px;max-width:960px;display:flex;gap:4px;
+  padding:7px;border-radius:999px;overflow-x:auto;scrollbar-width:none}
+nav.pillbar::-webkit-scrollbar{display:none}
+nav.pillbar a{
+  flex:0 0 auto;font-size:12.5px;color:var(--dim);text-decoration:none;padding:7px 14px;border-radius:999px;
+  transition:color .2s,background .2s
+}
+nav.pillbar a:hover{color:var(--text);background:var(--glass2)}
+
+section.block{margin:54px 0 0;scroll-margin-top:96px}
+h2.sec{display:flex;align-items:baseline;gap:12px;font-size:22px;letter-spacing:-.4px;margin:0 0 6px;font-weight:750}
+h2.sec .num{
+  font-size:11.5px;font-weight:700;color:var(--pri);padding:3px 8px;border-radius:8px;
+  border:1px solid var(--line2);background:var(--glass)
+}
+p.sub{margin:0 0 20px;color:var(--dim);font-size:13.5px;max-width:860px}
+h3.sub3{font-size:15px;margin:30px 0 10px;letter-spacing:-.2px;font-weight:700}
+h3.sub3 span{color:var(--dimmer);font-weight:500;font-size:12px;margin-left:8px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{padding:16px 18px;border-radius:20px}
+.card h4{margin:0 0 8px;font-size:13.5px;letter-spacing:-.1px}
+.card p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.6}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--dim);line-height:1.7}
+.card li{margin:2px 0}
+.card li b,p b{color:var(--text);font-weight:650}
+.note{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:12.5px;color:var(--dim);
+  background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--pri)}
+
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;font-size:12.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--dimmer);font-weight:600}
+tbody tr:hover td{background:var(--glass)}
+table code,.mono code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;
+  padding:1px 5px;border-radius:5px;background:var(--glass);border:1px solid var(--line)}
+.pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2)}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.pill.mid{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.pill.no{color:var(--dan);border-color:color-mix(in srgb,var(--dan) 40%,transparent)}
+
+/* ---------- 手机样稿 ---------- */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,320px));gap:34px;justify-content:center;margin-top:26px}
+.pw{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cap{font-size:12.5px;color:var(--dim);text-align:center;margin:0;max-width:304px;line-height:1.6}
+.cap b{color:var(--text)}
+.phone{
+  width:302px;height:638px;border-radius:48px;padding:9px;position:relative;
+  background:linear-gradient(150deg,#39445C,#0B1020 42%,#1B2438);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.07)
+}
+.phone.lt{background:linear-gradient(150deg,#FFFFFF,#C9D3E5 46%,#E8EEF8)}
+.scr{
+  position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;
+  background:linear-gradient(175deg,var(--bg2),var(--bg1) 42%,var(--bg0));
+  color:var(--text);display:flex;flex-direction:column
+}
+.scr::before{
+  content:"";position:absolute;inset:-30%;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(300px 260px at 22% 6%, color-mix(in srgb,var(--pri) 34%,transparent), transparent 70%),
+    radial-gradient(280px 240px at 88% 22%, color-mix(in srgb,var(--pri2) 30%,transparent), transparent 70%),
+    radial-gradient(320px 300px at 40% 96%, rgba(56,189,248,.20), transparent 70%);
+  filter:blur(6px)
+}
+.notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:78px;height:5px;border-radius:99px;
+  background:rgba(255,255,255,.28);z-index:9}
+.lt .notch{background:rgba(20,30,50,.20)}
+
+.sbar{position:relative;z-index:5;height:26px;flex:0 0 auto;display:flex;align-items:center;
+  justify-content:space-between;padding:0 20px;font-size:9.5px;color:var(--dim);letter-spacing:.2px}
+.sbar .r{display:flex;gap:6px;align-items:center}
+
+.stage{position:relative;z-index:2;flex:1 1 auto;overflow:hidden}
+.floatui{position:absolute;inset:0;z-index:6;pointer-events:none;padding:8px 12px 0}
+.floatui>*{pointer-events:auto}
+
+.dkg{background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.8), inset 0 1px 0 var(--sheen)}
+
+.hudTop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.fchunk{display:flex;flex-direction:column;gap:1px}
+.fchunk .big{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:23px;font-weight:600;
+  letter-spacing:-.8px;line-height:1.06;color:var(--text);text-shadow:0 2px 14px rgba(0,0,0,.45)}
+[data-th="light"] .fchunk .big{text-shadow:none}
+.fchunk .big em{font-style:normal;font-size:10px;color:var(--pri);margin-left:3px;font-weight:700}
+.fchunk .sm{font-size:9px;color:var(--dim);letter-spacing:.3px}
+.statusCol{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.st{font-size:8.5px;padding:2px 7px;border-radius:8px;color:var(--dim);border:1px solid var(--line);
+  background:var(--glass);white-space:nowrap}
+.st b{color:var(--text);font-weight:600}
+.st.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+
+.modeChip{margin-top:7px;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  font-size:10.5px;font-weight:650;color:#fff;
+  background:linear-gradient(120deg,var(--pri),var(--pri2));
+  box-shadow:0 10px 22px -10px color-mix(in srgb,var(--pri) 80%,transparent)}
+.modeChip i{font-style:normal;opacity:.75;font-size:9px}
+
+.specWrap{position:absolute;left:0;right:0;top:96px;height:96px;z-index:1}
+.wfWrap{position:absolute;left:0;right:0;top:192px;bottom:0;z-index:1}
+canvas.viz{display:block;width:100%;height:100%}
+.gridline{position:absolute;left:0;right:0;height:1px;background:var(--line);z-index:2;opacity:.5}
+
+.vfoPin{position:absolute;top:0;bottom:0;width:1px;z-index:3;background:var(--pri);
+  box-shadow:0 0 14px color-mix(in srgb,var(--pri) 90%,transparent)}
+.vfoPin b{
+  position:absolute;top:4px;left:3px;font-size:8px;font-weight:700;padding:1px 5px;border-radius:4px;
+  background:var(--pri);color:#08101F;white-space:nowrap;font-family:ui-monospace,Menlo,monospace
+}
+.vfoPin.alt{background:var(--pri2);box-shadow:0 0 14px color-mix(in srgb,var(--pri2) 90%,transparent)}
+.vfoPin.alt b{background:var(--pri2);color:#120A24}
+.vfoBand{position:absolute;top:0;bottom:0;z-index:2;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 22%,transparent),transparent);
+  border-left:1px solid color-mix(in srgb,var(--pri) 55%,transparent);
+  border-right:1px solid color-mix(in srgb,var(--pri) 55%,transparent)}
+
+.vfoRail{position:absolute;left:12px;right:12px;bottom:88px;display:flex;gap:7px;overflow:hidden;z-index:7}
+.vcard{flex:1 1 0;min-width:0;padding:7px 9px;border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.vcard .n{font-size:8px;color:var(--dimmer);letter-spacing:.4px;display:flex;justify-content:space-between}
+.vcard .n b{color:var(--pri)}
+.vcard .f{font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:650;color:var(--text)}
+.vcard .m{font-size:8.5px;color:var(--dim)}
+.vcard.on{border-color:color-mix(in srgb,var(--pri) 55%,transparent);
+  box-shadow:0 12px 26px -14px color-mix(in srgb,var(--pri) 90%,transparent), inset 0 1px 0 var(--sheen)}
+
+.tabbar{
+  position:absolute;left:12px;right:12px;bottom:12px;height:64px;border-radius:32px;z-index:9;
+  display:flex;align-items:center;gap:2px;padding:7px;
+  background:linear-gradient(180deg,var(--glass2),var(--glass));
+  border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(34px) saturate(190%);backdrop-filter:blur(34px) saturate(190%);
+  box-shadow:0 22px 44px -14px rgba(0,0,0,.85), inset 0 1px 0 var(--sheen)
+}
+.tab{flex:1;height:50px;border-radius:25px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;font-size:8.5px;color:var(--dim);position:relative}
+.tab svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:#fff;background:linear-gradient(120deg,var(--pri),var(--pri2));
+  box-shadow:0 10px 22px -10px color-mix(in srgb,var(--pri) 85%,transparent), inset 0 1px 0 rgba(255,255,255,.35)}
+.tab .dot{position:absolute;top:9px;right:calc(50% - 16px);width:5px;height:5px;border-radius:50%;
+  background:var(--dan);box-shadow:0 0 8px var(--dan)}
+
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:8;border-radius:26px 26px 0 0;padding:8px 14px 14px;
+  background:linear-gradient(180deg,var(--glass2),var(--glass));
+  border-top:1px solid var(--line2);
+  -webkit-backdrop-filter:blur(34px) saturate(190%);backdrop-filter:blur(34px) saturate(190%);
+  box-shadow:0 -18px 44px -18px rgba(0,0,0,.85)}
+.grab{width:36px;height:4px;border-radius:99px;background:var(--line2);margin:0 auto 8px}
+.recRow{display:flex;align-items:center;gap:8px;padding:5px 2px;border-bottom:1px solid var(--line);
+  font-size:9px;font-family:ui-monospace,Menlo,monospace}
+.recRow:last-child{border-bottom:0}
+.recRow b{color:var(--text);font-size:9.5px;min-width:56px}
+.recRow span{color:var(--dim);flex:1;overflow:hidden;white-space:nowrap}
+.recRow i{font-style:normal;color:var(--pri);font-size:8.5px}
+
+.modeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.mcell{border-radius:12px;padding:7px 6px;text-align:center;font-size:9px;color:var(--dim);
+  border:1px solid var(--line);background:var(--glass)}
+.mcell b{display:block;font-size:10.5px;color:var(--text);margin-bottom:1px;font-weight:650}
+.mcell.on{border-color:color-mix(in srgb,var(--pri) 55%,transparent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--pri) 26%,transparent),transparent)}
+
+.devCard{margin:0 12px 8px;padding:10px 12px;border-radius:16px}
+.devCard .t{display:flex;justify-content:space-between;align-items:center}
+.devCard .t b{font-size:11.5px}
+.devCard .t small{font-size:8.5px;color:var(--dimmer)}
+.devCard .kv{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.kv span{font-size:8.5px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:1px 6px;
+  background:var(--glass)}
+
+.meter{height:5px;border-radius:99px;background:var(--glass2);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.meter.w i{background:linear-gradient(90deg,var(--ok),var(--warn) 68%,var(--dan))}
+
+.pttBtn{width:96px;height:96px;border-radius:50%;margin:0 auto;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;color:#fff;font-weight:750;font-size:13px;
+  background:radial-gradient(circle at 50% 32%,#FF9AA2,#E11D48 72%);
+  box-shadow:0 0 0 8px rgba(225,29,72,.12),0 18px 34px -12px rgba(225,29,72,.75), inset 0 2px 0 rgba(255,255,255,.35)}
+.pttBtn small{font-size:8px;font-weight:500;opacity:.9}
+.txLock{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--dan);
+  border:1px solid color-mix(in srgb,var(--dan) 45%,transparent);border-radius:10px;padding:5px 8px;
+  background:color-mix(in srgb,var(--dan) 12%,transparent)}
+
+svg{display:block}
+</style>
+</head>
+<body>
+
+<div class="themeSwitch" id="themeSwitch" role="switch" aria-checked="false" tabindex="0">
+  <span class="knob"><i></i></span><span id="themeLabel">夜间</span>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <h1>SDR Pro<br>界面设计 v2</h1>
+    <p class="lede">液态玻璃 · 双主题 · iOS 式悬浮底栏 · 模式库 · RTL-SDR 全兼容。这一版把"界面"当产品重做，而不是给功能配一层皮。</p>
+    <div class="hchips">
+      <span class="badge"><b>v0.3</b> 设计稿</span>
+      <span class="badge">液态玻璃 <b>Liquid Glass</b></span>
+      <span class="badge">白天 / 夜间 <b>双主题</b></span>
+      <span class="badge">模式库 <b>26 类</b></span>
+      <span class="badge">设备 <b>RTL-SDR · Pluto</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="pillbar glass">
+  <a href="#why">重做依据</a>
+  <a href="#visual">视觉系统</a>
+  <a href="#layout">布局</a>
+  <a href="#mocks">界面样稿</a>
+  <a href="#modes">模式库</a>
+  <a href="#rtl">RTL-SDR</a>
+  <a href="#next">下一步</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="why">
+  <h2 class="sec"><span class="num">01</span>为什么推翻上一版</h2>
+  <p class="sub">上一版是"深色 + 青绿 + 贴边底栏"的工具风，信息密度够但不像 2026 年的移动应用：底色死板、层级靠描边硬切、底栏压住内容、单色系没有情绪。</p>
+  <div class="grid3">
+    <div class="card glass">
+      <h4>问题一：底色是死的</h4>
+      <p>纯 #0A0E14 平铺，玻璃质感无从谈起——玻璃必须"有东西可透"。新版用三层色斑做背景，玻璃才有内容可折射。</p>
+    </div>
+    <div class="card glass">
+      <h4>问题二：层级靠线</h4>
+      <p>旧版用大量 1px 描边分区，越描越碎。新版靠<b>透明度 + 模糊 + 高光</b>分层，描边只做极淡的收边。</p>
+    </div>
+    <div class="card glass">
+      <h4>问题三：底栏压内容</h4>
+      <p>旧底栏贴死在屏幕底部、占据 50px 实体带。新版改为<b>悬浮胶囊</b>，浮在瀑布之上，滚动时自动收缩。</p>
+    </div>
+    <div class="card glass">
+      <h4>问题四：只有一种气质</h4>
+      <p>只有夜战一种场景。白天户外强光下几乎不可读。新版双主题同构，同一套令牌切换即可。</p>
+    </div>
+    <div class="card glass">
+      <h4>问题五：模式太"技术"</h4>
+      <p>只列 AM/NFM/USB 这类解调名，用户不知道"我要听 433 车库门"该点哪里。新版引入<b>模式库</b>：按场景组织，一个模式 = 频率 + 带宽 + 解调 + 解码器的预设包。</p>
+    </div>
+    <div class="card glass">
+      <h4>问题六：假设人人有 Pluto</h4>
+      <p>RTL-SDR 用户占绝大多数，却没有对应的界面形态（不能发射、带宽只有 2.4M）。新版把设备能力做成<b>一等公民</b>。</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="visual">
+  <h2 class="sec"><span class="num">02</span>视觉系统 v2</h2>
+  <p class="sub">配色全换：主色从青绿改为<b>蓝紫渐变</b>（iOS 26 体系里最常见的"玻璃 + 冷光"组合），语义色只留给状态，不再参与装饰。右上角的开关可以现场切换两套主题。</p>
+
+  <h3 class="sub3">双主题色板<span>同一套语义，两套取值</span></h3>
+  <table>
+    <thead><tr><th>令牌</th><th>夜间</th><th>白天</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td><code>--bg0 / --bg1 / --bg2</code></td><td class="mono">#06080E / #0A0E1A / #111A2E</td><td class="mono">#EDF1F9 / #F7F9FD / #E3EAF7</td><td>画布三层，玻璃的背景来源</td></tr>
+      <tr><td><code>--glass / --glass2</code></td><td class="mono">白 6.5% / 10.5%</td><td class="mono">白 52% / 74%</td><td>玻璃填充（下浅上亮）</td></tr>
+      <tr><td><code>--line / --line2</code></td><td class="mono">白 11.5% / 22%</td><td class="mono">深蓝 10% / 20%</td><td>收边描边、分隔线</td></tr>
+      <tr><td><code>--text / --dim / --dimmer</code></td><td class="mono">#F2F5FB / #98A5BA / #63708A</td><td class="mono">#0E1524 / #525E76 / #7A8698</td><td>主文字 / 次文字 / 注释</td></tr>
+      <tr><td><code>--pri → --pri2</code></td><td class="mono">#7E9DFF → #A78BFA</td><td class="mono">#4C63F0 → #8B5CF6</td><td>品牌渐变：选中、活跃、按钮</td></tr>
+      <tr><td><code>--ok / --warn / --dan</code></td><td class="mono">#4ADE80 / #FBBF24 / #FB7185</td><td class="mono">#12A150 / #C2740A / #DC2749</td><td>仅表状态，不做装饰</td></tr>
+      <tr><td><code>--spec / --spec2</code></td><td class="mono">#8FC2FF / #C0A6FF</td><td class="mono">#2C63EF / #7C3AED</td><td>频谱曲线与瀑布色阶主色</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">液态玻璃的四个必要条件<span>少一个就变塑料</span></h3>
+  <div class="grid2">
+    <div class="card glass">
+      <h4>1. 必须有可透的背景</h4>
+      <p>玻璃面板背后要有色斑或频谱/瀑布。纯色底上做模糊 = 灰块。所以手机屏幕内固定铺三层色斑，随主题换色。</p>
+    </div>
+    <div class="card glass">
+      <h4>2. 填充是渐变，不是纯色</h4>
+      <p><code>linear-gradient(180deg, 亮, 暗)</code>，上沿亮度高 4–5%。一层纯半透明白会显得平。</p>
+    </div>
+    <div class="card glass">
+      <h4>3. 内侧高光 + 外侧投影</h4>
+      <p><code>inset 0 1px 0 rgba(255,255,255,.30)</code> 给上沿一条高光；外投影要长而软（60–80px，负扩散），模拟玻璃离底面的距离。</p>
+    </div>
+    <div class="card glass">
+      <h4>4. 模糊要带饱和度</h4>
+      <p><code>blur(30px) saturate(180%)</code>。只模糊不提饱和，玻璃会发灰；提饱和后背后的色斑会"透上来"，才是苹果那种果冻感。</p>
+    </div>
+  </div>
+  <div class="note">
+    <b>性能红线：</b>安卓上 <code>backdrop-filter</code> 走 WebView 合成层，连续大面积模糊会掉帧。规范：单屏同时最多 <b>3 层</b>玻璃（顶栏胶囊、底部胶囊、抽屉），模糊半径 ≤ 34px，并且<b>瀑布不模糊</b>——瀑布是内容，不是背景。
+  </div>
+
+  <h3 class="sub3">字号 / 圆角 / 动效</h3>
+  <div class="grid3">
+    <div class="card glass">
+      <h4>字号阶梯</h4>
+      <p>频率大字 23–30（等宽）· 标题 15 · 正文 12.5 · 次要 9.5 · 徽标 8.5。全部用系统字体栈，中文走苹方/思源，等宽走 SF Mono。</p>
+    </div>
+    <div class="card glass">
+      <h4>圆角阶梯</h4>
+      <p>胶囊 999 · 底栏 32 · 抽屉 26（顶部两角）· 卡片 14–20 · 芯片 8。同一屏内不超过 3 种圆角。</p>
+    </div>
+    <div class="card glass">
+      <h4>动效</h4>
+      <p>弹簧曲线 <code>cubic-bezier(.34,1.4,.5,1)</code>，时长 220–320ms。底栏滚动收缩用位移+缩放，不用透明度淡出。</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="layout">
+  <h2 class="sec"><span class="num">03</span>重新布局：全屏内容 + 浮层</h2>
+  <p class="sub">旧版把界面切成"状态条 / 频谱 / 瀑布 / 模式轨道 / 抽屉"五段实体堆叠，屏幕被切得很碎。新版改成<b>频谱瀑布铺满全屏</b>，所有控件做成浮在上面的玻璃件——这是 iOS 相机、地图、音乐都在用的结构。</p>
+
+  <h3 class="sub3">层级（z 轴）<span>从下往上</span></h3>
+  <table>
+    <thead><tr><th>层</th><th>内容</th><th>是否玻璃</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">z0</td><td>三层色斑背景</td><td>—</td><td>给玻璃提供折射内容，随主题换色</td></tr>
+      <tr><td class="mono">z1</td><td>频谱曲线</td><td>否</td><td>全宽，无边框，直接压在背景上</td></tr>
+      <tr><td class="mono">z2</td><td>瀑布</td><td>否</td><td>从频谱下方一直铺到屏幕底，被浮层盖住一部分是<b>故意的</b></td></tr>
+      <tr><td class="mono">z3</td><td>VFO 游标与带宽框</td><td>否</td><td>纯线条 + 发光，不遮挡瀑布</td></tr>
+      <tr><td class="mono">z6</td><td>顶部信息浮层</td><td>是（轻）</td><td>频率大字 + 状态胶囊，无整块底板，只给文字加投影</td></tr>
+      <tr><td class="mono">z7</td><td>VFO 卡片滑轨</td><td>是</td><td>底部胶囊之上，横向滑动的 2–6 张卡</td></tr>
+      <tr><td class="mono">z8</td><td>解码抽屉</td><td>是</td><td>上滑展开，展开时底栏自动缩成细条</td></tr>
+      <tr><td class="mono">z9</td><td>悬浮底栏</td><td>是（强）</td><td>永远在最上，唯一常驻导航</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">iOS 式悬浮底栏规格<span>本版核心组件</span></h3>
+  <div class="grid2">
+    <div class="card glass">
+      <h4>几何</h4>
+      <ul>
+        <li>距屏幕左/右/底各 <b>12 dp</b>，高度 <b>64 dp</b>，圆角 <b>32 dp</b>（全圆角胶囊）</li>
+        <li>内边距 7 dp，单项高 50 dp、圆角 25 dp——选中项就是一个<b>实心渐变胶囊</b></li>
+        <li>图标 19 dp（描边 1.7），标签 8.5 dp；图标与标签间距 2 dp</li>
+        <li>底部再留 <b>安全区</b>（手势条），内容不被遮</li>
+      </ul>
+    </div>
+    <div class="card glass">
+      <h4>行为</h4>
+      <ul>
+        <li>上滑浏览时<b>向下收缩 8 dp 并降低透明度</b>，停止 1.2 s 后弹回</li>
+        <li>抽屉展开到 90% 时，底栏缩成 4 个圆点，避免和抽屉抢空间</li>
+        <li>点击已是当前的 tab → 回到该页顶部（经典 iOS 行为）</li>
+        <li>长按 tab → 弹出快捷菜单（如长按"录制"直接开始/停止）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub3">四个常驻入口<span>有 TX 能力时才出现第五个</span></h3>
+  <table>
+    <thead><tr><th>Tab</th><th>内容</th><th>条件</th></tr></thead>
+    <tbody>
+      <tr><td><b>频谱</b></td><td>主界面：频谱 + 瀑布 + VFO + 解码抽屉</td><td>常驻</td></tr>
+      <tr><td><b>模式</b></td><td>模式库：按场景分组的预设（含 433 / 对讲 / 航空 / 海事…）</td><td>常驻</td></tr>
+      <tr><td><b>解码</b></td><td>统一记录列表 + 航图 + 导出</td><td>常驻</td></tr>
+      <tr><td><b>设备</b></td><td>设备管理、增益、采样率、主题、语言、诊断</td><td>常驻</td></tr>
+      <tr><td><b>发射</b></td><td>PTT、调制、功率、合规门禁</td><td><span class="pill no">仅 TX 设备</span> 插入到第 3 位，RTL-SDR 时整项不存在</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">手势<span>与浮层共存，互不打架</span></h3>
+  <table>
+    <thead><tr><th>手势</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td>单指左右拖频谱</td><td>平移中心频率（跟手，松手带惯性吸附到步进）</td></tr>
+      <tr><td>单指上下拖频谱</td><td>调参考电平（Reference Level）</td></tr>
+      <tr><td>双指横向捏合</td><td>缩放带宽（span）</td></tr>
+      <tr><td>双指纵向捏合</td><td>调瀑布时间轴（速度）与对比度</td></tr>
+      <tr><td>长按频谱</td><td>十字准星 + 频率/功率读数 + "在此新建 VFO / 挂模式"</td></tr>
+      <tr><td>双击瀑布</td><td>该时刻频谱快照存图（自动带频率与时间水印）</td></tr>
+      <tr><td>自底栏上方上滑</td><td>拉起解码抽屉（三档：隐藏 / 45% / 90%）</td></tr>
+      <tr><td>三指上/下</td><td>切视图预设（双窗 / 全瀑布 / 全频谱 / 零跨度）</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>为什么底栏要浮起来：</b>瀑布是连续的图像，一条实体底栏会把画面切断，还会让人以为"瀑布到底了"。悬浮后瀑布可以一直铺到屏幕边缘，视觉上更像一台仪表的取景窗——这也是 RTL-SDR 这种窄带设备最需要的"看得见全带"。
+  </div>
+</section>
+
+<section class="block" id="mocks">
+  <h2 class="sec"><span class="num">04</span>界面样稿</h2>
+  <p class="sub">六张样稿覆盖真实使用路径：夜间接收 → 白天接收 → 选模式 → 看解码结果 → 换设备 → 发射（仅 Pluto）。频谱与瀑布是按当前主题实时绘制的，点右上角开关可以看到日夜切换的效果。</p>
+
+  <div class="phones">
+
+    <!-- 1 夜间主界面 -->
+    <div class="pw">
+      <div class="phone"><div class="scr" data-th="dark">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>RTL-SDR</span><span class="mono">2.4M</span><span>78%</span></span></div>
+        <div class="stage">
+          <div class="specWrap"><canvas class="viz" id="sp1" data-vis="spec"></canvas></div>
+          <div class="wfWrap">
+            <canvas class="viz" id="wf1" data-vis="wf"></canvas>
+            <div class="vfoBand" style="left:37%;width:13%"></div>
+            <div class="vfoPin" style="left:43.5%"><b>VFO1</b></div>
+            <div class="vfoPin alt" style="left:72%"><b>VFO2</b></div>
+          </div>
+          <div class="floatui">
+            <div class="hudTop">
+              <div class="fchunk">
+                <div class="big">433.920<em>MHZ</em></div>
+                <div class="sm">ISM 433 · 200 kHz · OOK</div>
+              </div>
+              <div class="statusCol">
+                <div class="st"><b>2.4M</b> 采样</div>
+                <div class="st">增益 <b>28.0</b> dB</div>
+                <div class="st warn">ADC 接近饱和</div>
+              </div>
+            </div>
+            <div class="modeChip">433 遥控 / 门铃 <i>OOK · AM</i></div>
+          </div>
+          <div class="vfoRail">
+            <div class="vcard dkg on">
+              <div class="n"><span>VFO 1</span><b>OOK</b></div>
+              <div class="f">433.920</div>
+              <div class="m">200 kHz · 解码中 12 帧/s</div>
+            </div>
+            <div class="vcard dkg">
+              <div class="n"><span>VFO 2</span><b>NFM</b></div>
+              <div class="f">433.500</div>
+              <div class="m">12.5 kHz · 静噪 −72</div>
+            </div>
+          </div>
+          <div class="tabbar glass">
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="cap"><b>夜间 · 主界面（RTL-SDR）</b>：无发射入口，底栏只有 4 项。VFO 卡片浮在底栏之上，选中项是实心渐变胶囊。</p>
+    </div>
+
+    <!-- 2 白天主界面 -->
+    <div class="pw">
+      <div class="phone lt"><div class="scr" data-th="light">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>Pluto</span><span class="mono">6.0M</span><span>86%</span></span></div>
+        <div class="stage">
+          <div class="specWrap"><canvas class="viz" id="sp2" data-vis="spec"></canvas></div>
+          <div class="wfWrap">
+            <canvas class="viz" id="wf2" data-vis="wf"></canvas>
+            <div class="vfoBand" style="left:44%;width:7%"></div>
+            <div class="vfoPin" style="left:47%"><b>145.500</b></div>
+          </div>
+          <div class="floatui">
+            <div class="hudTop">
+              <div class="fchunk">
+                <div class="big">145.500<em>MHZ</em></div>
+                <div class="sm">业余 2m · NFM · 12.5 kHz</div>
+              </div>
+              <div class="statusCol">
+                <div class="st"><b>6.0M</b> 采样</div>
+                <div class="st">增益 <b>32</b> dB</div>
+                <div class="st">SWR <b>1.2</b></div>
+              </div>
+            </div>
+            <div class="modeChip">2m 中继 <i>NFM · 88.5 亚音</i></div>
+          </div>
+          <div class="vfoRail">
+            <div class="vcard dkg on">
+              <div class="n"><span>VFO 1</span><b>NFM</b></div>
+              <div class="f">145.500</div>
+              <div class="m">12.5 kHz · 语音</div>
+            </div>
+            <div class="vcard dkg">
+              <div class="n"><span>VFO 2</span><b>USB</b></div>
+              <div class="f">14.074</div>
+              <div class="m">2.7 kHz · FT8 窗口</div>
+            </div>
+          </div>
+          <div class="tabbar glass">
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M8 4h8"/></svg>发射</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="cap"><b>白天 · 同一布局（Pluto）</b>：接入有 TX 能力的设备后，底栏自动多出"发射"，并插到第 3 位。</p>
+    </div>
+
+    <!-- 3 模式库 -->
+    <div class="pw">
+      <div class="phone"><div class="scr" data-th="dark">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>模式库</span><span>26 类</span></span></div>
+        <div class="stage" style="padding:10px 12px 0;overflow:hidden">
+          <div style="display:flex;gap:5px;overflow:hidden;margin-bottom:8px">
+            <span class="st" style="color:#fff;background:linear-gradient(120deg,var(--pri),var(--pri2));border-color:transparent">常用</span>
+            <span class="st">433 ISM</span><span class="st">对讲</span><span class="st">航空</span><span class="st">业余</span>
+          </div>
+          <div style="font-size:9px;color:var(--dimmer);letter-spacing:.5px;margin:2px 0 4px">433 / 315 MHz · 最常用</div>
+          <div class="modeGrid">
+            <div class="mcell on"><b>门铃</b>433.92</div>
+            <div class="mcell"><b>车库门</b>433.92</div>
+            <div class="mcell"><b>遥控器</b>433.92</div>
+            <div class="mcell"><b>气象站</b>433.92</div>
+            <div class="mcell"><b>胎压 TPMS</b>433.92</div>
+            <div class="mcell"><b>无线抄表</b>433.92</div>
+            <div class="mcell"><b>电动车报警</b>433.92</div>
+            <div class="mcell"><b>智能家居</b>433.42</div>
+            <div class="mcell"><b>315 遥控</b>315.00</div>
+          </div>
+          <div style="font-size:9px;color:var(--dimmer);letter-spacing:.5px;margin:10px 0 4px">对讲 / 公众频段</div>
+          <div class="modeGrid">
+            <div class="mcell"><b>409 公众</b>409.75</div>
+            <div class="mcell"><b>PMR446</b>446.006</div>
+            <div class="mcell"><b>FRS/GMRS</b>462.56</div>
+            <div class="mcell"><b>DMR</b>438.50</div>
+            <div class="mcell"><b>P25</b>155.40</div>
+            <div class="mcell"><b>TETRA</b>412.30</div>
+          </div>
+          <div style="font-size:9px;color:var(--dimmer);letter-spacing:.5px;margin:10px 0 4px">航空 / 海事</div>
+          <div class="modeGrid">
+            <div class="mcell"><b>空管 VHF</b>118–137</div>
+            <div class="mcell"><b>ADS-B</b>1090</div>
+            <div class="mcell"><b>ACARS</b>131.55</div>
+            <div class="mcell"><b>AIS</b>161.975</div>
+            <div class="mcell"><b>VHF 16</b>156.80</div>
+            <div class="mcell"><b>UAT</b>978</div>
+          </div>
+        </div>
+        <div class="tabbar glass" style="bottom:12px">
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+          <div class="tab on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+        </div>
+      </div></div>
+      <p class="cap"><b>模式库</b>：一个模式 = 频率 + 带宽 + 解调 + 解码器 + 步进的<b>预设包</b>，不是让你从 AM/NFM 里猜。</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="block" style="margin-top:14px">
+  <div class="phones">
+
+    <!-- 4 解码 / 航图 -->
+    <div class="pw">
+      <div class="phone"><div class="scr" data-th="dark">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>ADS-B</span><span class="mono">1090M</span><span>78%</span></span></div>
+        <div class="stage">
+          <svg viewBox="0 0 302 560" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+            <defs>
+              <radialGradient id="mg" cx="50%" cy="46%" r="62%">
+                <stop offset="0" stop-color="#1B2A4A" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#0A0E1A" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="302" height="560" fill="#0A0E1A"/>
+            <rect width="302" height="560" fill="url(#mg)"/>
+            <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+              <path d="M0 120h302M0 240h302M0 360h302M0 480h302M80 0v560M160 0v560M240 0v560"/>
+            </g>
+            <g fill="none" stroke="rgba(126,157,255,.30)" stroke-width="1">
+              <circle cx="151" cy="250" r="60"/><circle cx="151" cy="250" r="110"/>
+              <circle cx="151" cy="250" r="160" stroke-dasharray="3 5"/>
+            </g>
+            <g fill="rgba(126,157,255,.55)"><circle cx="151" cy="250" r="3.5"/></g>
+            <g fill="#8FC2FF">
+              <path d="M108 170l9 15-9-4-9 4z"/>
+              <path d="M205 205l9 15-9-4-9 4z" fill="#C0A6FF"/>
+              <path d="M128 300l9 15-9-4-9 4z"/>
+              <path d="M196 330l9 15-9-4-9 4z" fill="#C0A6FF"/>
+              <path d="M160 158l8 13-8-3-8 3z" fill="#4ADE80"/>
+            </g>
+            <g fill="rgba(255,255,255,.55)" font-size="7" font-family="ui-monospace,Menlo,monospace">
+              <text x="118" y="168">CCA1234</text>
+              <text x="215" y="203">CSN3301</text>
+              <text x="138" y="298">CHH7205</text>
+            </g>
+          </svg>
+          <div class="floatui">
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <span class="st"><b>42</b> 架在线</span>
+              <span class="st">最远 <b>186</b> km</span>
+              <span class="st">帧率 <b>58</b>/s</span>
+            </div>
+          </div>
+          <div class="sheet" style="height:246px;padding-bottom:12px">
+            <div class="grab"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <span style="font-size:10.5px;font-weight:700">航班记录</span>
+              <span style="font-size:8.5px;color:var(--dim)">按高度 ↓ · 导出 CSV</span>
+            </div>
+            <div class="recRow"><b>CCA1234</b><span>FL340 · 452kt · 078° · 142 km</span><i>−72</i></div>
+            <div class="recRow"><b>CSN3301</b><span>FL290 · 438kt · 261° · 168 km</span><i>−78</i></div>
+            <div class="recRow"><b>CHH7205</b><span>FL115 · 268kt · 043° · 46 km</span><i>−61</i></div>
+            <div class="recRow"><b>CES5510</b><span>FL380 · 471kt · 112° · 185 km</span><i>−85</i></div>
+          </div>
+          <div class="tabbar glass">
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="cap"><b>解码 · 航图</b>：地图铺满，抽屉上滑到 60% 露出记录；底栏仍浮在最上层，随时能切回频谱。</p>
+    </div>
+
+    <!-- 5 设备 -->
+    <div class="pw">
+      <div class="phone"><div class="scr" data-th="light">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>设备</span><span>2 台</span></span></div>
+        <div class="stage" style="padding-top:10px">
+          <div class="devCard dkg" style="border-color:color-mix(in srgb,var(--pri) 45%,transparent)">
+            <div class="t"><b>RTL-SDR · Blog V4</b><span class="st" style="color:#08101F;background:var(--pri);border-color:transparent">已连接</span></div>
+            <div class="kv"><span>24–1766 MHz</span><span>2.4 Msps</span><span>8-bit</span><span>R828D</span><span class="pill no">仅接收</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:8.5px;color:var(--dim);margin:8px 0 3px">
+              <span>手动增益</span><span class="mono" style="color:var(--text)">28.0 dB</span>
+            </div>
+            <div class="meter"><i style="width:56%"></i></div>
+            <div style="display:flex;gap:5px;margin-top:8px">
+              <span class="st">AGC 关</span><span class="st">Offset 调谐</span><span class="st">Bias-T 关</span><span class="st">PPM <b>+2</b></span>
+            </div>
+          </div>
+          <div class="devCard dkg" style="opacity:.72">
+            <div class="t"><b>PlutoSDR · AD9364</b><span class="st">未连接</span></div>
+            <div class="kv"><span>70–6000 MHz</span><span>61.44 Msps</span><span>12-bit</span><span class="pill ok">收发</span></div>
+          </div>
+          <div style="margin:6px 12px 0">
+            <div class="devCard dkg" style="margin:0 0 7px;padding:9px 12px">
+              <div class="t"><b>外观</b><span style="font-size:9px;color:var(--dim)">跟随系统 · 夜间</span></div>
+              <div style="display:flex;gap:6px;margin-top:7px">
+                <div style="flex:1;height:26px;border-radius:9px;background:#0A0E1A;border:1px solid var(--line2)"></div>
+                <div style="flex:1;height:26px;border-radius:9px;background:#F7F9FD;border:1px solid var(--line2)"></div>
+              </div>
+            </div>
+            <div class="devCard dkg" style="margin:0;padding:9px 12px">
+              <div class="t"><b>诊断</b><span style="font-size:9px;color:var(--dim)">USB 2.0 · 24 MB/s · 41 ℃</span></div>
+            </div>
+          </div>
+          <div class="tabbar glass">
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+            <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="cap"><b>设备（白天）</b>：RTL-SDR 与 Pluto 并存，能力用徽标写清（仅接收 / 收发）。浅色主题下玻璃转为"毛玻璃白"。</p>
+    </div>
+
+    <!-- 6 发射 -->
+    <div class="pw">
+      <div class="phone"><div class="scr" data-th="dark">
+        <div class="notch"></div>
+        <div class="sbar"><span class="mono">9:41</span><span class="r"><span>Pluto · TX</span><span class="mono">6.0M</span><span>86%</span></span></div>
+        <div class="stage" style="padding:10px 14px 0;display:flex;flex-direction:column;gap:10px">
+          <div class="txLock">
+            <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2"><path d="M12 3l9 16H3z"/></svg>
+            发射需遵守当地法规 · 本次已选 <b style="color:var(--text)">1 mW</b>
+          </div>
+          <div style="text-align:center;margin-top:2px">
+            <div class="mono" style="font-size:26px;font-weight:600;letter-spacing:-1px">433.920<span style="font-size:11px;color:var(--pri)"> MHz</span></div>
+            <div style="font-size:9.5px;color:var(--dim);margin-top:2px">OOK · 时长 1.2 s · 已通过频段白名单</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <div class="dkg" style="flex:1;border-radius:14px;padding:8px 10px">
+              <div style="font-size:8px;color:var(--dimmer)">输出功率</div>
+              <div class="mono" style="font-size:12px;margin-top:2px">−20 dBm</div>
+              <div class="meter" style="margin-top:5px"><i style="width:32%"></i></div>
+            </div>
+            <div class="dkg" style="flex:1;border-radius:14px;padding:8px 10px">
+              <div style="font-size:8px;color:var(--dimmer)">驻波 SWR</div>
+              <div class="mono" style="font-size:12px;margin-top:2px">1.18</div>
+              <div class="meter w" style="margin-top:5px"><i style="width:18%"></i></div>
+            </div>
+          </div>
+          <div class="pttBtn" style="margin-top:6px">PTT<small>长按发射</small></div>
+          <div style="display:flex;gap:6px;justify-content:center;margin-top:4px">
+            <span class="st">OOK</span><span class="st">重复 3 次</span><span class="st">环回自测</span>
+          </div>
+          <div class="tabbar glass" style="position:absolute;left:12px;right:12px;bottom:12px">
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6 3 9 3-16 3 12 2-5 3 6"/></svg>频谱</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/></svg>模式</div>
+            <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M8 4h8"/></svg>发射</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>解码</div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>设备</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="cap"><b>发射（仅 Pluto）</b>：红橙语义色只在这里集中出现；RTL-SDR 用户永远看不到这一页。</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var peaks = [
+    {c:0.135, w:0.007, a:0.92},
+    {c:0.168, w:0.011, a:0.50},
+    {c:0.330, w:0.013, a:0.42},
+    {c:0.505, w:0.021, a:0.74},
+    {c:0.552, w:0.009, a:0.36},
+    {c:0.735, w:0.015, a:0.34},
+    {c:0.885, w:0.011, a:0.52}
+  ];
+  function hex(c){
+    c = (c || '#000').trim();
+    if (c.charAt(0) === '#'){
+      if (c.length === 4) c = '#' + c[1]+c[1]+c[2]+c[2]+c[3]+c[3];
+      return [parseInt(c.substr(1,2),16), parseInt(c.substr(3,2),16), parseInt(c.substr(5,2),16)];
+    }
+    var m = c.match(/(\d+)[^\d]+(\d+)[^\d]+(\d+)/);
+    return m ? [+m[1], +m[2], +m[3]] : [0,0,0];
+  }
+  function tokens(el){
+    var cs = getComputedStyle(el);
+    return {
+      spec:  hex(cs.getPropertyValue('--spec')),
+      spec2: hex(cs.getPropertyValue('--spec2')),
+      base:  hex(cs.getPropertyValue('--wf0')),
+      line:  cs.getPropertyValue('--line').trim() || 'rgba(255,255,255,.08)'
+    };
+  }
+  function mix(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+  function rgb(c){ return 'rgb(' + (c[0]|0) + ',' + (c[1]|0) + ',' + (c[2]|0) + ')'; }
+  function cmap(v, tk){
+    v = v < 0 ? 0 : (v > 1 ? 1 : v);
+    if (v < 0.46) return mix(tk.base, tk.spec, Math.pow(v/0.46, 1.35) * 0.92);
+    if (v < 0.80) return mix(tk.spec, tk.spec2, (v-0.46)/0.34);
+    return mix(tk.spec2, [255,255,255], (v-0.80)/0.20 * 0.55);
+  }
+  function level(seed){
+    return function(x){
+      var v = 0.070 + 0.026*Math.sin(x*27+seed) + 0.017*Math.sin(x*8.1+seed*2)
+            + 0.020*(Math.random()-0.5);
+      for (var i=0;i<peaks.length;i++){
+        var d = (x-peaks[i].c)/peaks[i].w;
+        v += peaks[i].a*Math.exp(-d*d)*(0.86+0.14*Math.sin(seed+i));
+      }
+      return v < 0 ? 0 : (v > 1 ? 1 : v);
+    };
+  }
+  function draw(s, w, seed){
+    if (!s || !w || !s.getContext) return;
+    var tk = tokens(s), lv = level(seed);
+    var SW = Math.round(s.clientWidth*dpr), SH = Math.round(s.clientHeight*dpr);
+    var WW = Math.round(w.clientWidth*dpr), WH = Math.round(w.clientHeight*dpr);
+    if (s.width !== SW || s.height !== SH){ s.width = SW; s.height = SH; }
+    if (w.width !== WW || w.height !== WH){ w.width = WW; w.height = WH; }
+    var sc = s.getContext('2d'), wc = w.getContext('2d');
+
+    sc.clearRect(0,0,SW,SH);
+    var glow = sc.createLinearGradient(0,0,0,SH);
+    glow.addColorStop(0, rgb(tk.spec) .replace('rgb','rgba').replace(')', ',.55)'));
+    glow.addColorStop(1, rgb(tk.spec) .replace('rgb','rgba').replace(')', ',0)'));
+    sc.beginPath(); sc.moveTo(0, SH);
+    var N = 260;
+    for (var i=0;i<=N;i++){ var x=i/N; sc.lineTo(x*SW, SH-2-lv(x)*(SH-10)); }
+    sc.lineTo(SW, SH); sc.closePath(); sc.fillStyle = glow; sc.fill();
+    sc.beginPath();
+    for (var j=0;j<=N;j++){
+      var xj=j/N, yj=SH-2-lv(xj)*(SH-10);
+      if (j===0) sc.moveTo(xj*SW, yj); else sc.lineTo(xj*SW, yj);
+    }
+    sc.strokeStyle = rgb(tk.spec); sc.lineWidth = 1.4*dpr;
+    sc.shadowColor = rgb(tk.spec); sc.shadowBlur = 6*dpr;
+    sc.stroke(); sc.shadowBlur = 0;
+
+    var R = Math.max(60, Math.round(WH/3)), rh = WH/R;
+    var step = dpr*2;
+    for (var r=0;r<R;r++){
+      var off = (r/R)*0.012, fade = 1 - 0.18*(r/R);
+      for (var col=0; col<WW; col+=step){
+        var c = cmap(lv(col/WW+off)*fade, tk);
+        wc.fillStyle = rgb(c);
+        wc.fillRect(col, r*rh, step, rh+0.8);
+      }
+    }
+  }
+  function drawAll(){
+    draw(document.getElementById('sp1'), document.getElementById('wf1'), 1.7);
+    draw(document.getElementById('sp2'), document.getElementById('wf2'), 3.4);
+  }
+
+  var sw = document.getElementById('themeSwitch');
+  var lab = document.getElementById('themeLabel');
+  function applyTheme(t){
+    document.documentElement.dataset.th = t;
+    sw.setAttribute('aria-checked', t === 'light' ? 'true' : 'false');
+    lab.textContent = t === 'light' ? '白天' : '夜间';
+    var scrs = document.querySelectorAll('.scr');
+    for (var i=0;i<scrs.length;i++) scrs[i].dataset.th = t;
+    var phones = document.querySelectorAll('.phone');
+    for (var k=0;k<phones.length;k++) phones[k].classList.toggle('lt', t === 'light');
+    drawAll();
+  }
+  sw.addEventListener('click', function(){
+    applyTheme(document.documentElement.dataset.th === 'dark' ? 'light' : 'dark');
+  });
+  sw.addEventListener('keydown', function(e){
+    if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); sw.click(); }
+  });
+  window.addEventListener('resize', drawAll);
+  drawAll();
+})();
+</script>
+
+<section class="block" id="modes">
+  <h2 class="sec"><span class="num">05</span>模式库：把"常用"变成一等公民</h2>
+  <p class="sub">用户想的不是"我要 NFM"，而是"我要听楼下 433 的门铃"、"我要听塔台"、"我要看船"。所以模式不是解调器的别名，而是<b>一个预设包</b>：频率 + 带宽 + 解调 + 解码器 + 步进 + 增益策略，一次点选全部就位。</p>
+
+  <h3 class="sub3">预设包的数据形状</h3>
+  <pre class="mono" style="background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+    overflow:auto;font-size:12px;line-height:1.7;color:var(--dim);margin:0"><code>ModePreset {
+  id:        "ism433.doorbell"        <span style="color:var(--dimmer)">// 稳定标识，存进会话</span>
+  name:      "433 门铃 / 遥控"          <span style="color:var(--dimmer)">// 中文名 + 英文名（i18n key）</span>
+  group:     "433 ISM"                <span style="color:var(--dimmer)">// 分组，用于模式库分类</span>
+  freq:      433_920_000              <span style="color:var(--dimmer)">// 中心频率 Hz</span>
+  span:      200_000                  <span style="color:var(--dimmer)">// 观察带宽，同时决定所需采样率</span>
+  demod:     OOK                      <span style="color:var(--dimmer)">// L1 解调：AM/NFM/WFM/USB/LSB/CW/OOK/FSK/PSK/IQ</span>
+  decoder:   "ev1527"                 <span style="color:var(--dimmer)">// L2 解码器 id，可为空</span>
+  step:      25_000                   <span style="color:var(--dimmer)">// 调谐步进</span>
+  gain:      AUTO_HIGH                <span style="color:var(--dimmer)">// AUTO_LOW / AUTO_HIGH / 固定 dB</span>
+  minRate:   1_024_000                <span style="color:var(--dimmer)">// 需要的最小采样率，用来做设备能力校验</span>
+  needsTx:   false                    <span style="color:var(--dimmer)">// 该模式是否含发射动作</span>
+}</code></pre>
+
+  <h3 class="sub3">内置模式<span>首版 26 类，覆盖国内最常见的收听场景</span></h3>
+  <table>
+    <thead><tr><th>分组</th><th>模式</th><th>频率</th><th>带宽 / 解调</th><th>解码器</th><th>最小采样率</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3">广播</td><td>FM 广播</td><td class="mono">87.5–108 MHz</td><td>200 kHz · WFM</td><td>RDS</td><td class="mono">1.0 M</td></tr>
+      <tr><td>AM 中波</td><td class="mono">531–1602 kHz</td><td>9 kHz · AM</td><td>—</td><td class="mono">0.25 M</td></tr>
+      <tr><td>短波广播</td><td class="mono">3–30 MHz</td><td>9 / 5 kHz · AM</td><td>—</td><td class="mono">0.25 M</td></tr>
+      <tr><td rowspan="4">航空</td><td>空管 VHF</td><td class="mono">118–136.975 MHz</td><td>8.33 / 25 kHz · AM</td><td>多信道扫描</td><td class="mono">2.4 M</td></tr>
+      <tr><td>空管 UHF</td><td class="mono">225–400 MHz</td><td>25 kHz · AM</td><td>多信道扫描</td><td class="mono">2.4 M</td></tr>
+      <tr><td>ADS-B</td><td class="mono">1090 MHz</td><td>2.4 MHz · IQ</td><td>ADS-B 1090ES</td><td class="mono">2.4 M</td></tr>
+      <tr><td>ACARS / VDL2</td><td class="mono">131.55 / 136.975</td><td>25 kHz AM / 10.5 k D8PSK</td><td>ACARS · VDL2</td><td class="mono">1.0 M</td></tr>
+      <tr><td rowspan="2">海事</td><td>AIS</td><td class="mono">161.975 / 162.025</td><td>25 kHz · GMSK</td><td>AIS</td><td class="mono">0.5 M</td></tr>
+      <tr><td>VHF 16 / 海事</td><td class="mono">156.05–162.025</td><td>16 kHz · NFM</td><td>—</td><td class="mono">2.4 M</td></tr>
+      <tr><td rowspan="3">业余</td><td>2m / 70cm 中继</td><td class="mono">144–148 / 430–440</td><td>12.5 kHz · NFM</td><td>CTCSS 检测</td><td class="mono">2.4 M</td></tr>
+      <tr><td>HF 单边带</td><td class="mono">3.5–29.7 MHz</td><td>2.7 kHz · USB/LSB</td><td>—</td><td class="mono">0.25 M</td></tr>
+      <tr><td>APRS / FT8</td><td class="mono">144.800 / 14.074</td><td>12.5 kHz NFM / 3 kHz USB</td><td>AX.25 · FT8</td><td class="mono">1.0 M</td></tr>
+      <tr><td rowspan="3">对讲</td><td>409 公众对讲</td><td class="mono">409.750–410.000</td><td>12.5 kHz · NFM</td><td>—</td><td class="mono">1.0 M</td></tr>
+      <tr><td>PMR446 / FRS</td><td class="mono">446.006 / 462.5625</td><td>12.5 kHz · NFM</td><td>—</td><td class="mono">1.0 M</td></tr>
+      <tr><td>DMR / P25 / TETRA</td><td class="mono">430–470 / 150–174</td><td>12.5–25 kHz · 4FSK</td><td>DMR · P25 · TETRA</td><td class="mono">2.4 M</td></tr>
+      <tr><td rowspan="3"><b>433 / 315 ISM</b></td><td>门铃 · 车库门 · 遥控</td><td class="mono">433.920 / 315.000</td><td>200 kHz · OOK</td><td>EV1527 · PT2262</td><td class="mono">1.0 M</td></tr>
+      <tr><td>无线气象站</td><td class="mono">433.920</td><td>200 kHz · OOK/FSK</td><td>温湿度/风速</td><td class="mono">1.0 M</td></tr>
+      <tr><td>TPMS 胎压 · 无线抄表</td><td class="mono">433.920 / 868.950</td><td>200 kHz · FSK</td><td>TPMS · ERT/M-Bus</td><td class="mono">1.0 M</td></tr>
+      <tr><td rowspan="2">寻呼 / 物联网</td><td>POCSAG / FLEX</td><td class="mono">138–174 / 929</td><td>12.5 kHz · FSK</td><td>POCSAG · FLEX</td><td class="mono">1.0 M</td></tr>
+      <tr><td>LoRa / Meshtastic</td><td class="mono">433 / 470 / 868</td><td>125–500 kHz · CSS</td><td>LoRa</td><td class="mono">2.4 M</td></tr>
+      <tr><td rowspan="3">卫星 / 气象</td><td>NOAA APT</td><td class="mono">137.100–137.9125</td><td>40 kHz · WFM</td><td>APT 图像</td><td class="mono">1.0 M</td></tr>
+      <tr><td>Meteor LRPT</td><td class="mono">137.900</td><td>120 kHz · QPSK</td><td>LRPT 图像</td><td class="mono">1.0 M</td></tr>
+      <tr><td>气象球探空仪</td><td class="mono">400.15–406</td><td>20 kHz · GFSK</td><td>RS41 / RS92 / DFM</td><td class="mono">1.0 M</td></tr>
+      <tr><td rowspan="2">其他</td><td>BLE / Wi-Fi</td><td class="mono">2400–2483.5</td><td>2–20 MHz · GFSK/OFDM</td><td>BLE · WLAN</td><td class="mono">10 M <span class="pill no">RTL 不支持</span></td></tr>
+      <tr><td>铁路 / 电力</td><td class="mono">450–470 / 230 MHz</td><td>12.5 kHz · NFM</td><td>EOT · PTC</td><td class="mono">2.4 M</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>能力校验是硬约束：</b>每个模式自带 <code>minRate</code> 与 <code>needsTx</code>。当前设备达不到时，模式卡片置灰并写明原因（"RTL-SDR 最高 2.4 Msps" / "RTL-SDR 不支持发射"），而不是点了之后报错或悄悄降级。
+  </div>
+</section>
+
+<section class="block" id="rtl">
+  <h2 class="sec"><span class="num">06</span>RTL-SDR：当作一等设备，而不是"另一种 Pluto"</h2>
+  <p class="sub">国内实际持有量最大的就是 RTL-SDR（几十到一百多块一根），它<b>只能收、不能发</b>、带宽上限 2.4 Msps、8-bit 量化。界面必须按这个事实长，而不是把发射按钮灰掉糊弄过去。</p>
+
+  <h3 class="sub3">设备能力模型<span>所有 UI 分支都由它驱动</span></h3>
+  <pre class="mono" style="background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+    overflow:auto;font-size:12px;line-height:1.7;color:var(--dim);margin:0"><code>DeviceCaps {
+  name, serial, driver            <span style="color:var(--dimmer)">// "RTL-SDR Blog V4" / "rtl2832"</span>
+  freqMin, freqMax                <span style="color:var(--dimmer)">// 24M–1766M（HF 需直采）</span>
+  rateMin, rateMax, rateDefault   <span style="color:var(--dimmer)">// 0.25M–3.2M / 2.4M</span>
+  bitDepth: 8 | 12 | 16           <span style="color:var(--dimmer)">// RTL=8, Pluto=12</span>
+  canTx: false                    <span style="color:var(--dimmer)">// ← 底栏"发射"是否存在的唯一依据</span>
+  fullDuplex: false
+  gainMode: DISCRETE | CONTINUOUS <span style="color:var(--dimmer)">// RTL 是 29 档离散表</span>
+  hasBiasTee, hasDirectSample, hasOffsetTune, hasPpm
+}</code></pre>
+
+  <h3 class="sub3">控制项覆盖<span>目标：librtlsdr 能做的，界面全给到</span></h3>
+  <table>
+    <thead><tr><th>控制项</th><th>RTL-SDR</th><th>Pluto</th><th>界面位置</th></tr></thead>
+    <tbody>
+      <tr><td>中心频率</td><td><span class="pill ok">24–1766 MHz</span></td><td><span class="pill ok">70–6000 MHz</span></td><td>主界面频率大字 + 手势</td></tr>
+      <tr><td>采样率</td><td>0.25–2.4（稳定）</td><td>0.5–61.44</td><td>设备页 · 预设档位选择器</td></tr>
+      <tr><td>增益</td><td><b>29 档离散表</b> 0–49.6 dB</td><td>−3…71 dB 连续</td><td>设备页 · RTL 用档位轮盘，Pluto 用滑条</td></tr>
+      <tr><td>AGC</td><td><span class="pill ok">支持</span></td><td><span class="pill ok">slow/fast</span></td><td>设备页开关</td></tr>
+      <tr><td>频率校正 PPM</td><td><span class="pill ok">±100</span></td><td>由参考时钟决定</td><td>设备页 · 数字输入 + 微调</td></tr>
+      <tr><td>Offset 调谐</td><td><span class="pill ok">支持</span></td><td>不需要（直流已在芯片内处理）</td><td>RTL 专属：自动/强制开</td></tr>
+      <tr><td>Direct Sampling</td><td><span class="pill ok">关 / I / Q</span></td><td>—</td><td>RTL 专属：HF 接收开关（14–28 MHz）</td></tr>
+      <tr><td>Bias-T</td><td><span class="pill mid">V3 / V4 支持</span></td><td>—</td><td>RTL 专属：带"会烧 LNA"警示</td></tr>
+      <tr><td>多设备</td><td><span class="pill ok">按序列号</span></td><td><span class="pill ok">按序列号</span></td><td>设备页设备列表</td></tr>
+      <tr><td>网络源</td><td><span class="pill ok">RTL-TCP</span></td><td><span class="pill ok">IIO over IP</span></td><td>设备页"添加远程设备"</td></tr>
+      <tr><td>发射</td><td><span class="pill no">不支持</span></td><td><span class="pill ok">全双工</span></td><td>RTL 时整个"发射"tab 不存在</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub3">R820T2 真实增益档<span>直接来自驱动表，不做插值</span></h3>
+  <p class="sub" style="margin-bottom:8px">29 档：<span class="mono" style="font-size:11.5px;color:var(--dim)">0.0 / 0.9 / 1.4 / 2.7 / 3.7 / 7.7 / 8.7 / 12.5 / 14.4 / 15.7 / 16.6 / 19.7 / 20.7 / 22.9 / 25.4 / 28.0 / 29.7 / 32.8 / 33.8 / 36.4 / 37.2 / 38.6 / 40.2 / 42.1 / 43.4 / 43.9 / 44.5 / 48.0 / 49.6 dB</span></p>
+  <div class="note">
+    <b>为什么重要：</b>RTL 的增益是离散的，滑条会让用户以为能调到 33.3 dB——实际驱动会吸附。用轮盘/刻度条把 29 个真实档位画出来，"差 0.3 dB 收不到"这种情况才有解释。
+  </div>
+
+  <h3 class="sub3">8-bit 带来的界面差异<span>不能照抄 Pluto 的刻度</span></h3>
+  <table>
+    <thead><tr><th>项</th><th>RTL-SDR（8-bit）</th><th>Pluto（12-bit）</th><th>界面处理</th></tr></thead>
+    <tbody>
+      <tr><td>动态范围</td><td>约 48 dB</td><td>约 72 dB</td><td>频谱纵向刻度按设备切换量程，RTL 默认 50 dB 窗口</td></tr>
+      <tr><td>过载</td><td>极易饱和</td><td>较宽容</td><td>RTL 的"ADC 接近饱和"提示阈值更低、出现更早</td></tr>
+      <tr><td>中心直流</td><td>明显（需 offset tuning）</td><td>轻微</td><td>RTL 默认开 offset，直流附近画阴影区</td></tr>
+      <tr><td>USB 带宽</td><td>2.4 M×2 B ≈ 4.8 MB/s</td><td>6 M×4 B ≈ 24 MB/s</td><td>状态条显示实际占用，RTL 用户不必担心供电</td></tr>
+      <tr><td>功耗</td><td>低（可连续数小时）</td><td>高（需散热与 PD 供电）</td><td>功耗提示只对 Pluto 出现</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="block" id="next">
+  <h2 class="sec"><span class="num">07</span>落地顺序与验证点</h2>
+  <div class="grid2">
+    <div class="card glass">
+      <h4>先验证的三件事</h4>
+      <ul>
+        <li><b>玻璃帧率</b>：WebView 上 3 层 <code>backdrop-filter</code> + 30 fps 瀑布，测中端机（骁龙 6 系）能否稳住 60 fps</li>
+        <li><b>降级方案</b>：若不达标，改为"预模糊静态快照 + 半透明纯色"（视觉差 10%，性能好 5 倍）</li>
+        <li><b>RTL 增益档</b>：真机逐一验证 29 档是否与驱动表一致</li>
+      </ul>
+    </div>
+    <div class="card glass">
+      <h4>设计到代码的落地顺序</h4>
+      <ul>
+        <li>① 令牌层：<code>tokens.json</code> 单一来源，生成 CSS 变量与原生主题两套</li>
+        <li>② 组件层：底栏胶囊、玻璃卡、抽屉、模式网格（先做静态组件库页）</li>
+        <li>③ 页面层：主界面 → 模式库 → 设备 → 解码</li>
+        <li>④ 能力层：<code>DeviceCaps</code> 驱动所有分支（tab 数量、刻度、提示）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <b>一句话总结这一版：</b>把"技术参数表"变成"场景入口"，把"实体分区"变成"玻璃浮层"，把"一种颜色"变成"两套主题"，把"Pluto 专用"变成"按设备能力自适应"。
+  </div>
+</section>
+
+<footer style="margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--dimmer);text-align:center;line-height:1.9">
+  SDR Pro · 界面设计 v2（设计稿 0.3）· 频谱与瀑布为按主题实时绘制的合成数据，仅表达视觉与信息密度<br>
+  配色、圆角、模糊半径均可通过 CSS 变量整体替换；样稿中的频率与呼号为示例
+</footer>
+
+</div>
+</body>
+</html>
